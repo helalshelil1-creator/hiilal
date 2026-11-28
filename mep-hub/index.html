@@ -52528,6 +52528,29 @@ SYS_TOPICS['fire-fighting'] = [
 ];
 }
 </script>
+<script>
+/* روابط الحلقات: تحويل مصادر «شرح ... حلقة N» في الأكواد لروابط مباشرة لنص الحلقة في صفحة الشرح النظري */
+(function(){
+  if (typeof SYS_TOPICS === 'undefined') return;
+  var reSingle=/حلقة (\d+)/, reDual=/حلق(?:ات|تا) (\d+) و(\d+)/, reRange=/حلقات (\d+) إلى (\d+)/;
+  Object.keys(SYS_TOPICS).forEach(function(k){
+    (SYS_TOPICS[k]||[]).forEach(function(t){
+      if(!t||!t.codes) return;
+      var eps=[];
+      t.codes.forEach(function(c){
+        var m;
+        if(m=reRange.exec(c)){var a=+m[1],b=+m[2]; if(b>=a&&b-a<=12) for(var i=a;i<=b;i++) eps.push(i);}
+        else if(m=reDual.exec(c)){eps.push(+m[1],+m[2]);}
+        else if(m=reSingle.exec(c)){eps.push(+m[1]);}
+      });
+      if(!eps.length) return;
+      var seen={}, links=[];
+      eps.forEach(function(n){ if(seen[n])return; seen[n]=1; links.push({url:'../theory.html#ep-'+n, label:'الحلقة '+n+' كاملة — الشرح النظري'}); });
+      t.links=(t.links||[]).concat(links);
+    });
+  });
+})();
+</script>
 </body>
 </html>
 </html>
