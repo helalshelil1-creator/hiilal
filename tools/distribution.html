@@ -65,6 +65,9 @@
 .dt-book p{margin:0;font-size:12.5px;color:var(--text-2);line-height:1.7;}
 .dt-btn{display:inline-flex;align-items:center;gap:8px;background:var(--grad-theme);color:#06202b;font-weight:900;font-size:13.5px;padding:12px 20px;border-radius:12px;text-decoration:none;white-space:nowrap;}
 .dt-note{background:rgba(245,158,11,.1);border-inline-start:4px solid #f59e0b;border-radius:12px;padding:14px 18px;font-size:12.5px;line-height:1.9;color:var(--text);}
+.dt-diagram{background:var(--surface);border:2px solid var(--border);border-radius:20px;padding:16px;margin:0;text-align:center;}
+.dt-diagram img{max-width:100%;height:auto;border-radius:12px;background:#fff;display:block;margin:0 auto;}
+.dt-diagram figcaption{font-size:12.5px;color:var(--text-2);line-height:1.9;margin:12px 0 0;text-align:start;}
 .dt-note b{font-weight:900;}
 .dt-hidden{display:none !important;}
 @media(max-width:520px){.dt-grid{grid-template-columns:1fr;}.dt-lecs{grid-template-columns:1fr;}}
@@ -100,6 +103,20 @@
             <div class="dt-stat"><b id="statFiles">13</b>ملف جاهز للتحميل</div>
             <div class="dt-stat"><b>549</b>صفحة في كتاب الدبلومة</div>
         </div>
+    </div>
+
+    <div class="dt-sec">
+        <div class="dt-sec-head">
+            <h2>🏢 مخطط التوزيع المفاهيمي — مبنى إداري</h2>
+            <span class="dt-count">Rev 03 · 28 نوفمبر 2026</span>
+        </div>
+        <figure class="dt-diagram">
+            <a href="distribution/files/building-distribution-concept-sld.png" target="_blank" rel="noopener">
+                <img src="distribution/files/building-distribution-concept-sld.png" alt="مخطط أحادي مفاهيمي للتوزيع الكهربائي لمبنى إداري" loading="lazy">
+            </a>
+            <figcaption>مخطط أحادي مفاهيمي (Concept SLD) لمبنى إداري — أرضي + أول + ثاني + رووف: محول الشبكة، مولد ديزل احتياطي، مفتاح تحويل ATS رباعي الأقطاب، لوحات الإضاءة العادية (SMPB) والطوارئ (ESMPB)، وأحمال لا تنقطع عبر UPS. المخطط توضيحي وليس للتنفيذ — السعات والكابلات والتأريض محتاجة التصميم النهائي. اضغط على الصورة لفتحها بحجمها الكامل.</figcaption>
+            <a class="dt-btn" href="distribution/files/building-distribution-concept-sld.pdf" download style="margin-top:14px;">تحميل نسخة PDF ↓</a>
+        </figure>
     </div>
 
     <div class="dt-sec">
@@ -145,6 +162,7 @@
     var BASE = "distribution/files/";
 
     var FILES = [
+        { t: "مخطط التوزيع المفاهيمي — مبنى إداري", d: "Concept SLD لمبنى إداري (أرضي + أول + ثاني + رووف): محول، مولد، ATS، لوحات SMPB/ESMPB وأحمال UPS. مراجعة 03 — 28 نوفمبر 2026.", f: "building-distribution-concept-sld.pdf", type: "PDF", size: "275 KB", lec: "عام" },
         { t: "قواعد التصميم من الدبلومة", d: "ملخص قواعد التصميم المستخلصة من محاضرات الدبلومة.", f: "dist-rules.pdf", type: "PDF", size: "83 KB", lec: "عام" },
         { t: "قواعد التصميم من الدبلومة (Word)", d: "نفس الملف بصيغة Word لو حبيت تعدّل عليه.", f: "dist-rules.docx", type: "DOCX", size: "40 KB", lec: "عام" },
         { t: "جدول لوحة LP-G — محاضرة 7", d: "جدول لوحة توزيع LP-G جاهز للاستخدام.", f: "L07-panel-schedule-LP-G.xlsx", type: "XLSX", size: "24 KB", lec: "7" },
