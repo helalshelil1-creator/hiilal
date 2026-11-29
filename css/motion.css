@@ -89,6 +89,21 @@
   body.mo-hero-in .welcome .title-main { transition-delay: .12s; }
   body.mo-hero-in .welcome .search-wrap { transition-delay: .26s; }
 
+  /* دخول بطل المنصة (mep-hub .hero): جسد الصفحة يحمل mo-hero-in بعد أول رسم،
+     وعند إعادة رسم الـSPA يظهر المحتوى فوراً دون إعادة الحركة */
+  body:not(.mo-hero-in) .hero .eyebrow,
+  body:not(.mo-hero-in) .hero h1,
+  body:not(.mo-hero-in) .hero > p,
+  body:not(.mo-hero-in) .hero .btns,
+  body:not(.mo-hero-in) .hero .chips { opacity: 0; transform: translateY(20px); }
+  .hero .eyebrow, .hero h1, .hero > p, .hero .btns, .hero .chips {
+    transition: opacity .6s ease, transform .6s cubic-bezier(.22,.61,.36,1);
+  }
+  body.mo-hero-in .hero h1 { transition-delay: .07s; }
+  body.mo-hero-in .hero > p { transition-delay: .14s; }
+  body.mo-hero-in .hero .btns { transition-delay: .21s; }
+  body.mo-hero-in .hero .chips { transition-delay: .28s; }
+
   /* عدّادات الأرقام (JS) */
   .mo-count { font-variant-numeric: tabular-nums; }
 }
@@ -115,5 +130,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .hub-card .hub-card-media img, .btn, .filter-btn { transition: none !important; }
   body:not(.mo-hero-in) .welcome .title-top,
   body:not(.mo-hero-in) .welcome .title-main,
-  body:not(.mo-hero-in) .welcome .search-wrap { opacity: 1 !important; transform: none !important; }
+  body:not(.mo-hero-in) .welcome .search-wrap,
+  body:not(.mo-hero-in) .hero .eyebrow,
+  body:not(.mo-hero-in) .hero h1,
+  body:not(.mo-hero-in) .hero > p,
+  body:not(.mo-hero-in) .hero .btns,
+  body:not(.mo-hero-in) .hero .chips { opacity: 1 !important; transform: none !important; }
 }
