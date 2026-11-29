@@ -93,6 +93,16 @@
   .mo-count { font-variant-numeric: tabular-nums; }
 }
 
+
+/* ---------- لمسات البطل: توهج البحث + باراللاكس خفيف ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .welcome .search-wrap:focus-within {
+    box-shadow: 0 0 0 2px var(--accent, #f5b301), 0 8px 30px -10px rgba(245,179,1,.35);
+    transition: box-shadow .3s ease;
+  }
+  .welcome .electric-bg { will-change: transform; }
+}
+
 /* ---------- تركيز واضح للوصول ---------- */
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
   outline: 2px solid var(--accent, #f5b301); outline-offset: 2px; border-radius: 6px;

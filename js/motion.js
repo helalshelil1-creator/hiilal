@@ -21,27 +21,43 @@
     });
   }
 
-  /* ---------- ظهور متتابع للشبكات ---------- */
+  /* ---------- ظهور متتابع للشبكات (يشمل الشبكات المتولدة لاحقاً في SPA) ---------- */
   function staggerGrids() {
-    var grids = document.querySelectorAll(".hub-grid, .cat-grid, .tools-grid, .products-grid, .projects-grid, .uc-grid, .sw-grid, .lib-grid, .lib-links-grid");
-    if (!grids.length) return;
-    grids.forEach(function (g) { g.classList.add("mo-stagger"); });
-    if (reduced || !("IntersectionObserver" in window)) {
-      grids.forEach(function (g) { g.classList.add("mo-in"); });
-      return;
+    var SEL = ".hub-grid, .cat-grid, .tools-grid, .products-grid, .projects-grid, .uc-grid, .sw-grid, .lib-grid, .lib-links-grid";
+    var io = null;
+    if (!reduced && ("IntersectionObserver" in window)) {
+      io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add("mo-in"); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.06, rootMargin: "0px 0px -40px 0px" });
     }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("mo-in"); io.unobserve(en.target); }
+    function claimAll() {
+      var fresh = document.querySelectorAll(SEL);
+      fresh.forEach(function (g) {
+        if (!g.classList.contains("mo-stagger")) g.classList.add("mo-stagger");
+        if (g.classList.contains("mo-in")) return;
+        if (reduced || !io) { g.classList.add("mo-in"); return; }
+        var r = g.getBoundingClientRect();
+        if (r.width && r.top < window.innerHeight && r.bottom > 0) g.classList.add("mo-in");
+        else io.observe(g);
       });
-    }, { threshold: 0.06, rootMargin: "0px 0px -40px 0px" });
-    grids.forEach(function (g) {
-      var r = g.getBoundingClientRect();
-      if (r.top < window.innerHeight && r.bottom > 0) g.classList.add("mo-in");
-      else io.observe(g);
-    });
+    }
+    claimAll();
+    // صفحات SPA تولّد شبكات بعد التحميل: راقب الإضافات الجديدة (مهدّد)
+    if ("MutationObserver" in window) {
+      var pending = false;
+      var mo = new MutationObserver(function () {
+        if (pending) return;
+        pending = true;
+        setTimeout(function () { pending = false; claimAll(); }, 400);
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+    }
     // أمان: أظهر الكل بعد 3.5 ثانية مهما حدث
-    setTimeout(function () { grids.forEach(function (g) { g.classList.add("mo-in"); }); }, 3500);
+    setTimeout(function () {
+      document.querySelectorAll(SEL).forEach(function (g) { g.classList.add("mo-stagger"); g.classList.add("mo-in"); });
+    }, 3500);
   }
 
   /* ---------- ميلان البطاقات مع المؤشر ---------- */
@@ -81,30 +97,71 @@
     }, 16), { passive: true });
   }
 
-  /* ---------- عدّادات [data-count] ---------- */
-  function counters() {
-    var els = document.querySelectorAll("[data-count]");
-    if (!els.length) return;
-    function run(el) {
-      var target = parseFloat(el.getAttribute("data-count"));
-      if (isNaN(target)) return;
+  /* ---------- عدّادات: [data-count] وأرقام إحصائيات الهب (.stat .v) ---------- */
+  function makeCounterRunner() {
+    function animate(el, target, suffix) {
+      if (el.classList.contains("mo-counted")) return;
+      el.classList.add("mo-counted");
       el.classList.add("mo-count");
-      if (reduced) { el.textContent = String(target); return; }
-      var t0 = null, DUR = 1200;
+      if (reduced) return; // القيمة النهائية ظاهرة أصلاً
+      var t0 = null, DUR = 1100;
       function step(t) {
         if (!t0) t0 = t;
         var p = Math.min((t - t0) / DUR, 1);
         var eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = String(Math.round(target * eased));
+        el.textContent = String(Math.round(target * eased)) + suffix;
         if (p < 1) requestAnimationFrame(step);
       }
       requestAnimationFrame(step);
     }
-    if (!("IntersectionObserver" in window)) { els.forEach(run); return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { run(en.target); io.unobserve(en.target); } });
-    }, { threshold: 0.4 });
-    els.forEach(function (el) { io.observe(el); });
+    var io = null;
+    if ("IntersectionObserver" in window) {
+      io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var el = en.target, t = parseFloat(el.getAttribute("data-count") || el.getAttribute("data-mo-target"));
+          if (!isNaN(t)) animate(el, t, el.getAttribute("data-mo-suffix") || "");
+          io.unobserve(el);
+        });
+      }, { threshold: 0.4 });
+    }
+    return function scan() {
+      // [data-count] الصريحة
+      document.querySelectorAll("[data-count]:not(.mo-counted)").forEach(function (el) {
+        if (!reduced) el.textContent = "0";
+        if (io) io.observe(el); else animate(el, parseFloat(el.getAttribute("data-count")), "");
+      });
+      // أرقام إحصائيات الهب: "12" أو "+40" أو "40+"
+      document.querySelectorAll(".stat .v:not(.mo-counted)").forEach(function (el) {
+        var m = (el.textContent || "").trim().match(/^\+?(\d+)\+?$/);
+        if (!m) { el.classList.add("mo-counted"); return; }
+        var suf = el.textContent.indexOf("+") > -1 ? "+" : "";
+        el.setAttribute("data-mo-target", m[1]);
+        el.setAttribute("data-mo-suffix", suf);
+        if (!reduced) el.textContent = "0" + suf;
+        if (io) io.observe(el); else animate(el, parseFloat(m[1]), suf);
+      });
+    };
+  }
+
+  /* ---------- باراللاكس خفيف لخلفية البطل ---------- */
+  function heroParallax() {
+    var bg = document.querySelector(".welcome .electric-bg");
+    if (!bg || reduced) return;
+    var hero = bg.closest(".welcome") || bg.parentElement;
+    var active = true, ticking = false;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) { active = en[0].isIntersecting; }, { threshold: 0 }).observe(hero);
+    }
+    window.addEventListener("scroll", function () {
+      if (!active || ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        var y = Math.min(window.scrollY * 0.15, 120);
+        bg.style.transform = "translateY(" + y.toFixed(1) + "px)";
+        ticking = false;
+      });
+    }, { passive: true });
   }
 
   function throttle(fn, ms) {
@@ -116,11 +173,22 @@
     };
   }
 
+  var scanCounters = makeCounterRunner();
   ready(function () {
     heroIn();
     staggerGrids();
     tilt();
     magnets();
-    counters();
+    scanCounters();
+    heroParallax();
+    // صفحات SPA: أعد المسح مع تولّد المحتوى
+    if ("MutationObserver" in window) {
+      var pend = false;
+      new MutationObserver(function () {
+        if (pend) return;
+        pend = true;
+        setTimeout(function () { pend = false; scanCounters(); }, 600);
+      }).observe(document.body, { childList: true, subtree: true });
+    }
   });
 })();
