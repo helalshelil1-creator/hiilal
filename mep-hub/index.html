@@ -18948,9 +18948,14 @@ console.log('Additions: Wiring Diagrams ×' + Object.keys(WIRING_DIAGRAMS).lengt
   border-bottom:2px solid transparent;transition:all .2s;
   display:flex;align-items:center;gap:8px;
   white-space:nowrap;font-family:inherit;
+  flex:0 0 auto;
 }
 .settings-tab:hover{color:var(--fg)}
 .settings-tab.active{color:var(--primary);border-bottom-color:var(--primary)}
+@media (max-width:560px){
+  .settings-nav{flex-wrap:wrap;overflow-x:visible;gap:2px}
+  .settings-tab{padding:10px 12px;font-size:12.5px}
+}
 .settings-card{
   background:var(--card);border:1px solid var(--border);
   border-radius:12px;padding:22px;margin-bottom:16px;
