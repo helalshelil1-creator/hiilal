@@ -23,7 +23,7 @@
 
   /* ---------- ظهور متتابع للشبكات ---------- */
   function staggerGrids() {
-    var grids = document.querySelectorAll(".hub-grid, .cat-grid, .tools-grid, .products-grid, .projects-grid");
+    var grids = document.querySelectorAll(".hub-grid, .cat-grid, .tools-grid, .products-grid, .projects-grid, .uc-grid, .sw-grid, .lib-grid, .lib-links-grid");
     if (!grids.length) return;
     grids.forEach(function (g) { g.classList.add("mo-stagger"); });
     if (reduced || !("IntersectionObserver" in window)) {
@@ -49,7 +49,7 @@
     if (reduced || !finePointer) return;
     var MAX = 4; // درجات
     document.addEventListener("pointermove", throttle(function (e) {
-      var card = e.target.closest && e.target.closest(".hub-card, .cat-card");
+      var card = e.target.closest && e.target.closest(".hub-card, .cat-card, .uc-grid > .card, .welcome-tile");
       if (!card) return;
       if (!card.classList.contains("mo-tilt")) card.classList.add("mo-tilt");
       var r = card.getBoundingClientRect();

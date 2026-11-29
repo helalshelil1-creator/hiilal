@@ -11,6 +11,13 @@
     transition: transform .35s cubic-bezier(.22,.61,.36,1), box-shadow .35s ease, border-color .35s ease;
     will-change: transform;
   }
+  .uc-grid > .card, .uc-mini-card, .welcome-tile, .sw-grid > *, .lib-grid > *, .lib-links-grid > * {
+    transition: transform .3s cubic-bezier(.22,.61,.36,1), box-shadow .3s ease, border-color .3s ease;
+  }
+  .uc-grid > .card:hover, .uc-mini-card:hover, .welcome-tile:hover, .sw-grid > *:hover, .lib-grid > *:hover, .lib-links-grid > *:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px -16px rgba(0,0,0,.5);
+  }
   .hub-card:hover, .cat-card:hover, .tool-card:hover, .product-card:hover, .project-card:hover {
     transform: translateY(-6px);
     box-shadow: 0 18px 40px -18px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06) inset;
