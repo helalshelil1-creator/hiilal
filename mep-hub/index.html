@@ -55476,5 +55476,60 @@ Object.assign(CALCS, {
   },
 });
 </script>
+<script id="mep-calcs-b70">
+/* ===== Batch 70: COP/EER conversion, simple payback, PV array energy ===== */
+Object.assign(CALCS, {
+  copEerConv:{
+    name:'تحويل COP / EER / kW لكل طن تبريد',
+    fields:[
+      {k:'cop', label:'COP', unit:'', def:3.2, min:0.5},
+    ],
+    run(v){
+      const eer=v.cop*3.412;
+      const kwtr=3.517/v.cop;
+      return {
+        main:'EER <bdi>'+eer.toFixed(2)+'</bdi> · <bdi>'+kwtr.toFixed(3)+' kW/TR</bdi>',
+        steps:'1) EER (Btu/h لكل W) = COP × 3.412 = '+v.cop+' × 3.412 = '+eer.toFixed(2)+'\n2) kW لكل طن تبريد = 3.517 ÷ COP = 3.517 ÷ '+v.cop+' = '+kwtr.toFixed(3)+' kW/TR',
+        status: v.cop>8?'warn':'ok',
+        note:'COP = الحمل المفيد ÷ القدرة المدخلة (بدون وحدات). 1 W = 3.412 Btu/h فـ EER = 3.412 × COP. طن التبريد = 3.517 kW من الحمل، فـ kW/TR = 3.517 ÷ COP. القيم دي للمقارنة بين الأجهزة عند نفس ظروف الاختبار؛ COP المبرد بيتغير مع الحمل والحرارة الخارجية (IPLV/SEER بتغطي ده). لو COP أعلى من 8 راجع القيمة، نادرة لمعظم الأجهزة.'
+      };
+    }
+  },
+  simplePayback:{
+    name:'فترة الاسترداد البسيطة',
+    fields:[
+      {k:'extra', label:'التكلفة الإضافية للحل الموفر', unit:'', def:50000, min:1},
+      {k:'save', label:'التوفير السنوي', unit:'', def:15000, min:0.01},
+    ],
+    run(v){
+      const yrs=v.extra/v.save;
+      return {
+        main:'فترة الاسترداد <bdi>'+yrs.toFixed(1)+' سنة</bdi> · <bdi>'+(yrs*12).toFixed(0)+' شهر</bdi>',
+        steps:'1) فترة الاسترداد = التكلفة الإضافية ÷ التوفير السنوي = '+v.extra+' ÷ '+v.save+' = '+yrs.toFixed(2)+' سنة\n2) = '+(yrs*12).toFixed(1)+' شهر',
+        status: yrs>10?'warn':'ok',
+        note:'فترة الاسترداد البسيطة = التكلفة الإضافية ÷ التوفير السنوي، من غير خصم ولا تضخم ولا تغير سعر الطاقة، فهي مقياس أولي بس للمفاضلة. العملة أي عملة بشرط تكون نفسها في الخانتين. لو الفترة أطول من 10 سنين الحاسبة بتحذّر لأنها غالبًا أطول من العمر الافتراضي لمعظم المعدات.'
+      };
+    }
+  },
+  pvArrayEnergy:{
+    name:'إنتاج الألواح الشمسية السنوي',
+    fields:[
+      {k:'p', label:'قدرة الحقل (DC)', unit:'kWp', def:10, min:0.1},
+      {k:'psh', label:'ساعات الشمس الذروية يوميًا', unit:'h/يوم', def:5.5, min:1, max:8},
+      {k:'pr', label:'نسبة الأداء (PR)', unit:'', def:0.78, min:0.4, max:0.95},
+    ],
+    run(v){
+      const day=v.p*v.psh*v.pr;
+      const yr=day*365;
+      return {
+        main:'<bdi>'+day.toFixed(1)+' kWh/يوم</bdi> · <bdi>'+yr.toFixed(0)+' kWh/سنة</bdi>',
+        steps:'1) الإنتاج اليومي = القدرة × ساعات الشمس × PR = '+v.p+' × '+v.psh+' × '+v.pr+' = '+day.toFixed(2)+' kWh\n2) السنوي = '+day.toFixed(2)+' × 365 = '+yr.toFixed(0)+' kWh',
+        status: v.pr>0.9?'warn':'ok',
+        note:'الطاقة = قدرة الحقل (kWp) × ساعات الشمس الذروية (kWh/m²/يوم عند 1 kW/m²) × نسبة الأداء PR. ساعات الشمس لازم تتاخد من بيانات الموقع الفعلية (مثلاً PVGIS أو بيانات الأرصاد) لأنها بتختلف حسب الموقع والميل والفصل، ومفيش رقم عام. PR الشائع 0.75–0.85 (فقد الحرارة والأتربة والكابلات والانفرتر)؛ أعلى من 0.9 غير واقعي فالحاسبة بتحذّر. تقدير أولي، مش دراسة جدوى.'
+      };
+    }
+  },
+});
+</script>
 </body>
 </html>
