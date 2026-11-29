@@ -54805,5 +54805,72 @@ Object.assign(CALCS, {
   },
 });
 </script>
+<script id="mep-calcs-b59">
+/* ===== Batch 59: tower pump head, pressure zones, tower demand ===== */
+Object.assign(CALCS, {
+  pumpHeadTower:{
+    name:'رأس مضخة التغذية للأبراج',
+    fields:[
+      {k:'h', label:'ارتفاع أعلى نقطة فوق المضخة', unit:'m', def:60, min:0},
+      {k:'pf', label:'الضغط المطلوب عند أعلى نقطة', unit:'bar', def:1.5, min:0},
+      {k:'fric', label:'فقد الاحتكاك الكلي', unit:'bar', def:1.0, min:0},
+      {k:'suct', label:'ضغط السحب المتاح', unit:'bar', def:0.3, min:0},
+    ],
+    run(v){
+      const staticBar=v.h*0.0981;
+      const totalBar=staticBar+v.pf+v.fric-v.suct;
+      const totalM=totalBar*10.197;
+      return {
+        main:'رأس المضخة <bdi>'+totalM.toFixed(1)+' m</bdi> · <bdi>'+totalBar.toFixed(2)+' bar</bdi>',
+        steps:'1) الضغط الاستاتيكي للارتفاع = '+v.h+' × 0.0981 = '+staticBar.toFixed(2)+' bar\n2) + الضغط المطلوب عند أعلى نقطة = '+v.pf+' bar\n3) + فقد الاحتكاك = '+v.fric+' bar\n4) − ضغط السحب المتاح = '+v.suct+' bar\n5) رأس المضخة = '+totalBar.toFixed(2)+' bar = '+totalM.toFixed(1)+' m',
+        status: totalBar<=0?'warn':'ok',
+        note:'رأس المضخة = الضغط الاستاتيكي للارتفاع (0.0981 bar لكل متر) + الضغط المطلوب عند أبعد/أعلى نقطة + فقد الاحتكاك في الشبكة − ضغط السحب المتاح في الخزان. الفقد لازم يتحسب على أسوأ مسار هيدروليكي (Hazen-Williams أو Darcy) مش تقدير. لو الناتج صفر أو سالب معناها إن ضغط المصدر كافي والتصميم ممكن يحتاج مخفض ضغط بدل مضخة — الحاسبة بتحذّر. ضغط السحب لازم يفضل موجب عند أقصى تدفق وإلا المضخة تدخل في cavitation، فتحقق من NPSH من منحنى المضخة.'
+      };
+    }
+  },
+  pressureZones:{
+    name:'عدد مناطق الضغط في المبنى',
+    fields:[
+      {k:'h', label:'ارتفاع المبنى', unit:'m', def:60, min:1},
+      {k:'pmax', label:'أقصى ضغط مسموح عند أقل نقطة', unit:'bar', def:4.0, min:0.5},
+      {k:'pmin', label:'أقل ضغط مطلوب عند أعلى نقطة', unit:'bar', def:1.5, min:0.1},
+      {k:'fh', label:'ارتفاع الدور', unit:'m', def:3.2, min:1},
+    ],
+    run(v){
+      const diff=v.pmax-v.pmin;
+      const zoneH=diff/0.0981;
+      const zones=Math.max(1,Math.ceil(v.h/zoneH));
+      const floorsPerZone=Math.floor(zoneH/v.fh);
+      const totalFloors=Math.floor(v.h/v.fh);
+      return {
+        main:'<bdi>'+zones+'</bdi> منطقة ضغط · ارتفاع المنطقة <bdi>'+zoneH.toFixed(1)+' m</bdi> · <bdi>'+floorsPerZone+'</bdi> دور/منطقة',
+        steps:'1) فرق الضغط المتاح في المنطقة = '+v.pmax+' − '+v.pmin+' = '+diff.toFixed(2)+' bar\n2) ارتفاع المنطقة = '+diff.toFixed(2)+' ÷ 0.0981 = '+zoneH.toFixed(1)+' m\n3) عدد المناطق = ارتفاع المبنى ÷ ارتفاع المنطقة = '+v.h+' ÷ '+zoneH.toFixed(1)+' = '+zones+' منطقة\n4) عدد الأدوار في المنطقة ≈ '+zoneH.toFixed(1)+' ÷ '+v.fh+' = '+floorsPerZone+' دور (المبنى حوالي '+totalFloors+' دور)',
+        status: (zones>4)?'warn':'ok',
+        note:'تقسيم مناطق الضغط بيعتمد على إن الضغط الاستاتيكي بيزيد 0.0981 bar لكل متر نزول. أقصى ضغط عند الأجهزة عادة 4–5.5 bar حسب الكود المحلي (IPC بيحدد 80 psi ≈ 5.5 bar كأقصى ضغط للأجهزة)، وأقل ضغط مطلوب عند أعلى نقطة 1.0–2.0 bar. لو المبنى طلع أكتر من 4 مناطق يبقى الأنسب مراجعة التصميم (خزانات وسيطة أو مضخات في السطح) بدل سلسلة مخفضات — الحاسبة بتحذّر عند 4 مناطق. المناطق بتتنفذ بمخفضات ضغط (PRV) على كل منطقة أو بمضخات منفصلة، وكل منطقة لازم يتحقق فيها الضغط عند أسوأ حالة (أقصى تدفق).'
+      };
+    }
+  },
+  towerDemand:{
+    name:'الطلب المائي اليومي وأقصى ساعة (أبراج)',
+    fields:[
+      {k:'occ', label:'عدد السكان', unit:'شخص', def:400, min:1},
+      {k:'cons', label:'الاستهلاك للفرد', unit:'L/يوم', def:200, min:1},
+      {k:'pf', label:'معامل أقصى ساعة', unit:'-', def:2.5, min:1},
+    ],
+    run(v){
+      const daily=v.occ*v.cons;
+      const avgH=daily/24;
+      const peakH=avgH*v.pf;
+      const peakS=peakH/3600;
+      return {
+        main:'يومي <bdi>'+(daily/1000).toFixed(1)+' m³</bdi> · أقصى ساعة <bdi>'+peakH.toFixed(0)+' L/h</bdi> · <bdi>'+peakS.toFixed(2)+' L/s</bdi>',
+        steps:'1) الطلب اليومي = '+v.occ+' × '+v.cons+' = '+daily.toFixed(0)+' L/يوم = '+(daily/1000).toFixed(2)+' m³\n2) متوسط الساعة = '+daily.toFixed(0)+' ÷ 24 = '+avgH.toFixed(0)+' L/h\n3) أقصى ساعة = '+avgH.toFixed(0)+' × '+v.pf+' = '+peakH.toFixed(0)+' L/h\n4) أقصى تدفق لحظي = '+peakH.toFixed(0)+' ÷ 3600 = '+peakS.toFixed(2)+' L/s',
+        status: v.pf>4?'warn':'ok',
+        note:'الاستهلاك للفرد بيتحدد من الكود المحلي ونوع الإشغال (سكني فاخر 200–350 L/يوم، سكني متوسط 150–200). معامل أقصى ساعة عادة 2–3 للسكني بدون تخزين، وبيقل لو فيه خزان علوي بيكوّن احتياطي. الرقم المهم للتصميم هو أقصى ساعة لأنه اللي بيتحدد عليه معدل تغذية الخزان وقطر ماسورة التغذية، بينما الطلب اليومي بيتحدد عليه حجم الخزان. الحاسبة بتحذّر لو معامل أقصى ساعة عدّى 4 — نادر في السكني وممكن يكون مبالغة في التصميم.'
+      };
+    }
+  },
+});
+</script>
 </body>
 </html>
