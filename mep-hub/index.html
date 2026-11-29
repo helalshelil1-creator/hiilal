@@ -28972,6 +28972,49 @@ Object.assign(CALCS, {
     }
   },
 });
+Object.assign(CALCS, {
+  hazenWilliams:{
+    name:'فقد الضغط (Hazen-Williams)',
+    fields:[
+      {k:'q', label:'التدفق', unit:'m³/h', def:50},
+      {k:'d', label:'القطر الداخلي', unit:'mm', def:100},
+      {k:'l', label:'طول الخط', unit:'m', def:100},
+      {k:'c', label:'معامل الخشونة C', unit:'-', def:120},
+    ],
+    run(v){
+      const Q=v.q/3600, D=v.d/1000;
+      const hf=10.67*v.l*Math.pow(Q,1.852)/(Math.pow(v.c,1.852)*Math.pow(D,4.87));
+      const vel=Q/(Math.PI*Math.pow(D/2,2));
+      return {
+        main:'الفقد <bdi>'+hf.toFixed(2)+' m</bdi> · <bdi>'+(hf/v.l*1000).toFixed(1)+' m/كم</bdi> · سرعة <bdi>'+vel.toFixed(2)+' m/s</bdi>',
+        steps:'1) التدفق = '+v.q+' ÷ 3600 = '+Q.toFixed(4)+' m³/s\n2) hf = 10.67 × L × Q^1.852 ÷ (C^1.852 × D^4.87)\n   = 10.67 × '+v.l+' × '+(Math.pow(Q,1.852)).toExponential(3)+' ÷ ('+(Math.pow(v.c,1.852)).toFixed(0)+' × '+(Math.pow(D,4.87)).toExponential(3)+')\n   = '+hf.toFixed(2)+' م\n3) التدرج = '+(hf/v.l*1000).toFixed(1)+' م لكل كيلومتر\n4) السرعة = '+vel.toFixed(2)+' م/ث',
+        status: vel>3 ? 'warn' : 'ok',
+        note:'معادلة Hazen-Williams: hf = 10.67·L·Q^1.852 ÷ (C^1.852·D^4.87) بوحدات SI (Q بالمتر المكعب/ثانية وD بالمتر). معامل C: حديد جديد 120-130، حديد قديم/صدأ 80-100، بلاستيك PVC/PE 140-150، نحاس 130-140 — والقيم دي هي اللي بتحكم الفرق الكبير في النتائج، فخدها من واقع حالة الشبكة. المعادلة صالحة للمياه في الأنابيب المضغوطة (مش للصرف بالجاذبية ولا للغازات). الفقد ده احتكاكي في المستقيم فقط؛ الوصلات والكواع والصمامات بتضاف كأطوال مكافئة أو بمعاملات فقد موضعية.'
+      };
+    }
+  },
+  tempConvert:{
+    name:'تحويل درجات الحرارة',
+    fields:[
+      {k:'val', label:'القيمة', unit:'', def:25, allowNeg:true},
+      {k:'from', label:'من وحدة', type:'select', opts:[['c','°C مئوية'],['f','°F فهرنهايت'],['k','K كلفن']], def:'c'},
+    ],
+    run(v){
+      let c;
+      if(v.from==='c') c=v.val;
+      else if(v.from==='f') c=(v.val-32)*5/9;
+      else c=v.val-273.15;
+      const f=c*9/5+32, k=c+273.15;
+      return {
+        main:'<bdi>'+c.toFixed(2)+'°C</bdi> · <bdi>'+f.toFixed(2)+'°F</bdi> · <bdi>'+k.toFixed(2)+' K</bdi>',
+        steps:'1) تحويل المدخل إلى مئوية: '+v.val+' '+(v.from==='c'?'°C':v.from==='f'?'°F → ('+v.val+' − 32) × 5/9':'K → '+v.val+' − 273.15')+' = '+c.toFixed(2)+'°C\n2) فهرنهايت = C × 9/5 + 32 = '+f.toFixed(2)+'°F\n3) كلفن = C + 273.15 = '+k.toFixed(2)+' K',
+        status: k<0 ? 'warn' : 'ok',
+        note:'العلاقات: °F = °C × 9/5 + 32، وK = °C + 273.15. فرق الحرارة (ΔT) بيتحول بمعامل 1.8 فقط بين مئوية وفهرنهايت — بدون إضافة 32، وده أكتر خطأ شائع في حسابات الأحمال. الكلفن والمئوية ليهم نفس مقدار الدرجة، فالفرق فيهم متساوي.'
+      };
+    }
+  },
+});
+
 
 
 
