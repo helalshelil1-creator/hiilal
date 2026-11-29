@@ -55630,10 +55630,10 @@ Object.assign(CALCS, {
     fields:[
       {k:'l1', label:'المصدر 1', unit:'dB', def:60, min:0},
       {k:'l2', label:'المصدر 2', unit:'dB', def:60, min:0},
-      {k:'l3', label:'المصدر 3 (اختياري، 0 = بدون)', unit:'dB', def:0, min:0},
+      {k:'l3', label:'المصدر 3', unit:'dB', def:60, min:1},
     ],
     run(v){
-      const arr=[v.l1,v.l2].concat(v.l3>0?[v.l3]:[]);
+      const arr=[v.l1,v.l2,v.l3];
       const sum=arr.reduce((a,l)=>a+Math.pow(10,l/10),0);
       const L=10*Math.log10(sum);
       return {
