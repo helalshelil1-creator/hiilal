@@ -132,6 +132,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   body { animation: moPageIn .38s ease both; }
 }
 
+/* ---------- صفوف فردية: ظهور عند التمرير (JS يضيف mo-rise ثم mo-in) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .mo-rise { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s cubic-bezier(.22,.61,.36,1); }
+  .mo-rise.mo-in { opacity: 1; transform: none; }
+}
+
 /* ---------- صور البطاقات: تلاشي ناعم عند دخولها الـDOM (CSS فقط، شامل الـSPA) ---------- */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes moImgIn { from { opacity: 0; } to { opacity: 1; } }
@@ -157,6 +163,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @media (prefers-reduced-motion: reduce) {
   .mo-stagger > * { opacity: 1 !important; transform: none !important; transition: none !important; }
   body { animation: none !important; }
+  .mo-rise { opacity: 1 !important; transform: none !important; transition: none !important; }
   .hub-card-media img, .tool-card-media img, .product-card img, .project-card img { animation: none !important; }
   .hub-card, .cat-card, .tool-card, .product-card, .project-card,
   .hub-card .hub-card-media img, .btn, .filter-btn { transition: none !important; }

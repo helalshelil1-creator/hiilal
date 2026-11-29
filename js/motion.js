@@ -32,6 +32,23 @@
         });
       }, { threshold: 0.06, rootMargin: "0px 0px -40px 0px" });
     }
+    /* صفوف فردية طويلة (حلقات النظرية وغيرها): كل صف يظهر عند وصوله */
+    var itemIO = null;
+    if (!reduced && ("IntersectionObserver" in window)) {
+      itemIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add("mo-in"); itemIO.unobserve(en.target); }
+        });
+      }, { threshold: 0.05, rootMargin: "0px 0px -30px 0px" });
+    }
+    function claimItems() {
+      document.querySelectorAll("details.ep:not(.mo-rise)").forEach(function (el) {
+        el.classList.add("mo-rise");
+        if (itemIO) itemIO.observe(el); else el.classList.add("mo-in");
+      });
+    }
+    claimItems();
+
     function claimAll() {
       var fresh = document.querySelectorAll(SEL);
       fresh.forEach(function (g) {
@@ -50,13 +67,14 @@
       var mo = new MutationObserver(function () {
         if (pending) return;
         pending = true;
-        setTimeout(function () { pending = false; claimAll(); }, 400);
+        setTimeout(function () { pending = false; claimAll(); claimItems(); }, 400);
       });
       mo.observe(document.body, { childList: true, subtree: true });
     }
     // أمان: أظهر الكل بعد 3.5 ثانية مهما حدث
     setTimeout(function () {
       document.querySelectorAll(SEL).forEach(function (g) { g.classList.add("mo-stagger"); g.classList.add("mo-in"); });
+      document.querySelectorAll(".mo-rise").forEach(function (el) { el.classList.add("mo-in"); });
     }, 3500);
   }
 
