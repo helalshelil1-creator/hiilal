@@ -55622,5 +55622,52 @@ Object.assign(CALCS, {
   },
 });
 </script>
+<script id="mep-calcs-b73">
+/* ===== Batch 73: dB sum, sound vs distance, transformer efficiency ===== */
+Object.assign(CALCS, {
+  dbSum:{
+    name:'جمع مستويات الصوت (dB)',
+    fields:[
+      {k:'l1', label:'المصدر 1', unit:'dB', def:60, min:0},
+      {k:'l2', label:'المصدر 2', unit:'dB', def:60, min:0},
+      {k:'l3', label:'المصدر 3 (اختياري، 0 = بدون)', unit:'dB', def:0, min:0},
+    ],
+    run(v){
+      const arr=[v.l1,v.l2].concat(v.l3>0?[v.l3]:[]);
+      const sum=arr.reduce((a,l)=>a+Math.pow(10,l/10),0);
+      const L=10*Math.log10(sum);
+      return {
+        main:'المجموع <bdi>'+L.toFixed(1)+' dB</bdi>',
+        steps:'1) L = 10 × log10( Σ 10^(Li/10) )\n2) = 10 × log10( '+arr.map(l=>'10^('+l+'/10)').join(' + ')+' )\n3) = 10 × log10('+sum.toExponential(3)+') = '+L.toFixed(2)+' dB',
+        status:'ok',
+        note:'مستويات الصوت بتتجمع لوغاريتميًا مش حسابيًا: مصدرين متساويين = +3 dB، وعشرة متساويين = +10 dB. الحساب لمصادر غير مترابطة (incoherent) وبنفس الوزن (dB أو dBA مش خليط). مفيش حكم على حد مسموح، راجع الكود المحلي لحدود الضوضاء.'
+      };
+    }
+  },
+  transformerEfficiency:{
+    name:'كفاءة المحول عند حمل معين',
+    fields:[
+      {k:'s', label:'قدرة المحول', unit:'kVA', def:1000, min:1},
+      {k:'load', label:'نسبة التحميل', unit:'%', def:75, min:1, max:150},
+      {k:'pf', label:'معامل القدرة', unit:'', def:0.9, min:0.1, max:1},
+      {k:'pfe', label:'فقد الحديد (بدون حمل)', unit:'kW', def:1.7, min:0},
+      {k:'pcu', label:'فقد النحاس عند الحمل الكامل', unit:'kW', def:10, min:0},
+    ],
+    run(v){
+      const k=v.load/100;
+      const out=v.s*k*v.pf;
+      const loss=v.pfe+k*k*v.pcu;
+      const eta=out/(out+loss)*100;
+      const kopt=Math.sqrt(v.pfe/v.pcu)*100;
+      return {
+        main:'كفاءة <bdi>'+eta.toFixed(2)+'%</bdi> · فقد <bdi>'+loss.toFixed(2)+' kW</bdi> · أعلى كفاءة عند <bdi>'+kopt.toFixed(0)+'%</bdi> تحميل',
+        steps:'1) القدرة الخارجة = '+v.s+' × '+k.toFixed(2)+' × '+v.pf+' = '+out.toFixed(1)+' kW\n2) الفقد = Pfe + k² × Pcu = '+v.pfe+' + '+(k*k).toFixed(3)+' × '+v.pcu+' = '+loss.toFixed(3)+' kW\n3) الكفاءة = '+out.toFixed(1)+' ÷ ('+out.toFixed(1)+' + '+loss.toFixed(3)+') = '+eta.toFixed(3)+'%\n4) أعلى كفاءة عند k = √(Pfe ÷ Pcu) = '+kopt.toFixed(1)+'%',
+        status: v.load>100?'warn':'ok',
+        note:'الكفاءة = القدرة الخارجة ÷ (الخارجة + فقد الحديد + k² × فقد النحاس) حيث k نسبة التحميل (IEC 60076-1). فقد الحديد وفقد النحاس لازم من ورقة بيانات المحول (اختبار الدائرة المفتوحة والمقصورة). أعلى كفاءة بتبقى لما فقد النحاس = فقد الحديد. تحميل فوق 100% الحاسبة بتحذّر لأن ده فوق التقنين.'
+      };
+    }
+  },
+});
+</script>
 </body>
 </html>
