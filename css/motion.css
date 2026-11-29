@@ -1,0 +1,102 @@
+/* ============================================
+   MOTION LAYER — طبقة الحركة الفاخرة (إضافة فقط)
+   معيار: Advanced Web UI, Motion & Interaction Master Prompt
+   قواعد: transform/opacity فقط · بدون اعتماديات ·
+   يحترم reduced-motion · hover على أجهزة المؤشر فقط
+============================================ */
+
+/* ---------- بطاقات: رفع + توهج + لمعة ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .hub-card, .cat-card, .tool-card, .product-card, .project-card {
+    transition: transform .35s cubic-bezier(.22,.61,.36,1), box-shadow .35s ease, border-color .35s ease;
+    will-change: transform;
+  }
+  .hub-card:hover, .cat-card:hover, .tool-card:hover, .product-card:hover, .project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px -18px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06) inset;
+  }
+  .hub-card .hub-card-media img, .tool-card-media img, .product-card img, .project-card img {
+    transition: transform .6s cubic-bezier(.22,.61,.36,1);
+  }
+  .hub-card:hover .hub-card-media img, .tool-card:hover .tool-card-media img,
+  .product-card:hover img, .project-card:hover img { transform: scale(1.05); }
+
+  /* لمعة تمر على البطاقة */
+  .hub-card::after, .cat-card::after, .tool-card::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+    background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.07) 48%, transparent 62%);
+    transform: translateX(120%); transition: transform .8s ease;
+  }
+  .hub-card:hover::after, .cat-card:hover::after, .tool-card:hover::after { transform: translateX(-120%); }
+  .hub-card, .cat-card, .tool-card { position: relative; overflow: hidden; }
+
+  /* ميلان خفيف مع مؤشر (يُفعّل من JS) */
+  .mo-tilt { transform-style: preserve-3d; transition: transform .18s ease-out, box-shadow .35s ease; }
+  .mo-tilt:hover { transform: none; } /* JS يملك التحويل أثناء الميلان */
+
+  /* أزرار مغناطيسية (JS) */
+  .mo-magnet { transition: transform .18s ease-out; }
+}
+
+/* ---------- أزرار: ضغطة حية (كل الأجهزة) ---------- */
+.btn:active, .filter-btn:active, .icon-btn:active { transform: scale(.96); }
+.btn, .filter-btn, .icon-btn { transition: transform .18s ease, box-shadow .25s ease, background-color .25s ease, color .25s ease, border-color .25s ease; }
+
+/* ---------- ظهور متتابع للشبكات (JS يضيف mo-in) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .mo-stagger > * {
+    opacity: 0; transform: translateY(22px);
+    transition: opacity .55s ease, transform .55s cubic-bezier(.22,.61,.36,1);
+  }
+  .mo-stagger.mo-in > * { opacity: 1; transform: none; }
+  .mo-stagger.mo-in > *:nth-child(1) { transition-delay: .03s; }
+  .mo-stagger.mo-in > *:nth-child(2) { transition-delay: .08s; }
+  .mo-stagger.mo-in > *:nth-child(3) { transition-delay: .13s; }
+  .mo-stagger.mo-in > *:nth-child(4) { transition-delay: .18s; }
+  .mo-stagger.mo-in > *:nth-child(5) { transition-delay: .23s; }
+  .mo-stagger.mo-in > *:nth-child(6) { transition-delay: .28s; }
+  .mo-stagger.mo-in > *:nth-child(7) { transition-delay: .33s; }
+  .mo-stagger.mo-in > *:nth-child(8) { transition-delay: .38s; }
+  .mo-stagger.mo-in > *:nth-child(n+9) { transition-delay: .43s; }
+
+  /* عناوين الأقسام: خط يُرسم تحت العنوان */
+  .section-head h2, .section-head .section-title {
+    position: relative; display: inline-block;
+  }
+  .section-head h2::after, .section-head .section-title::after {
+    content: ""; position: absolute; bottom: -8px; inset-inline-start: 0;
+    width: 0; height: 3px; border-radius: 3px;
+    background: linear-gradient(90deg, var(--accent, #f5b301), transparent);
+    transition: width .8s cubic-bezier(.22,.61,.36,1) .25s;
+  }
+  .section-head.visible h2::after, .section-head.visible .section-title::after,
+  .section-head.mo-in h2::after, .section-head.mo-in .section-title::after { width: 72px; }
+
+  /* دخول البطل (JS يضيف mo-hero-in على body) */
+  body:not(.mo-hero-in) .welcome .title-top,
+  body:not(.mo-hero-in) .welcome .title-main,
+  body:not(.mo-hero-in) .welcome .search-wrap { opacity: 0; transform: translateY(26px); }
+  .welcome .title-top, .welcome .title-main, .welcome .search-wrap {
+    transition: opacity .7s ease, transform .7s cubic-bezier(.22,.61,.36,1);
+  }
+  body.mo-hero-in .welcome .title-main { transition-delay: .12s; }
+  body.mo-hero-in .welcome .search-wrap { transition-delay: .26s; }
+
+  /* عدّادات الأرقام (JS) */
+  .mo-count { font-variant-numeric: tabular-nums; }
+}
+
+/* ---------- تركيز واضح للوصول ---------- */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent, #f5b301); outline-offset: 2px; border-radius: 6px;
+}
+
+/* ---------- إيقاف كامل عند تفضيل تقليل الحركة ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .mo-stagger > * { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .hub-card, .cat-card, .tool-card, .product-card, .project-card,
+  .hub-card .hub-card-media img, .btn, .filter-btn { transition: none !important; }
+  body:not(.mo-hero-in) .welcome .title-top,
+  body:not(.mo-hero-in) .welcome .title-main,
+  body:not(.mo-hero-in) .welcome .search-wrap { opacity: 1 !important; transform: none !important; }
+}
