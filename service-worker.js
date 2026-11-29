@@ -12,7 +12,7 @@
    
 ======================================== */
 
-const CACHE_VERSION = "v3.5.26";
+const CACHE_VERSION = "v3.5.27";
 const STATIC_CACHE = `eng-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `eng-runtime-${CACHE_VERSION}`;
 
@@ -61,6 +61,7 @@ const CORE_ASSETS = [
     "./js/eng-bot.js",
     "./js/pdf-export.js",
     "./js/favorites.js",
+    "./js/card-covers.js",
     "./js/content-manager.js",
     "./js/analytics.js",
     "./js/install-banner.js",

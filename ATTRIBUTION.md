@@ -34,3 +34,10 @@ Hub card images (assets/hub/v2/, 2026-11-28):
 - `settings.webp` — "Gears" by BinaryApe, CC BY 2.0, https://www.flickr.com/photos/93001633@N00/4882162452 (via Openverse)
 
 - `v3/boq-fire.webp` — user pack 1 `fire_pump_room.jpg` (replaced sprinkler-network cover)
+
+## Card cover photos (Nov 29, 2026, Wikimedia Commons)
+- `assets/hub/v2/card-fav.webp`: "Ribbon bookmark and a paper bookmark (59430).jpg", CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Ribbon_bookmark_and_a_paper_bookmark_(59430).jpg
+- `card-wa.webp`: "Messaging on smartphone (22389367255).jpg", CC0, https://commons.wikimedia.org/wiki/File:Messaging_on_smartphone_(22389367255).jpg
+- `card-mail.webp`: "Lenovo G500s laptop-2903.jpg", CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Lenovo_G500s_laptop-2903.jpg
+- `card-call.webp`: "Telephone call box, Belfast - geograph.org.uk - 6644602.jpg", CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Telephone_call_box,_Belfast_-_geograph.org.uk_-_6644602.jpg
+- Other cards reuse existing site images (owner packs / Pexels / Openverse listed above).
