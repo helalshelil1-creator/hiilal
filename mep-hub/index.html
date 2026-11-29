@@ -54872,5 +54872,76 @@ Object.assign(CALCS, {
   },
 });
 </script>
+<script id="mep-calcs-b60">
+/* ===== Batch 60: fire pump curve check, hydrant flow test, detector spacing ===== */
+Object.assign(CALCS, {
+  firePumpCurveCheck:{
+    name:'فحص منحنى طلمبة الحريق (NFPA 20)',
+    fields:[
+      {k:'dem', label:'الطلب المطلوب من الشبكة', unit:'gpm', def:1000, min:1},
+      {k:'rated', label:'تصرف الطلمبة المقنن', unit:'gpm', def:1000, min:1},
+      {k:'pr', label:'الضغط المقنن', unit:'bar', def:8, min:0.1},
+      {k:'p150', label:'الضغط عند 150% من التصرف', unit:'bar', def:5.5, min:0},
+      {k:'pshut', label:'ضغط الغلق (Shutoff)', unit:'bar', def:10, min:0},
+    ],
+    run(v){
+      const need150=0.65*v.pr, maxShut=1.40*v.pr;
+      const c1=v.rated>=v.dem;
+      const c2=v.p150>=need150;
+      const c3=v.pshut<=maxShut;
+      const fails=[];
+      if(!c1) fails.push('التصرف المقنن أقل من الطلب');
+      if(!c2) fails.push('الضغط عند 150% أقل من 65% من المقنن');
+      if(!c3) fails.push('ضغط الغلق أعلى من 140% من المقنن');
+      return {
+        main:(fails.length? 'مرفوض: '+fails.join(' · ') : 'مطابق للمنحنى')+' · <bdi>'+v.rated+'/'+v.dem+' gpm</bdi>',
+        steps:'1) شرط السعة: التصرف المقنن '+v.rated+' ≥ الطلب '+v.dem+' → '+(c1?'مطابق':'غير مطابق')+'\n2) شرط 150%: الضغط عند 150% لازم ≥ 65% × '+v.pr+' = '+need150.toFixed(2)+' bar، والقيمة '+v.p150+' → '+(c2?'مطابق':'غير مطابق')+'\n3) شرط الغلق: ضغط الغلق لازم ≤ 140% × '+v.pr+' = '+maxShut.toFixed(2)+' bar، والقيمة '+v.pshut+' → '+(c3?'مطابق':'غير مطابق')+'\n4) النتيجة: '+(fails.length? fails.join(' / ') : 'الطلمبة تقع داخل حدود منحنى NFPA 20'),
+        status: fails.length? 'bad':'ok',
+        note:'NFPA 20 بيحدد شكل منحنى طلمبة الحريق: تصرف مقنن (100%) وضغط مقنن، وعند 150% من التصرف المقنن الضغط لازم يفضل 65% على الأقل من الضغط المقنن، وضغط الغلق (بدون تصرف) مينفعش يزيد عن 140% من المقنن. كمان التصرف المقنن لازم يغطي طلب الشبكة المحسوب من NFPA 13/14 (مرشات + خراطيم أو standpipes). الحاسبة دي فحص سريع للاختيار مش بديل عن منحنى الشركة المصنعة المعتمد — القيم لازم تكون من المنحنى الفعلي للطلمبة اللي هتتورّد.'
+      };
+    }
+  },
+  hydrantFlowTest:{
+    name:'تدفق الهيدرانت من اختبار التدفق (NFPA 291)',
+    fields:[
+      {k:'p', label:'ضغط البيتوت', unit:'psi', def:40, min:0.1},
+      {k:'d', label:'قطر فوهة الاختبار', unit:'inch', def:2.5, min:0.5},
+      {k:'c', label:'معامل الفوهة C', unit:'-', def:0.9, min:0.3},
+    ],
+    run(v){
+      const q=29.83*v.c*v.d*v.d*Math.sqrt(v.p);
+      const lmin=q*3.78541;
+      return {
+        main:'<bdi>'+q.toFixed(0)+' gpm</bdi> · <bdi>'+lmin.toFixed(0)+' L/min</bdi> · <bdi>'+(lmin/60).toFixed(1)+' L/s</bdi>',
+        steps:'1) Q = 29.83 × C × d² × √P\n2) = 29.83 × '+v.c+' × '+v.d+'² × √'+v.p+'\n3) = 29.83 × '+v.c+' × '+(v.d*v.d).toFixed(2)+' × '+Math.sqrt(v.p).toFixed(3)+'\n4) = '+q.toFixed(1)+' gpm = '+lmin.toFixed(0)+' L/min = '+(lmin/60).toFixed(2)+' L/s',
+        status: v.c>1?'warn':'ok',
+        note:'معادلة اختبار تدفق الهيدرانت في NFPA 291: Q = 29.83 × C × d² × √P، حيث Q بالجالون/دقيقة، d قطر الفوهة بالبوصة، P ضغط البيتوت بالpsi، وC معامل الفوهة (0.9 للفوهة الملساء، وبيقل حسب نوع الفوهة وحالتها). الاختبار بيقيس التدفق عند ضغط متبقي معروف، وبعدها بنمد خط على رسم الشبكة (أو نحسب بمعامل الانخفاض) للوصول للتدفق المتاح عند ضغط متبقي 20 psi — وده الرقم اللي بيتقارن بطلب المرشات. لازم يتسجل مع القراءة: ضغط السكون، الضغط المتبقي، وقطر ومقاس الفوهة.'
+      };
+    }
+  },
+  alarmDetectorSpacing:{
+    name:'توزيع كواشف الإنذار (NFPA 72)',
+    fields:[
+      {k:'area', label:'مساحة المكان', unit:'m²', def:200, min:1},
+      {k:'tp', label:'نوع الكاشف', type:'select', opts:[['smoke','دخان — سقف مستوى'],['heat','حرارة']], def:'smoke'},
+    ],
+    run(v){
+      const lim={smoke:{sp:9.1,cov:84},heat:{sp:15.2,cov:232}}[v.tp];
+      const byArea=Math.ceil(v.area/lim.cov);
+      const side=Math.sqrt(v.area);
+      const rows=Math.ceil(side/lim.sp), cols=Math.ceil(side/lim.sp);
+      const grid=rows*cols;
+      const n=Math.max(byArea,grid);
+      const actual=v.area/n;
+      return {
+        main:'<bdi>'+n+'</bdi> كاشف · تغطية <bdi>'+actual.toFixed(1)+' m²</bdi> · شبكة <bdi>'+rows+'×'+cols+'</bdi>',
+        steps:'1) الحد الأدنى بالمساحة = '+v.area+' ÷ '+lim.cov+' m² = '+byArea+' كاشف\n2) طول الضلع = √'+v.area+' = '+side.toFixed(1)+' m\n3) الشبكة = '+rows+' × '+cols+' = '+grid+' كاشف بمسافة أقصاها '+lim.sp+' m\n4) العدد المطلوب = أكبر القيمتين = '+n+' كاشف\n5) التغطية الفعلية للكاشف = '+v.area+' ÷ '+n+' = '+actual.toFixed(1)+' m²',
+        status: actual>lim.cov?'warn':'ok',
+        note:'NFPA 72 للسقوف المستوية: كاشف الدخان أقصى مسافة 9.1 m (30 ft) وأقصى مساحة تغطية 84 m² (900 ft²) للكاشف، وكاشف الحرارة 15.2 m (50 ft) و232 m² (2500 ft²). المسافات دي بتقل مع ارتفاع السقف وبوجود الكمرات أو السقوف المعلقة، ولازم كمان مسافة 0.9 m على الأقل من الحوائط. الكواشف مش بتتوزع على المساحة بس — لازم تراعي مخارج الهواء والتكييف والمناطق اللي فيها دخان عادي (مطابخ/حمامات) حسب متطلبات الكود.'
+      };
+    }
+  },
+});
+</script>
 </body>
 </html>
