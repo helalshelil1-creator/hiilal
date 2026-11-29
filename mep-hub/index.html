@@ -27987,7 +27987,56 @@ Object.assign(CALCS, {
       };
     }
   },
+})
+Object.assign(CALCS, {
+  voltDropSizing:{
+    name:'المقطع من هبوط الجهد',
+    fields:[
+      {k:'I', label:'تيار الحمل', unit:'A', def:60},
+      {k:'L', label:'طول الدائرة', unit:'m', def:50},
+      {k:'dv', label:'هبوط الجهد المسموح', unit:'%', def:3},
+      {k:'ph', label:'النظام', type:'select', opts:[['1','أحادي الفاز 230V'],['3','ثلاثي الفاز 400V']], def:'3'},
+      {k:'mat', label:'الموصل', type:'select', opts:[['0.0225','نحاس'],['0.036','ألومنيوم']], def:'0.0225'},
+      {k:'pf', label:'معامل القدرة', unit:'', def:0.9, min:0, max:1},
+    ],
+    run(v){
+      // S = k*rho*L*I*cosphi / (dV volts); k=2 (1ph) or sqrt(3) (3ph)
+      const U = v.ph==='3' ? 400 : 230;
+      const dvV = U * v.dv / 100;
+      const k = v.ph==='3' ? Math.sqrt(3) : 2;
+      const S = k * parseFloat(v.mat) * v.L * v.I * v.pf / dvV;
+      const std = [1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240,300];
+      const chosen = std.find(x=>x>=S);
+      return {
+        main:'S ≥ '+S.toFixed(1)+' mm² ← القياسي '+(chosen?chosen+' mm²':'>300 — راجع التصميم'),
+        steps:'ΔV = '+U+' × '+v.dv+'% = '+dvV.toFixed(1)+' V\nS = k×ρ×L×I×cosφ / ΔV\nS = '+k.toFixed(3)+' × '+v.mat+' × '+v.L+' × '+v.I+' × '+v.pf+' / '+dvV.toFixed(1)+' = '+S.toFixed(1)+' mm²',
+        status:'ok',
+        note:'المعادلة المقاومية المبسطة لحساب المقطع من هبوط الجهد (ρ عند حرارة التشغيل: 22.5 نحاس/36 ألومنيوم مΩ.مم²/م، Schneider EIG). هذه خطوة واحدة — المقطع النهائي هو الأكبر من: الأمبيرية (حاسبة اختيار المقطع)، هبوط الجهد، والتحمل الأدياباتي. تجاهل المفاعلة متحفظ للمقاطع الصغيرة؛ فوق 120مم² راجع الحساب الكامل.'
+      };
+    }
+  },
+  energyCost:{
+    name:'الاستهلاك السنوي والتكلفة',
+    fields:[
+      {k:'P', label:'قدرة الحمل', unit:'kW', def:10},
+      {k:'h', label:'ساعات التشغيل اليومية', unit:'h', def:8},
+      {k:'days', label:'أيام التشغيل في السنة', unit:'', def:300},
+      {k:'rate', label:'سعر الكيلووات ساعة', unit:'عملتك/kWh', def:1.5},
+    ],
+    run(v){
+      const kwh = v.P * v.h * v.days;
+      const cost = kwh * v.rate;
+      const co2 = kwh * 0.475; // Egypt grid emission factor ~0.475 kgCO2/kWh (IEA published estimate range 0.45-0.5)
+      return {
+        main:kwh.toFixed(0)+' kWh/سنة · '+cost.toFixed(0)+' بالعملة المدخلة',
+        steps:'E = P × h × أيام = '+v.P+' × '+v.h+' × '+v.days+' = '+kwh.toFixed(0)+' kWh\nالتكلفة = '+kwh.toFixed(0)+' × '+v.rate+' = '+cost.toFixed(0),
+        status:'ok',
+        note:'معادلة طاقة مباشرة. سعر الكيلووات مدخل من فاتورتك الفعلية (شرائح مصر تتغير — استخدم شريحتك الحالية). الانبعاثات التقديرية ≈ '+co2.toFixed(0)+' كجم CO2/سنة بمعامل شبكة تقديري 0.475 كجم/kWh (متوسط نطاق تقديرات IEA للشبكات المعتمدة على الغاز 0.45-0.5) — للمقارنات فقط.'
+      };
+    }
+  },
 });
+;
 ;
 ;
 ;
