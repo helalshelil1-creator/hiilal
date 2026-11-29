@@ -54405,7 +54405,8 @@ SYS_TOPICS['fire-fighting'] = [
       var n=document.createElement('div');
       n.className='note tip';
       n.style.cssText='margin-top:8px;font-size:12px';
-      n.textContent='الأزرار دي بتصدّر نتيجة الحاسبة الحالية: المدخلات + النتيجة + خطوات الحساب + الملاحظات (CSV / Excel / Word / PDF / Email).';
+      n.innerHTML='الأزرار دي بتصدّر نتيجة الحاسبة الحالية: المدخلات + النتيجة + خطوات الحساب + الملاحظات (CSV / Excel / Word / PDF / Email). '+
+        '<button class="btn small" style="margin-inline-start:8px" onclick="openCalcGuide()">دليل الحاسبات</button>';
       bar.parentNode.insertBefore(n, bar.nextSibling);
     }catch(e){}
   }
@@ -54415,6 +54416,130 @@ SYS_TOPICS['fire-fighting'] = [
   }
 
   window.MEPCalcExport = {model:model, csv:toCSV, excel:toExcel, word:toWord, pdf:toPDF, email:emailText, hasResult:hasResult};
+})();
+</script>
+<script id="mep-calc-guide">
+/* ===== CALCULATOR GUIDE — دليل الحاسبات ===== */
+(function(){
+  'use strict';
+  function esc(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function defaults(c){
+    var v={};
+    (c.fields||[]).forEach(function(f){
+      v[f.k] = (f.type==='select') ? (f.def!==undefined ? f.def : (f.opts&&f.opts[0] ? f.opts[0][0] : '')) : (f.def!==undefined ? f.def : 1);
+    });
+    return v;
+  }
+  function probe(c){
+    var out={ex:'',note:c.note||'',steps:[]};
+    try{
+      var r=c.run(defaults(c)); if(!r) return out;
+      if(r.mainRows && r.mainRows.length) out.ex=r.mainRows.join(' · ');
+      else out.ex=String(r.main||'').replace(/<[^>]+>/g,'');
+      if(r.note) out.note=r.note;
+      if(typeof r.steps==='string'){ if(r.steps.trim()) out.steps=[r.steps]; }
+      else if(r.steps && r.steps.length) out.steps=[].slice.call(r.steps);
+    }catch(e){}
+    return out;
+  }
+
+  window.openCalcGuide = function(){
+    var old=document.getElementById('calcGuideOverlay'); if(old) old.remove();
+    var wrap=document.createElement('div');
+    wrap.id='calcGuideOverlay';
+    wrap.style.cssText='position:fixed;inset:0;z-index:2147482000;background:#020a14;overflow:auto;-webkit-overflow-scrolling:touch';
+    var inner=document.createElement('div');
+    inner.dir='rtl';
+    inner.style.cssText='max-width:900px;margin:0 auto;padding:16px 14px 60px';
+    inner.innerHTML=window.viewCalcGuide();
+    wrap.appendChild(inner);
+    wrap.addEventListener('click', function(e){ if(e.target===wrap) window.closeCalcGuide(); });
+    document.body.appendChild(wrap);
+    document.body.style.overflow='hidden';
+    return false;
+  };
+  window.closeCalcGuide = function(){
+    var w=document.getElementById('calcGuideOverlay'); if(w) w.remove();
+    document.body.style.overflow='';
+    return false;
+  };
+  window.openCalcFromGuide = function(k){
+    window.closeCalcGuide();
+    try{
+      state.calc=k; navigate('calculators');
+      setTimeout(function(){
+        var el=document.getElementById('calcOut')||document.querySelector('.calc-tabs, .tab-bar');
+        if(el && el.scrollIntoView) el.scrollIntoView({block:'center',behavior:'smooth'});
+      },380);
+    }catch(e){}
+    return false;
+  };
+
+  window.cgFilter = function(q){
+    q=String(q||'').toLowerCase().trim();
+    var items=document.querySelectorAll('.cg-item'), shown=0;
+    [].forEach.call(items,function(el){
+      var hit = !q || (el.getAttribute('data-name')||'').indexOf(q)>=0;
+      el.style.display = hit ? '' : 'none';
+      if(hit) shown++;
+    });
+    var c=document.getElementById('cgCount'); if(c) c.textContent = shown;
+  };
+
+  window.viewCalcGuide = function(){
+    var keys=Object.keys(CALCS), withNote=0;
+    var items=keys.map(function(k){
+      var c=CALCS[k];
+      var inp=(c.fields||[]).map(function(f){
+        var lbl=String(f.label||'');
+        var unit=f.unit?String(f.unit):'';
+        var dup=unit && (lbl.indexOf(unit)>=0);
+        return '<li>'+esc(lbl)+((unit && !dup)? ' · '+esc(unit) : '')+' <span style="color:var(--muted);font-size:11.5px">(افتراضي: '+esc(f.def)+')</span></li>';
+      }).join('');
+      var pr=probe(c);
+      var ex=pr.ex, note=pr.note;
+      if(note) withNote++;
+      return '<div class="cg-item card" data-name="'+esc((c.name+' '+k).toLowerCase())+'">'+
+        '<div class="cg-head"><b>'+esc(c.name)+'</b>'+
+        '<button class="btn small" onclick="openCalcFromGuide(\''+k+'\')">افتح ◂</button></div>'+
+        '<div class="cg-lbl">المدخلات</div><ul class="cg-in">'+inp+'</ul>'+
+        (ex ? '<div class="cg-ex"><div class="cg-lbl">مثال بالقيم الافتراضية</div><div dir="auto">'+esc(ex)+'</div></div>' : '')+
+        (note ? '<details class="cg-note"><summary>ملاحظات وحدود الاستخدام والمراجع</summary><div dir="auto">'+esc(note)+'</div>'+(pr.steps.length?'<ul class="cg-steps">'+pr.steps.map(function(x){return '<li>'+esc(String(x).replace(/<[^>]+>/g,''))+'</li>';}).join('')+'</ul>':'')+'</details>' : '')+
+        '</div>';
+    }).join('');
+
+    return ''+
+    '<style>'+
+    '.cg-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;font-size:15px}'+
+    '.cg-lbl{color:var(--primary);font-size:12px;letter-spacing:.04em;margin:8px 0 4px;font-weight:700}'+
+    '.cg-in{margin:0;padding-inline-start:18px;font-size:12.5px;line-height:1.9}'+
+    '.cg-ex{font-size:12.5px;background:rgba(12,189,232,.07);border:1px solid rgba(12,189,232,.25);border-radius:8px;padding:8px 10px;margin-top:8px}'+
+    '.cg-note{margin-top:8px;font-size:12.5px;line-height:1.8}'+
+    '.cg-note>div,.cg-steps li{unicode-bidi:plaintext;text-align:start}'+
+    '.cg-ex>div{unicode-bidi:plaintext;text-align:start}'+
+    '.cg-note summary{cursor:pointer;color:var(--muted);font-size:12px}'+
+    '.cg-steps{margin:6px 0 0;padding-inline-start:18px;font-size:12px;line-height:1.85;color:var(--muted);list-style:disc}'+
+    '.cg-item{margin:10px 0}'+
+    '@media print{body>*:not(#calcGuideOverlay){display:none!important}'+
+    '#calcGuideOverlay{position:static!important;overflow:visible!important;background:#fff!important}'+
+    '#calcGuideOverlay .cg-item{break-inside:avoid;page-break-inside:avoid}'+
+    '#calcGuideOverlay .cg-note[open]>div,#calcGuideOverlay .cg-note[open] .cg-steps{display:block}'+
+    '.cg-search,#calcGuideOverlay button{display:none!important}}'+
+    '.cg-search{width:100%;padding:10px 12px;background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:10px;color:var(--fg);font:inherit;font-size:13px;margin:10px 0}'+
+    '</style>'+
+    '<div class="eyebrow" style="margin-bottom:10px">// CALCULATOR GUIDE · '+keys.length+' CALCULATORS</div>'+
+    '<h1 class="h1">دليل الحاسبات</h1>'+
+    '<p class="sub">لكل حاسبة: المدخلات المطلوبة، مثال محسوب بالقيم الافتراضية، وحدود الاستخدام والمراجع. الأرقام كلها من تشغيل الحاسبة نفسها.</p>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">'+
+      '<button class="btn small primary" onclick="closeCalcGuide()">✕ إغلاق</button>'+
+      '<button class="btn small" onclick="window.print()">▤ طباعة الدليل</button>'+
+      '<span class="pill cyan">'+keys.length+' حاسبة</span><span class="pill green">'+withNote+' بملاحظات مرجعية</span>'+
+    '</div>'+
+    '<input class="cg-search" id="cgSearch" placeholder="ابحث باسم الحاسبة…" oninput="cgFilter(this.value)">'+
+    '<div class="note" style="font-size:12px">المعروض: <b id="cgCount">'+keys.length+'</b> حاسبة</div>'+
+    items;
+  };
+
 })();
 </script>
 </body>
