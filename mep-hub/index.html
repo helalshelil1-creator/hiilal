@@ -27846,7 +27846,56 @@ Object.assign(CALCS, {
       };
     }
   },
+})
+Object.assign(CALCS, {
+  flowConvert:{
+    name:'تحويل وحدات التدفق',
+    fields:[
+      {k:'val', label:'القيمة', unit:'', def:100, allowNeg:true},
+      {k:'from', label:'من وحدة', type:'select', opts:[['1','L/s'],['0.277778','m³/h'],['0.471947','CFM (قدم³/دقيقة)'],['0.0630902','GPM (أمريكي)']], def:'0.277778'},
+    ],
+    run(v){
+      const lps = v.val * parseFloat(v.from);
+      const rows = [
+        'L/s: '+lps.toFixed(3),
+        'm³/h: '+(lps/0.277778).toFixed(3),
+        'CFM: '+(lps/0.471947).toFixed(2),
+        'GPM (US): '+(lps/0.0630902).toFixed(3),
+      ];
+      return {
+        mainRows: rows,
+        main:'',
+        steps:'الأساس L/s: 1 m³/h = 0.27778 L/s · 1 CFM = 0.47195 L/s · 1 GPM(US) = 0.06309 L/s',
+        status:'ok',
+        note:'عوامل تحويل تعريفية قياسية (الجالون الأمريكي = 3.78541 لتر بالضبط). تنطبق على تدفق الماء والهواء معًا — وحدة التدفق الحجمي واحدة.'
+      };
+    }
+  },
+  powerConvert:{
+    name:'تحويل وحدات القدرة والتبريد',
+    fields:[
+      {k:'val', label:'القيمة', unit:'', def:10, allowNeg:true},
+      {k:'from', label:'من وحدة', type:'select', opts:[['1','kW'],['0.7457','HP (حصان ميكانيكي)'],['0.293071','BTU/h (بالألف)'],['3.51685','TR (طن تبريد)']], def:'1'},
+    ],
+    run(v){
+      const kw = v.val * parseFloat(v.from);
+      const rows = [
+        'kW: '+kw.toFixed(4),
+        'HP: '+(kw/0.7457).toFixed(3),
+        'BTU/h: '+(kw*3412.142).toFixed(1),
+        'TR طن تبريد: '+(kw/3.51685).toFixed(3),
+      ];
+      return {
+        mainRows: rows,
+        main:'',
+        steps:'الأساس kW: 1 HP = 0.7457 kW · 1 kW = 3412.14 BTU/h · 1 TR = 3.51685 kW = 12000 BTU/h',
+        status:'ok',
+        note:'1 طن تبريد = 12000 BTU/h = 3.517 kW بالتعريف (ASHRAE). الحصان هنا الميكانيكي (mechanical HP)؛ الحصان المتري = 0.7355 kW.'
+      };
+    }
+  },
 });
+;
 ;
 ;
 ;
