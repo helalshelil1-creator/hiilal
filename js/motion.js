@@ -214,7 +214,21 @@
     document.querySelectorAll(".nav-links a.active, .bottom-nav-item.active").forEach(function (a) {
       a.setAttribute("aria-current", "page");
     });
+    // بطاقات المنصة القابلة للنقر (div بمعالج نقر مفوّض): اجعلها قابلة للتركيز وتعمل بـ Enter/Space
+    document.querySelectorAll(".card.hoverable[data-nav]:not([tabindex])").forEach(function (el) {
+      el.setAttribute("tabindex", "0");
+      el.setAttribute("role", "link");
+    });
   }
+
+  /* Enter/Space يفعّل البطاقات القابلة للنقر (تفويض واحد، يشمل ما يولد لاحقاً في الـSPA) */
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var el = e.target && e.target.closest ? e.target.closest(".card.hoverable[data-nav]") : null;
+    if (!el || el !== e.target && el.contains(e.target) && e.target.closest("a,button,input,select,textarea")) return;
+    if (e.key === " ") e.preventDefault();
+    el.click();
+  });
 
   function throttle(fn, ms) {
     var last = 0, queued = null;
@@ -240,7 +254,7 @@
       new MutationObserver(function () {
         if (pend) return;
         pend = true;
-        setTimeout(function () { pend = false; scanCounters(); }, 600);
+        setTimeout(function () { pend = false; scanCounters(); a11yExtras(); }, 600);
       }).observe(document.body, { childList: true, subtree: true });
     }
   });
