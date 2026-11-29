@@ -54730,5 +54730,80 @@ Object.assign(CALCS, {
   },
 });
 </script>
+<script id="mep-calcs-b58">
+/* ===== Batch 58: sprinkler layout, fire alarm battery, water pipe sizing ===== */
+Object.assign(CALCS, {
+  sprinklerSpacing:{
+    name:'توزيع الرشاشات ومسافاتها (NFPA 13)',
+    fields:[
+      {k:'area', label:'مساحة المكان', unit:'m²', def:200, min:1},
+      {k:'hz', label:'تصنيف الخطر', type:'select', opts:[['light','خفيف Light Hazard'],['ord','عادي Ordinary Hazard'],['extra','عالي Extra Hazard']], def:'light'},
+      {k:'s', label:'مسافة التوزيع بين الرشاشات', unit:'m', def:4.0, min:0.5},
+    ],
+    run(v){
+      const lim={light:{sp:4.6,cov:20.9},ord:{sp:4.6,cov:12.1},extra:{sp:3.7,cov:9.3}}[v.hz];
+      const cov=v.s*v.s;
+      const minHeads=Math.ceil(v.area/cov);
+      const side=Math.sqrt(v.area);
+      const rows=Math.ceil(side/v.s), cols=Math.ceil(side/v.s);
+      const heads=rows*cols;
+      const actual=v.area/heads;
+      const badSp=v.s>lim.sp, badCov=cov>lim.cov;
+      return {
+        main:'<bdi>'+heads+'</bdi> رشاشة · تغطية فعلية <bdi>'+actual.toFixed(1)+' m²</bdi> · شبكة <bdi>'+rows+'×'+cols+'</bdi>',
+        steps:'1) تغطية الرشاشة الواحدة عند مسافة '+v.s+' m = '+v.s+' × '+v.s+' = '+cov.toFixed(2)+' m²\n2) الحد الأدنى بالمساحة = المساحة ÷ التغطية = '+v.area+' ÷ '+cov.toFixed(2)+' = '+minHeads+' رشاشة\n3) طول الضلع = √'+v.area+' = '+side.toFixed(1)+' m\n4) الشبكة العملية = '+rows+' صف × '+cols+' عمود = '+heads+' رشاشة بمسافة '+v.s+' m\n5) التغطية الفعلية للرشاشة = '+v.area+' ÷ '+heads+' = '+actual.toFixed(2)+' m²\n6) حدود تصنيف الخطر المختار: أقصى مسافة '+lim.sp+' m وأقصى تغطية '+lim.cov+' m² للمرششة',
+        status: (badSp||badCov)?'warn':'ok',
+        note:'حدود NFPA 13 لتوزيع المرشات: أقصى مسافة بين الرشاشات وأقصى مساحة تغطية للمرششة الواحدة بتعتمد على تصنيف الخطر — خفيف 4.6 m و20.9 m²، عادي 4.6 m و12.1 m²، عالي 3.7 m و9.3 m² (والقيم دي بتختلف شوية حسب نظام الرشاش ونوع السقف). لو المسافة أو التغطية عدّت الحد الحاسبة بتحذّر. التوزيع هنا على شبكة مربعة منتظمة؛ التصميم الفعلي لازم يحترم حدود الجدران والكمرات والمسافة من الحوائط (نصف المسافة المسموحة) والتغطية تحت الأسقف المعلقة.'
+      };
+    }
+  },
+  fireAlarmBattery:{
+    name:'بطارية لوحة الإنذار (NFPA 72)',
+    fields:[
+      {k:'sb', label:'تيار الانتظار', unit:'mA', def:150, min:0},
+      {k:'al', label:'تيار الإنذار', unit:'mA', def:800, min:0},
+      {k:'sbh', label:'ساعات الانتظار المطلوبة', unit:'ساعة', def:24, min:0},
+      {k:'alm', label:'دقائق الإنذار المطلوبة', unit:'دقيقة', def:5, min:0},
+      {k:'der', label:'معامل التقادم (Derating)', unit:'-', def:1.2, min:1},
+    ],
+    run(v){
+      const sbAh=v.sb/1000*v.sbh;
+      const alAh=v.al/1000*(v.alm/60);
+      const req=(sbAh+alAh)*v.der;
+      const std=[2,4.5,7,9,12,18,26,33,42,55,75,100];
+      const pick=std.find(x=>x>=req)||Math.ceil(req);
+      return {
+        main:'مطلوب <bdi>'+req.toFixed(1)+' Ah</bdi> · أقرب مقاس <bdi>'+pick+' Ah</bdi>',
+        steps:'1) سحب الانتظار = '+v.sb+' mA × '+v.sbh+' ساعة = '+sbAh.toFixed(2)+' Ah\n2) سحب الإنذار = '+v.al+' mA × ('+v.alm+' ÷ 60) ساعة = '+alAh.toFixed(3)+' Ah\n3) الإجمالي قبل التقادم = '+(sbAh+alAh).toFixed(2)+' Ah\n4) × معامل التقادم '+v.der+' = '+req.toFixed(2)+' Ah\n5) أقرب مقاس بطارية قياسي ≥ المطلوب = '+pick+' Ah',
+        status: v.der<1.2?'warn':'ok',
+        note:'NFPA 72 بيطلب مصدر قدرة ثانوي (بطاريات) يكفي فترة انتظار + فترة إنذار: الشائع 24 ساعة انتظار + 5 دقائق إنذار، وبعض الإشغالات بتطلب فترات أطول حسب تصنيف المبنى وسلطة الاشتراطات. معامل التقادم المعتاد 1.2 (20% احتياطي لكبر البطارية وتقادمها) — لو أقل من 1.2 الحاسبة بتحذّر. الحساب ده على التيارات الكلية للوحة؛ لازم تستخدم تيار الانتظار والتيار الفعلي من كتالوج اللوحة والأجهزة الموصلة عليها، وتتأكد إن شاحن اللوحة يقدر يعيد شحن البطارية في المدة المطلوبة.'
+      };
+    }
+  },
+  waterPipeSize:{
+    name:'قطر ماسورة المياه من التدفق',
+    fields:[
+      {k:'q', label:'التدفق', unit:'L/s', def:5, min:0.01},
+      {k:'vmax', label:'أقصى سرعة مسموحة', unit:'m/s', def:1.5, min:0.1},
+    ],
+    run(v){
+      const qm3=v.q/1000;
+      const A=qm3/v.vmax;
+      const d=Math.sqrt(4*A/Math.PI)*1000;
+      const std=[15,20,25,32,40,50,65,80,100,125,150,200,250,300,350,400];
+      const pick=std.find(x=>x>=d)||Math.ceil(d);
+      const dIn=pick/1000;
+      const Areal=Math.PI*Math.pow(dIn/2,2);
+      const vreal=qm3/Areal;
+      return {
+        main:'قطر نظري <bdi>'+d.toFixed(1)+' mm</bdi> · مقاس قياسي <bdi>'+pick+' mm</bdi> · سرعة فعلية <bdi>'+vreal.toFixed(2)+' m/s</bdi>',
+        steps:'1) المساحة المطلوبة = Q ÷ V = ('+v.q+' ÷ 1000) ÷ '+v.vmax+' = '+A.toFixed(6)+' m²\n2) القطر النظري = √(4A ÷ π) = '+(d/1000).toFixed(4)+' m = '+d.toFixed(1)+' mm\n3) أقرب مقاس قياسي أكبر = '+pick+' mm\n4) السرعة الفعلية في المقاس المختار = '+qm3.toFixed(5)+' ÷ '+Areal.toFixed(6)+' = '+vreal.toFixed(2)+' m/s',
+        status: vreal>v.vmax*1.15?'warn':'ok',
+        note:'القطر بيتحدد من معادلة الاستمرارية Q = A × V، بحد سرعة أقصى: الشبكات المنزلية والتغذية عادة 1.0–2.0 m/s (السرعة العالية بترفع الفقد والصوت)، وشبكات الحريق بتسمح بسرعات أعلى لكن الفقد بيرتفع بمربع السرعة تقريبًا. المقاسات القياسية المستخدمة هنا: 15 حتى 400 mm. القطر ده قطر داخلي نظري — لازم تراعي جدول سماكات الماسورة (Schedule) ونوع المادة لأن القطر الداخلي بيختلف من مادة لمادة، وتتحقق من الفقد الفعلي بمعادلة Hazen-Williams على أطول مسار.'
+      };
+    }
+  },
+});
+</script>
 </body>
 </html>
