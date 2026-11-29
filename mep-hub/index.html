@@ -28206,6 +28206,69 @@ Object.assign(CALCS, {
     }
   },
 });
+Object.assign(CALCS, {
+  wallU:{
+    name:'معامل انتقال الحرارة U للجدار',
+    fields:[
+      {k:'t1', label:'الطبقة 1 — السمك', unit:'mm', def:200},
+      {k:'k1', label:'الطبقة 1 — التوصيل k', unit:'W/m·K', def:0.72},
+      {k:'t2', label:'الطبقة 2 — السمك', unit:'mm', def:50},
+      {k:'k2', label:'الطبقة 2 — التوصيل k', unit:'W/m·K', def:0.035},
+      {k:'t3', label:'الطبقة 3 — السمك', unit:'mm', def:15},
+      {k:'k3', label:'الطبقة 3 — التوصيل k', unit:'W/m·K', def:0.5},
+      {k:'rsi', label:'مقاومة السطح الداخلي Rsi', unit:'m²K/W', def:0.13},
+      {k:'rso', label:'مقاومة السطح الخارجي Rso', unit:'m²K/W', def:0.04},
+      {k:'dT', label:'فرق الحرارة بين الوجهين', unit:'K', def:15},
+    ],
+    run(v){
+      const layers=[[v.t1,v.k1],[v.t2,v.k2],[v.t3,v.k3]].filter(l=>l[0]>0 && l[1]>0);
+      let Rs=0, rows=[];
+      layers.forEach((l,i)=>{ const R=(l[0]/1000)/l[1]; Rs+=R; rows.push('الطبقة '+(i+1)+': '+(l[0]/1000).toFixed(3)+' ÷ '+l[1]+' = '+R.toFixed(3)); });
+      const Rt = v.rsi + Rs + v.rso;
+      const U = 1/Rt;
+      const q = U*v.dT;
+      return {
+        main:'<bdi>U = '+U.toFixed(3)+' W/m²·K</bdi> · المقاومة الكلية <bdi>'+Rt.toFixed(3)+' m²K/W</bdi> · الفقد <bdi>'+q.toFixed(1)+' W/m²</bdi>',
+        steps:'1) مقاومة كل طبقة = السمك بالمتر ÷ التوصيلية\n'+rows.join('\n')+'\n2) مقاومة الطبقات = '+Rs.toFixed(3)+'\n3) المقاومة الكلية = '+v.rsi+' + '+Rs.toFixed(3)+' + '+v.rso+' = '+Rt.toFixed(3)+' m²K/W\n4) U = 1 ÷ '+Rt.toFixed(3)+' = '+U.toFixed(3)+' W/m²·K\n5) التدفق الحراري = U × ΔT = '+U.toFixed(3)+' × '+v.dT+' = '+q.toFixed(1)+' W/m²',
+        status: U > 1.5 ? 'warn' : 'ok',
+        note:'U = 1 ÷ (Rsi + Σ سمك/توصيلية + Rso) — قانون التوصيل في الحالة المستقرة (ASHRAE Fundamentals / ISO 6946). مقاومة السطح الداخلي 0.13 والخارجي 0.04 للجدران ذات التدفق الأفقي (ISO 6946)؛ الأسقف والأرضيات ليها قيم مختلفة. توصيلية المواد (k) بتتغير مع الرطوبة والحرارة — خدها من كتالوج المادة أو الكود المحلي. حدود U المسموحة تختلف حسب الكود وموقع المشروع، راجع الاشتراط المعتمد عندك — الحاسبة بتحسب القيمة الفعلية بس ومش بتحكم على المطابقة.'
+      };
+    }
+  },
+  pipeHeatLoss:{
+    name:'فقد الحرارة من ماسورة معزولة',
+    fields:[
+      {k:'od', label:'القطر الخارجي للماسورة', unit:'mm', def:60},
+      {k:'t', label:'سمك العزل', unit:'mm', def:30},
+      {k:'k', label:'توصيلية العزل', unit:'W/m·K', def:0.04},
+      {k:'tf', label:'حرارة السائل داخل الماسورة', unit:'°C', def:6},
+      {k:'ta', label:'حرارة الهواء المحيط', unit:'°C', def:32},
+      {k:'rh', label:'الرطوبة النسبية للهواء', unit:'%', def:60},
+      {k:'h', label:'معامل الحمل الحراري السطحي', unit:'W/m²·K', def:8},
+      {k:'L', label:'طول الماسورة', unit:'m', def:20},
+    ],
+    run(v){
+      const r1=v.od/2000, r2=r1+v.t/1000;
+      const Ri=Math.log(r2/r1)/(2*Math.PI*v.k);
+      const Ro=1/(v.h*2*Math.PI*r2);
+      const Rt=Ri+Ro;
+      const qp=(v.tf-v.ta)/Rt;
+      const qabs=Math.abs(qp);
+      const ts=v.ta+qp*Ro;
+      const g=Math.log(v.rh/100)+(17.62*v.ta)/(243.12+v.ta);
+      const td=(243.12*g)/(17.62-g);
+      const cond = ts < td;
+      const total=Math.abs(qp)*v.L/1000;
+      return {
+        main:'فقد <bdi>'+qabs.toFixed(1)+' W/m</bdi> · إجمالي <bdi>'+total.toFixed(2)+' kW</bdi> · حرارة السطح <bdi>'+ts.toFixed(1)+'°C</bdi>',
+        steps:'1) نصف القطر الداخلي للعزل r₁ = '+v.od+' ÷ 2000 = '+r1.toFixed(4)+' m\n2) نصف القطر الخارجي r₂ = '+r1.toFixed(4)+' + '+(v.t/1000).toFixed(3)+' = '+r2.toFixed(4)+' m\n3) مقاومة العزل = ln(r₂/r₁) ÷ (2π × k) = '+Math.log(r2/r1).toFixed(4)+' ÷ '+(2*Math.PI*v.k).toFixed(4)+' = '+Ri.toFixed(3)+' K·m/W\n4) مقاومة السطح = 1 ÷ (h × 2π × r₂) = '+Ro.toFixed(3)+' K·m/W\n5) الفقد لكل متر = ΔT ÷ (مقاومة العزل + السطح) = '+(v.tf-v.ta).toFixed(1)+' ÷ '+Rt.toFixed(3)+' = '+qp.toFixed(1)+' W/m\n6) حرارة السطح = حرارة الهواء + (الفقد × مقاومة السطح) = '+v.ta+' + ('+qp.toFixed(1)+' × '+Ro.toFixed(3)+') = '+ts.toFixed(1)+'°C\n7) نقطة الندى عند '+v.ta+'°C و'+v.rh+'% ≈ '+td.toFixed(1)+'°C',
+        status: cond ? 'bad' : 'ok',
+        note:(cond ? '⚠ حرارة سطح العزل ('+ts.toFixed(1)+'°C) أقل من نقطة الندى ('+td.toFixed(1)+'°C) — السطح هيتكثف عليه ماء. زوّد سمك العزل أو استخدم عزل ببخار حاجز (Vapor Barrier) مناسب. ' : 'حرارة السطح أعلى من نقطة الندى، فلا تكاثف متوقع عند الظروف المدخلة. ')+'المقاومة الحرارية للماسورة الأسطوانية = ln(r₂/r₁)/(2πk) والحمل السطحي 1/(h·2π·r₂) (ASHRAE Fundamentals — توصيل في الحالة المستقرة). نقطة الندى بمعادلة Magnus. معامل الحمل السطحي h = 8 W/m²·K قيمة شائعة للهواء الساكن/حركة هواء طبيعية؛ في الهواء المفتوح أو غرف الماكينات قيمته أعلى. الحساب بيفترض سطح خارجي نضيف وإشعاع مضمن داخل h.'
+      };
+    }
+  },
+});
+
 
 ;
 ;
