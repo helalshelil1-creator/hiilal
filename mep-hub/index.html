@@ -28075,7 +28075,54 @@ Object.assign(CALCS, {
       };
     }
   },
+})
+Object.assign(CALCS, {
+  thdLimit:{
+    name:'حد التوافقيات المسموح (IEEE 519)',
+    fields:[
+      {k:'Isc', label:'تيار القصر عند نقطة الربط PCC', unit:'A', def:10000},
+      {k:'IL', label:'أقصى تيار حمل (15-30 دقيقة)', unit:'A', def:400},
+      {k:'V', label:'الجهد عند PCC', type:'select', opts:[['lv','حتى 1.0 kV'],['mv','1-69 kV']], def:'lv'},
+    ],
+    run(v){
+      // IEEE 519-2022 Table 2 (LV): TDD limits by Isc/IL ratio
+      const ratio = v.Isc / v.IL;
+      const lim = ratio < 20 ? 5 : ratio < 50 ? 8 : ratio < 100 ? 12 : ratio < 1000 ? 15 : 20;
+      const thdV = v.V==='lv' ? '8%' : '5%';
+      return {
+        main:'Isc/IL = '+ratio.toFixed(1)+' ← TDD ≤ '+lim+'% · THDv ≤ '+thdV,
+        steps:'نسبة القصر للحمل = '+v.Isc+' / '+v.IL+' = '+ratio.toFixed(1)+'\nالشريحة: '+(ratio<20?'أقل من 20 ← 5%':ratio<50?'20–50 ← 8%':ratio<100?'50–100 ← 12%':ratio<1000?'100–1000 ← 15%':'فوق 1000 ← 20%'),
+        status:'ok',
+        note:'حدود TDD من IEEE 519-2022 جدول 2 (جهد حتى 1.0 kV) وحد THD للجهد 8% للجهد المنخفض و5% للمتوسط (جدول 1). النسبة الصغيرة تعني شبكة ضعيفة ← حدود أشد. القياس يكون عند PCC بجهاز تحليل جودة قدرة معاير، والأحمال غير الخطية (VFD، UPS، LED) هي المصدر الأساسي.'
+      };
+    }
+  },
+  solarDcCable:{
+    name:'كابل String الطاقة الشمسية DC',
+    fields:[
+      {k:'Isc', label:'تيار قصر الـ String (Isc)', unit:'A', def:13},
+      {k:'Vmp', label:'جهد الـ String عند التشغيل', unit:'V', def:600},
+      {k:'L', label:'طول المسار (ذهاب)', unit:'m', def:30},
+      {k:'dv', label:'هبوط الجهد المسموح', unit:'%', def:2},
+    ],
+    run(v){
+      // NEC 690.8: circuit current = 1.25 x Isc; DC drop S = 2*rho*L*I/dV
+      const Ides = v.Isc * 1.25;
+      const dvV = v.Vmp * v.dv / 100;
+      const S = 2 * 0.0225 * v.L * Ides / dvV;
+      const std = [1.5,2.5,4,6,10,16,25,35,50];
+      const chosen = std.find(x=>x>=S);
+      const lossW = 2 * 0.0225 * v.L * Math.pow(Ides,2) / (chosen||S);
+      return {
+        main:'I_design = '+Ides.toFixed(1)+' A · S ≥ '+S.toFixed(1)+' mm² ← '+(chosen?chosen+' mm²':'>50'),
+        steps:'تيار التصميم = 1.25 × '+v.Isc+' = '+Ides.toFixed(1)+' A (NEC 690.8)\nΔV = '+v.Vmp+' × '+v.dv+'% = '+dvV.toFixed(1)+' V\nS = 2 × ρ × L × I / ΔV = 2 × 0.0225 × '+v.L+' × '+Ides.toFixed(1)+' / '+dvV.toFixed(1)+' = '+S.toFixed(1)+' mm²'+(chosen?'\nالفقد عند '+chosen+'مم² ≈ '+lossW.toFixed(1)+' W':''),
+        status:'ok',
+        note:'معامل 1.25 على Isc من NEC 690.8(A) للتيار المستمر للدوائر الشمسية (ظروف إشعاع أعلى من STC ممكنة). كابل PV المخصص (PV1-F / USE-2) بعازل XLPE وعزل DC مناسب للجهد. ρ النحاس عند 70°C. راجع أيضًا حد الهبوط التراكمي للنظام كاملًا (DC+AC) في حدود 2-3%.'
+      };
+    }
+  },
 });
+;
 ;
 ;
 ;
