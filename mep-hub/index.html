@@ -52551,6 +52551,19 @@ SYS_TOPICS['fire-fighting'] = [
   });
 })();
 </script>
+<script>
+/* إتاحة بيانات الـ Hub لـ MEPActions — مجموعات البيانات معرفة بـ const فلا تظهر على window */
+(function(){
+  try { if (typeof INTERVIEW !== 'undefined') window.INTERVIEW = INTERVIEW; } catch(e){}
+  try { if (typeof TEMPLATES_MARKET !== 'undefined') window.TEMPLATES_MARKET = TEMPLATES_MARKET; } catch(e){}
+  try { if (typeof SUBMITTALS !== 'undefined') window.SUBMITTALS = SUBMITTALS; } catch(e){}
+  try { if (typeof SHOP_DRAWINGS !== 'undefined') window.SHOP_DRAWINGS = SHOP_DRAWINGS; } catch(e){}
+  try { if (typeof DRAWING_REGISTER_DATA !== 'undefined') window.DRAWING_REGISTER_DATA = DRAWING_REGISTER_DATA; } catch(e){}
+  try { if (typeof HANDOVER_ITEMS !== 'undefined') window.HANDOVER_ITEMS = HANDOVER_ITEMS; } catch(e){}
+  try { if (typeof CV_TEMPLATES !== 'undefined') window.CV_TEMPLATES = CV_TEMPLATES; } catch(e){}
+  try { if (typeof DAILY_CONTENT !== 'undefined') window.DAILY_CONTENT = DAILY_CONTENT; } catch(e){}
+})();
+</script>
 </body>
 </html>
 </html>
