@@ -52567,6 +52567,34 @@ SYS_TOPICS['fire-fighting'] = [
   try { if (typeof SLD_COMPONENT_LIB !== 'undefined') window.SLD_COMPONENT_LIB = SLD_COMPONENT_LIB; } catch(e){}
 })();
 </script>
+<script>
+/* إصلاح إجراءات MEPActions: زرار "ابدأ" في الأكاديمية (مسار academy غير موجود) وبطاقات NEXT (findRouteForTag يرجع كائن) */
+(function(){
+  if (!window.MEPActions || window.MEPActions.__wrapped38) return;
+  var origRun = window.MEPActions.run;
+  window.MEPActions.run = function(kind, ev, el){
+    el = el || (ev && ev.currentTarget) || null;
+    if (kind === 'academy') {
+      var card = el && el.closest ? el.closest('.lesson-card') : null;
+      var t = card && card.querySelector('h4') ? card.querySelector('h4').textContent : '';
+      var dest = /Interview/i.test(t) ? 'interview' : (/QA\/QC/i.test(t) ? 'qa-qc' : 'video-learning');
+      if (typeof navigate === 'function') { navigate(dest); return false; }
+    }
+    if (kind === 'tag') {
+      var host = el && el.closest ? (el.closest('.card, .lesson-card') || el) : el;
+      var h = host && host.querySelector ? host.querySelector('h1,h2,h3,h4,.t,.title') : null;
+      var txt = (h ? h.textContent : (host ? host.textContent : '')).replace(/\s+/g,' ').trim();
+      try {
+        var id = (typeof findRouteForTag === 'function') ? findRouteForTag(txt) : null;
+        var route = (id && typeof id === 'object') ? id.route : id;
+        if (route && typeof navigate === 'function') { navigate(route); return false; }
+      } catch(e){}
+    }
+    return origRun.apply(this, arguments);
+  };
+  window.MEPActions.__wrapped38 = true;
+})();
+</script>
 </body>
 </html>
 </html>
