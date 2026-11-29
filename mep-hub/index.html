@@ -54547,6 +54547,112 @@ SYS_TOPICS['fire-fighting'] = [
 
 })();
 </script>
+<script id="mep-calcs-b56">
+/* ===== Batch 56: fire network demand + lift traffic + feed tank ===== */
+Object.assign(CALCS, {
+  sprinklerDemand:{
+    name:'طلب شبكة المرشات (Sprinkler Demand)',
+    fields:[
+      {k:'den', label:'كثافة التصميم', unit:'L/min·m²', def:4.1, min:0},
+      {k:'area', label:'مساحة التشغيل (Design Area)', unit:'m²', def:139, min:0},
+      {k:'sprArea', label:'مساحة المرشة الواحدة', unit:'m²', def:12, min:0},
+      {k:'hose', label:'بدل الخراطيم (Hose Allowance)', unit:'gpm', def:250, min:0},
+    ],
+    run(v){
+      const qs=v.den*v.area;                 // L/min
+      const qsGpm=qs/3.78541;
+      const n=v.sprArea>0?Math.ceil(v.area/v.sprArea):0;
+      const totalGpm=qsGpm+v.hose;
+      const totalLmin=totalGpm*3.78541;
+      const totalLs=totalLmin/60;
+      const over=v.sprArea>20.9;
+      return {
+        main:'<bdi>'+totalLmin.toFixed(0)+' L/min</bdi> · <bdi>'+totalGpm.toFixed(0)+' gpm</bdi> · <bdi>'+totalLs.toFixed(1)+' L/s</bdi>',
+        steps:'1) طلب المرشات = كثافة التصميم × مساحة التشغيل = '+v.den+' × '+v.area+' = '+qs.toFixed(1)+' L/min\n2) بالجالون = '+qs.toFixed(1)+' ÷ 3.785 = '+qsGpm.toFixed(1)+' gpm\n3) عدد المرشات المشتعلة في مساحة التشغيل = '+v.area+' ÷ '+v.sprArea+' = '+n+' مرشة\n4) إجمالي الطلب = '+qsGpm.toFixed(1)+' + بدل خراطيم '+v.hose+' = '+totalGpm.toFixed(0)+' gpm\n5) = '+totalLmin.toFixed(0)+' L/min = '+totalLs.toFixed(1)+' L/s',
+        status: over?'warn':'ok',
+        note:'الطلب المائي في NFPA 13 = كثافة تصميم (L/min·m²) × مساحة تشغيل + بدل خراطيم. تحويلات: 1 gpm/ft² = 40.746 L/min·m²، و1 gpm = 3.785 L/min. الكثافة ومساحة التشغيل مش قيم ثابتة — بيتحددوا من منحنيات الكثافة/المساحة حسب تصنيف الخطر (خفيف / عادي / عالي)، فخدهم من جدول التصميم المعتمد للمشروع. أقصى مساحة تغطية للمرششة الواحدة في NFPA 13: خفيف 20.9 m²، عادي 12.1 m²، عالي 9.3 m² — لو عدّيتها الحاسبة بتحذّر. بدل الخراطيم بيتحدد من جدول NFPA 13 حسب تصنيف الخطر (خفيف 100 gpm، عادي 250 gpm، عالي 500 gpm في الحالة القصوى) — راجع الجدول في الإصدار المعتمد عندك. الناتج ده تدفق الطلب اللي بيتصمم عليه طلمبة الحريق وبيتضاف عليه فقد الشبكة عند أسوأ مسار.'
+      };
+    }
+  },
+  standpipeDemand:{
+    name:'طلب الهيدرانت والـStandpipe (NFPA 14)',
+    fields:[
+      {k:'n', label:'عدد الـStandpipes المشتغلة', unit:'-', def:2, min:1},
+      {k:'first', label:'تدفق أول Standpipe', unit:'gpm', def:500, min:0},
+      {k:'add', label:'تدفق كل Standpipe إضافي', unit:'gpm', def:250, min:0},
+      {k:'cap', label:'الحد الأقصى للتدفق', unit:'gpm', def:1250, min:0},
+      {k:'res', label:'الضغط المطلوب عند أبعد مخرج', unit:'psi', def:100, min:0},
+      {k:'h', label:'فرق المنسوب من المضخة لأعلى مخرج', unit:'m', def:40, min:0},
+      {k:'fric', label:'فقد الاحتكاك الكلي في المواسير', unit:'bar', def:1.5, min:0},
+    ],
+    run(v){
+      const raw=v.first+v.add*Math.max(0,v.n-1);
+      const q=Math.min(raw,v.cap);
+      const capped=raw>v.cap;
+      const lmin=q*3.78541, ls=lmin/60;
+      const resBar=v.res*0.0689476;
+      const elevBar=v.h*0.0981;
+      const pumpBar=resBar+elevBar+v.fric;
+      return {
+        main:'<bdi>'+q.toFixed(0)+' gpm</bdi> · <bdi>'+lmin.toFixed(0)+' L/min</bdi> · ضغط مضخة <bdi>'+pumpBar.toFixed(2)+' bar</bdi>',
+        steps:'1) التدفق قبل الحد = '+v.first+' + '+v.add+' × ('+v.n+' − 1) = '+raw.toFixed(0)+' gpm\n2) بعد تطبيق الحد الأقصى '+v.cap+' gpm = '+q.toFixed(0)+' gpm = '+lmin.toFixed(0)+' L/min = '+ls.toFixed(1)+' L/s\n3) الضغط عند أبعد مخرج = '+v.res+' psi × 0.06895 = '+resBar.toFixed(2)+' bar\n4) فرق المنسوب = '+v.h+' × 0.0981 = '+elevBar.toFixed(2)+' bar\n5) فقد الاحتكاك = '+v.fric+' bar\n6) ضغط المضخة المطلوب = '+resBar.toFixed(2)+' + '+elevBar.toFixed(2)+' + '+v.fric+' = '+pumpBar.toFixed(2)+' bar',
+        status: capped?'warn':'ok',
+        note:'NFPA 14 للـstandpipe من النوع الأول: 500 gpm عند 100 psi متبقية عند أبعد مخرج (خرطوم 65 mm)، و250 gpm لكل standpipe إضافي مشتغل، والحد الأقصى 1250 gpm. لو التدفق المحسوب عدّى الحد الحاسبة بتحذّر — معناها عدد الـstandpipes أكبر من اللي الكود بيعتمده، فراجع التصميم بدل ما تكبّر الطلمبة. ضغط المضخة = الضغط المطلوب عند المخرج + فرق المنسوب (0.0981 bar لكل متر ماء) + فقد الاحتكاك عند أسوأ مسار. القيم دي حد أدنى في الكود، والدفاع المدني أو المهندس المسؤول ممكن يطلبوا أعلى — والفقد هنا لازم يتحسب من الهيدروليك الفعلي مش تقدير.'
+      };
+    }
+  },
+  liftTraffic:{
+    name:'حساب حركة الأسانسير (Lift Traffic)',
+    fields:[
+      {k:'pop', label:'عدد السكان المخدومين', unit:'شخص', def:300, min:1},
+      {k:'cars', label:'عدد الكابينات', unit:'-', def:4, min:1},
+      {k:'cap', label:'سعة الكابينة', unit:'شخص', def:13, min:1},
+      {k:'lf', label:'معامل التحميل', unit:'-', def:0.8, min:0.1},
+      {k:'rtt', label:'زمن الرحلة الكاملة RTT', unit:'ثانية', def:90, min:1},
+    ],
+    run(v){
+      const trips=300/v.rtt;
+      const hc=trips*v.cap*v.lf*v.cars;
+      const interval=v.rtt/v.cars;
+      const pct=v.pop>0?hc/v.pop*100:0;
+      const bad=interval>30||pct<10;
+      return {
+        main:'قدرة تشغيل <bdi>'+hc.toFixed(0)+' شخص/5 دقائق</bdi> · فاصل <bdi>'+interval.toFixed(1)+' ثانية</bdi> · <bdi>'+pct.toFixed(1)+'%</bdi>',
+        steps:'1) رحلات الكابينة الواحدة في 5 دقائق = 300 ÷ '+v.rtt+' = '+trips.toFixed(2)+'\n2) قدرة التشغيل = '+trips.toFixed(2)+' × '+v.cap+' شخص × '+v.lf+' تحميل × '+v.cars+' كابينة = '+hc.toFixed(1)+' شخص/5 دقائق\n3) الفاصل الزمني = RTT ÷ عدد الكابينات = '+v.rtt+' ÷ '+v.cars+' = '+interval.toFixed(1)+' ثانية\n4) نسبة السكان المخدومة في 5 دقائق = '+hc.toFixed(1)+' ÷ '+v.pop+' = '+pct.toFixed(1)+'%',
+        status: bad?'warn':'ok',
+        note:'طريقة مبسطة لتحليل حركة الأسانسير (CIBSE Guide D وISO 8100-32): قدرة التشغيل = (300 ÷ RTT) × سعة الكابينة × معامل التحميل × عدد الكابينات، والفاصل = RTT ÷ عدد الكابينات. معايير المكاتب: فاصل 25–30 ثانية وقدرة تشغيل 10–15% من السكان كل 5 دقائق (المباني المرموقة 20–25 ثانية)؛ السكني: 4–7% كل 5 دقائق وفاصل أطول مقبول. الحاسبة بتحذّر لو الفاصل عدّى 30 ثانية أو النسبة قلت عن 10%. معامل التحميل عادة 0.8. RTT نفسه لازم يتحسب من ارتفاع المبنى وسرعة الكابينة وعدد الوقفات وأزمنة فتح/غلق الأبواب وتسارع/تباطؤ الكابينة — القيمة الافتراضية هنا مجرد مثال، استبدلها بالـRTT المحسوب لمشروعك.'
+      };
+    }
+  },
+  feedTankTower:{
+    name:'خزان التغذية للأبراج (استهلاك + حريق)',
+    fields:[
+      {k:'occ', label:'عدد السكان', unit:'شخص', def:400, min:0},
+      {k:'cons', label:'الاستهلاك للفرد', unit:'L/يوم', def:200, min:0},
+      {k:'days', label:'أيام التخزين', unit:'يوم', def:1, min:0},
+      {k:'fireFlow', label:'طلب الحريق', unit:'L/min', def:2000, min:0},
+      {k:'fireDur', label:'مدة الإمداد المطلوبة للحريق', unit:'دقيقة', def:60, min:0},
+      {k:'usable', label:'الحجم الصافي ÷ الحجم الكلي', unit:'-', def:0.9, min:0.3},
+      {k:'depth', label:'عمق الماء', unit:'m', def:3, min:0.5},
+    ],
+    run(v){
+      const dom=v.occ*v.cons*v.days;
+      const fire=v.fireFlow*v.fireDur;
+      const usableL=dom+fire;
+      const usableM3=usableL/1000;
+      const grossM3=usableM3/v.usable;
+      const area=v.depth>0?grossM3/v.depth:0;
+      const side=Math.sqrt(area);
+      const warn=(v.usable>0.95||v.usable<0.6);
+      return {
+        main:'حجم كلي <bdi>'+grossM3.toFixed(1)+' m³</bdi> · صافي <bdi>'+usableM3.toFixed(1)+' m³</bdi> · قاعدة <bdi>'+area.toFixed(1)+' m²</bdi>',
+        steps:'1) مياه الاستهلاك = '+v.occ+' × '+v.cons+' × '+v.days+' = '+dom.toFixed(0)+' L\n2) مياه الحريق = '+v.fireFlow+' L/min × '+v.fireDur+' دقيقة = '+fire.toFixed(0)+' L\n3) الحجم الصافي المطلوب = '+usableL.toFixed(0)+' L = '+usableM3.toFixed(1)+' m³\n4) الحجم الكلي = '+usableM3.toFixed(1)+' ÷ '+v.usable+' = '+grossM3.toFixed(1)+' m³\n5) مساحة القاعدة لعمق '+v.depth+' m = '+area.toFixed(1)+' m² (مربع حوالي '+side.toFixed(1)+' × '+side.toFixed(1)+' m)',
+        status: warn?'warn':'ok',
+        note:'خزان التغذية بيتقسم لحجمين منفصلين: مياه الاستهلاك ومياه الحريق. مياه الحريق لازم تكون محجوزة ومينفعش تتسحب للاستهلاك (NFPA 13/22). مدة الإمداد في NFPA 13 حسب تصنيف الخطر: خفيف 30 دقيقة، عادي 60–90 دقيقة، عالي 90–120 دقيقة. تخزين الاستهلاك (عدد الأيام) بيتحدد من الكود المحلي وممارسة المشروع: الشائع يوم واحد للأبراج السكنية، وبيزيد لو المصدر متقطع أو فيه سعات إضافية. نسبة الحجم الصافي للحجم الكلي بتعتمد على منسوب السحب ووضع المضخات — عادة 85–95%، والباقي حجم ميت؛ الحاسبة بتحذّر لو النسبة خرجت عن 60–95%. الأبعاد هنا تقديرية لهندسة الخزان، والتصميم النهائي يحتاج تحقق إنشائي وحساب ضغوط الشبكة.'
+      };
+    }
+  },
+});
+</script>
 </body>
-</html>
 </html>
