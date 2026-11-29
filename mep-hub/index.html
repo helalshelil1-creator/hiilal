@@ -54241,6 +54241,182 @@ SYS_TOPICS['fire-fighting'] = [
   if (window.INTERVIEW && window.INTERVIEW !== INTERVIEW) { for (var j=0;j<ADD.length;j++){ window.INTERVIEW.push(ADD[j]); } }
 })();
 </script>
+<script id="mep-calc-export">
+/* ===== CALC EXPORT — تصدير نتيجة الحاسبة كتقرير جاهز ===== */
+(function(){
+  'use strict';
+  function outBox(){ var o=document.getElementById('calcOut'); return o ? o.querySelector('.result, .warn-box, .err-box') : null; }
+  function txt(el){ return el ? String(el.textContent||'').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim() : ''; }
+  function hasResult(){ return !!outBox(); }
+
+  function model(){
+    if(typeof CALCS==='undefined' || typeof state==='undefined' || !state || !state.calc) return null;
+    var c = CALCS[state.calc], box = outBox();
+    if(!c || !box) return null;
+    var inputs=[];
+    (c.fields||[]).forEach(function(f){
+      var el=document.getElementById('f_'+f.k); if(!el) return;
+      var val=el.value;
+      if(f.type==='select'){ (f.opts||[]).forEach(function(o){ if(String(o[0])===String(val)) val=o[1]; }); }
+      inputs.push({label:f.label, value:String(val)+(f.unit? ' '+f.unit : '')});
+    });
+    var big=box.querySelector('.big'), steps=box.querySelector('.steps'), note='';
+    var kids=box.children;
+    for(var i=kids.length-1;i>=0;i--){ if(kids[i].tagName==='DIV' && !kids[i].className){ note=txt(kids[i]); break; } }
+    var status = box.classList.contains('result') ? 'سليم' : (box.classList.contains('warn-box') ? 'تحذير' : 'مراجعة مطلوبة');
+    return {name:c.name, key:state.calc, inputs:inputs,
+            main:txt(big), steps:txt(steps),
+            note:note, status:status, ts:new Date()};
+  }
+
+  function pad(n){ return (n<10?'0':'')+n; }
+  function fname(m, ext){
+    var d=m.ts;
+    return 'mep-calc_'+m.key+'_'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'_'+pad(d.getHours())+'-'+pad(d.getMinutes())+'.'+ext;
+  }
+  function save(blob, name){
+    var url=URL.createObjectURL(blob), a=document.createElement('a');
+    a.href=url; a.download=name; document.body.appendChild(a); a.click();
+    setTimeout(function(){ try{ URL.revokeObjectURL(url); a.remove(); }catch(e){} }, 2000);
+  }
+  function say(m){ try{ if(typeof toast==='function') toast(m); }catch(e){} }
+  function esc(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function rows(m){
+    var r=[['الحاسبة', m.name], ['التاريخ', m.ts.toLocaleString('ar-EG')], ['الحالة', m.status], ['', '']];
+    r.push(['المدخلات','']);
+    m.inputs.forEach(function(x){ r.push([x.label, x.value]); });
+    r.push(['',''], ['النتيجة', m.main], ['','']);
+    r.push(['خطوات الحساب','']);
+    String(m.steps||'').split('\n').forEach(function(l){ if(l.trim()) r.push(['', l.trim()]); });
+    if(m.note){
+      r.push(['',''], ['ملاحظات وحدود الاستخدام','']);
+      String(m.note).split('\n').forEach(function(l){ if(l.trim()) r.push(['', l.trim()]); });
+    }
+    r.push(['',''], ['المصدر','MEP Engineering Hub — Eng. Helal Shelil']);
+    return r;
+  }
+
+  function toCSV(){
+    var m=model(); if(!m) return false;
+    var csv=rows(m).map(function(r){
+      return r.map(function(c){ var v=String(c==null?'':c).replace(/"/g,'""'); return /[",;\n]/.test(v) ? '"'+v+'"' : v; }).join(',');
+    }).join('\r\n');
+    save(new Blob(['\uFEFF'+csv], {type:'text/csv;charset=utf-8'}), fname(m,'csv'));
+    say('✓ تم تصدير نتيجة الحاسبة (CSV)'); return true;
+  }
+
+  function toExcel(){
+    var m=model(); if(!m) return false;
+    var data = rows(m).filter(function(r){ return r[0] || r[1]; }).map(function(r){
+      var o={}; o['البند']=r[0]||''; o['القيمة']=r[1]||''; return o;
+    });
+    if(typeof exportDataToExcel==='function'){ exportDataToExcel(data, fname(m,'').replace(/\.$/,''), m.name.slice(0,28) || 'Calc'); return true; }
+    return toCSV();
+  }
+
+  function htmlDoc(m){
+    var inp = m.inputs.map(function(x){ return '<tr><td>'+esc(x.label)+'</td><td>'+esc(x.value)+'</td></tr>'; }).join('');
+    var st = String(m.steps||'').split('\n').filter(function(l){return l.trim();}).map(function(l){ return '<div>'+esc(l.trim())+'</div>'; }).join('');
+    return '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>'+esc(m.name)+'</title><style>'+
+      '@page{size:A4;margin:16mm}body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;color:#111;font-size:12px;line-height:1.7}'+
+      'h1{font-size:19px;border-bottom:2px solid #0f2942;padding-bottom:6px;margin:0 0 4px}'+
+      '.meta{color:#555;font-size:11px;margin-bottom:14px}'+
+      'table{width:100%;border-collapse:collapse;margin:8px 0}th,td{border:1px solid #999;padding:5px 8px;text-align:right;font-size:11.5px}'+
+      'th{background:#eef3f8}.res{border:2px solid #0f2942;border-radius:6px;padding:10px 12px;margin:10px 0;font-size:15px;font-weight:700}'+
+      '.sec{font-weight:700;margin:14px 0 4px;color:#0f2942}.note{border:1px solid #ccc;background:#fafafa;padding:8px 10px;font-size:11px;line-height:1.7}'+
+      '</style></head><body>'+
+      '<h1>'+esc(m.name)+'</h1>'+
+      '<div class="meta">MEP Engineering Hub · '+esc(m.ts.toLocaleString('ar-EG'))+' · الحالة: '+esc(m.status)+'</div>'+
+      '<div class="sec">المدخلات</div><table><tbody>'+inp+'</tbody></table>'+
+      '<div class="sec">النتيجة</div><div class="res">'+esc(m.main)+'</div>'+
+      (st? '<div class="sec">خطوات الحساب</div><div>'+st+'</div>' : '')+
+      (m.note? '<div class="sec">ملاحظات وحدود الاستخدام</div><div class="note">'+esc(m.note)+'</div>' : '')+
+      '<div class="meta" style="margin-top:16px">Eng. Helal Shelil — MEP Hub · الحاسبة إرشاد هندسي، راجع النتيجة مقابل الكود ومواصفات المشروع.</div>'+
+      '</body></html>';
+  }
+
+  function toWord(){
+    var m=model(); if(!m) return false;
+    save(new Blob(['\uFEFF'+htmlDoc(m)], {type:'application/msword;charset=utf-8'}), fname(m,'doc'));
+    say('✓ تم تصدير نتيجة الحاسبة (Word)'); return true;
+  }
+
+  function toPDF(){
+    var m=model(); if(!m) return false;
+    var fr=document.createElement('iframe');
+    fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+    fr.srcdoc=htmlDoc(m);
+    fr.onload=function(){
+      say('اختر "حفظ كـ PDF" من نافذة الطباعة');
+      try{ fr.contentWindow.focus(); fr.contentWindow.print(); }catch(e){ console.error(e); }
+      setTimeout(function(){ fr.remove(); }, 60000);
+    };
+    document.body.appendChild(fr);
+    return true;
+  }
+
+  function emailText(m){
+    var t='MEP Engineering Hub — '+m.name+'\n'+m.ts.toLocaleString('ar-EG')+' · الحالة: '+m.status+'\n\n';
+    t+='المدخلات:\n'; m.inputs.forEach(function(x){ t+='• '+x.label+': '+x.value+'\n'; });
+    t+='\nالنتيجة:\n'+m.main+'\n';
+    if(m.steps) t+='\nخطوات الحساب:\n'+m.steps+'\n';
+    if(m.note) t+='\nملاحظات:\n'+m.note+'\n';
+    t+='\n— Eng. Helal Shelil · MEP Hub';
+    return t;
+  }
+
+  function wrap(name, fn){
+    var orig = window[name];
+    if(typeof orig !== 'function') return;
+    window[name] = function(){
+      try{ if(hasResult() && fn()) return false; }catch(e){ console.warn('[calcExport]', e); }
+      return orig.apply(this, arguments);
+    };
+  }
+  wrap('exportCurrentPageToCSV', toCSV);
+  wrap('exportCurrentPageToExcel', toExcel);
+  wrap('exportCurrentPageToWord', toWord);
+  wrap('exportCurrentPageToPDF', toPDF);
+  wrap('smartPrint', toPDF);
+
+  var origEmail = window.openEmailModal;
+  if(typeof origEmail === 'function'){
+    window.openEmailModal = function(){
+      var r = origEmail.apply(this, arguments);
+      try{
+        var m = model();
+        if(m){
+          var ta = document.getElementById('emailBody'), sub = document.getElementById('emailSubject');
+          if(ta) ta.value = emailText(m);
+          if(sub) sub.value = 'MEP Calc — ' + m.name;
+        }
+      }catch(e){}
+      return r;
+    };
+  }
+
+  function hint(){
+    try{
+      if(!hasResult()) return;
+      var bar=document.querySelector('.export-bar');
+      if(!bar || bar.dataset.calcHint) return;
+      bar.dataset.calcHint='1';
+      var n=document.createElement('div');
+      n.className='note tip';
+      n.style.cssText='margin-top:8px;font-size:12px';
+      n.textContent='الأزرار دي بتصدّر نتيجة الحاسبة الحالية: المدخلات + النتيجة + خطوات الحساب + الملاحظات (CSV / Excel / Word / PDF / Email).';
+      bar.parentNode.insertBefore(n, bar.nextSibling);
+    }catch(e){}
+  }
+  var _r = window.render;
+  if(typeof _r === 'function'){
+    window.render = function(){ var out=_r.apply(this,arguments); setTimeout(hint, 120); return out; };
+  }
+
+  window.MEPCalcExport = {model:model, csv:toCSV, excel:toExcel, word:toWord, pdf:toPDF, email:emailText, hasResult:hasResult};
+})();
+</script>
 </body>
 </html>
 </html>
