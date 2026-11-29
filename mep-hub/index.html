@@ -27611,6 +27611,58 @@ Velocity = Q / A = ${Q_m3s.toFixed(5)} / ${A.toFixed(5)} = ${velocity.toFixed(2)
     }
   },
 });
+Object.assign(CALCS, {
+  maxCableLength:{
+    name:'أقصى طول للكابل (حماية TN)',
+    fields:[
+      {k:'U0', label:'الجهد الطوري U0', unit:'V', def:230},
+      {k:'Sph', label:'مقطع الفاز Sph', unit:'mm²', def:16},
+      {k:'SPE', label:'مقطع الأرضي SPE', unit:'mm²', def:16},
+      {k:'In', label:'التيار المقنن للقاطع In', unit:'A', def:32},
+      {k:'curve', label:'منحنى القاطع (IEC 60898)', type:'select', opts:[['B','B (3–5 × In)'],['C','C (5–10 × In)'],['D','D (10–20 × In)']], def:'C'},
+      {k:'mat', label:'مادة الموصل', type:'select', opts:[['cu','نحاس Cu'],['al','ألومنيوم Al']], def:'cu'},
+      {k:'Lact', label:'الطول الفعلي للدائرة', unit:'m', def:30},
+    ],
+    run(v){
+      // Conventional method (Schneider Electric Electrical Installation Guide, Fig. G35-G37):
+      // Lmax = 0.8 * U0 * Sph / (2 * rho * (1 + m) * Ia), m = Sph/SPE
+      // rho at normal operating temperature: Cu 22.5 mOhm*mm2/m, Al 36 mOhm*mm2/m (incl. temp factor)
+      const rho = v.mat==='al' ? 0.036 : 0.0225;
+      const K = v.curve==='B' ? 5 : (v.curve==='D' ? 20 : 10); // worst-case instantaneous magnetic multiple, IEC 60898
+      const Ia = v.In * K;
+      const m = v.Sph / Math.max(v.SPE, 0.01);
+      const Lmax = 0.8 * v.U0 * v.Sph / (2 * rho * (1 + m) * Ia);
+      const ok = v.Lact <= Lmax;
+      return {
+        main:'Lmax = '+Lmax.toFixed(1)+' m · Ia = '+Ia.toFixed(0)+' A',
+        steps:'m = Sph / SPE = '+v.Sph+' / '+v.SPE+' = '+m.toFixed(2)+'\nIa = In × K = '+v.In+' × '+K+' = '+Ia.toFixed(0)+' A\nρ = '+(rho*1000)+' mΩ·mm²/m\nLmax = 0.8 × '+v.U0+' × '+v.Sph+' / (2 × '+rho+' × '+(1+m).toFixed(2)+' × '+Ia.toFixed(0)+') = '+Lmax.toFixed(1)+' m\nالطول الفعلي = '+v.Lact+' m',
+        status: ok ? 'ok' : 'bad',
+        note: ok ? 'الطول الفعلي ≤ Lmax — الفصل المغناطيسي مضمون عند قصر أقصى نقطة. الطريقة التقليدية لأنظمة TN (Schneider Electrical Installation Guide شكل G35، متوافقة مع اشتراط IEC 60364-4-41 للفصل التلقائي). ρ = 22.5 ميلي-أوم.مم²/م للنحاس و36 للألومنيوم بعامل الحرارة، وK هو الحد الأعلى لنطاق الفصل المغناطيسي في IEC 60898.' : 'الطول الفعلي أكبر من Lmax — قد لا يفصل القاطع مغناطيسيًا عند القصر البعيد. زِد المقطع أو قلّل In أو استخدم RCD حسب IEC 60364-4-41.'
+      };
+    }
+  },
+  pipeExpansion:{
+    name:'تمدد المواسير الحراري',
+    fields:[
+      {k:'mat', label:'مادة الماسورة', type:'select', opts:[['16.5','نحاس Copper (α=16.5)'],['12','صلب كربوني Steel (α=12)'],['17.2','ستانلس 304 (α=17.2)'],['50','PVC-U (α=50)'],['63','CPVC (α=63)'],['140','PEX (α=140)']], def:'12'},
+      {k:'L', label:'طول المسار المستقيم L', unit:'m', def:30},
+      {k:'T1', label:'درجة حرارة التركيب T1', unit:'°C', def:25, allowNeg:true},
+      {k:'T2', label:'درجة حرارة التشغيل T2', unit:'°C', def:70, allowNeg:true},
+    ],
+    run(v){
+      const alpha = parseFloat(v.mat) * 1e-6; // per °C
+      const dT = v.T2 - v.T1;
+      const dL = alpha * v.L * dT * 1000; // mm
+      return {
+        main:'ΔL = '+dL.toFixed(1)+' mm عند ΔT = '+dT.toFixed(1)+' °C',
+        steps:'α = '+v.mat+' ×10⁻⁶ /°C\nΔT = T2 − T1 = '+v.T2+' − '+v.T1+' = '+dT.toFixed(1)+' °C\nΔL = α × L × ΔT = '+v.mat+'e-6 × '+v.L+' × '+dT.toFixed(1)+' × 1000 = '+dL.toFixed(1)+' mm',
+        status: 'ok',
+        note: 'قيم α بـ 10⁻⁶/°C وهي قيم نمطية منشورة (ASHRAE Fundamentals وبيانات المصنعين)؛ راجع شهادة المادة الفعلية. القيمة الموجبة تمدد والسالبة انكماش. امتصاص التمدد (أكواع/منفاخ Expansion loop) يُصمَّم منفصلًا من إجهاد المادة المسموح.'
+      };
+    }
+  },
+});
+
 
 /* ============================================================
    4. HANDOVER PACKAGE BUILDER
