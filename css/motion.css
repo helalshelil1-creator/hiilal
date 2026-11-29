@@ -126,6 +126,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   outline: 2px solid var(--accent, #f5b301); outline-offset: 2px; border-radius: 6px;
 }
 
+/* ---------- خروج شاشة التحميل بسلاسة + فقاعات الشات تدخل بنعومة ---------- */
+#loader { transition: opacity .45s ease, visibility 0s linear .45s; }
+/* الموقع يحرّك فقاعات الشات أصلاً (msgIn) — نضيف فقط إيقافها لمن يفضل تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  #loader { transition: none !important; }
+  .chat-message { animation: none !important; }
+}
+
 /* ---------- دخول الصفحة: تلاشي سريع موحد (خلف شاشة التحميل حيث توجد) ---------- */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes moPageIn { from { opacity: 0; } to { opacity: 1; } }
