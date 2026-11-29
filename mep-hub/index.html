@@ -27801,7 +27801,53 @@ Object.assign(CALCS, {
       };
     }
   },
+})
+Object.assign(CALCS, {
+  conductorResistance:{
+    name:'مقاومة الموصل عند الحرارة',
+    fields:[
+      {k:'mat', label:'المادة', type:'select', opts:[['0.0175','نحاس (ρ=0.0175 Ω·mm²/m)'],['0.0283','ألومنيوم (ρ=0.0283 Ω·mm²/m)']], def:'0.0175'},
+      {k:'S', label:'المقطع', unit:'mm²', def:16},
+      {k:'L', label:'الطول (ذهاب فقط)', unit:'m', def:50},
+      {k:'T', label:'درجة حرارة التشغيل', unit:'°C', def:70},
+    ],
+    run(v){
+      // R20 = rho*L/S ; RT = R20*(1+alpha*(T-20)), alpha Cu/Al ≈ 0.00393 /0.00403 per °C at 20°C (IEC 60228 / standard tables)
+      const alpha = v.mat==='0.0175' ? 0.00393 : 0.00403;
+      const R20 = parseFloat(v.mat) * v.L / v.S;
+      const RT = R20 * (1 + alpha * (v.T - 20));
+      return {
+        main:'R('+v.T+'°C) = '+RT.toFixed(3)+' Ω',
+        steps:'R20 = ρ×L/S = '+v.mat+'×'+v.L+'/'+v.S+' = '+R20.toFixed(3)+' Ω\nRT = R20×(1+α(T−20))، α = '+alpha+' /°C\nRT = '+R20.toFixed(3)+'×'+(1+alpha*(v.T-20)).toFixed(3)+' = '+RT.toFixed(3)+' Ω',
+        status:'ok',
+        note:'ρ عند 20°C من IEC 60228 (نحاس 0.0175، ألومنيوم 0.0283 أوم.مم²/م)، ومعامل الحرارة α من الجداول القياسية. المقاومة الساخنة هي المطلوبة في حسابات هبوط الجهد وتيار القصر — التيار الفعلي أقل عند التشغيل الحار.'
+      };
+    }
+  },
+  pipeWeight:{
+    name:'وزن ماسورة الصلب + الماء',
+    fields:[
+      {k:'size', label:'المقاس (Sch 40)', type:'select', opts:[['15|15.8|1.27','DN15 (1/2")'],['20|20.9|1.69','DN20 (3/4")'],['25|26.6|2.50','DN25 (1")'],['32|35.1|3.39','DN32 (1-1/4")'],['40|40.9|4.05','DN40 (1-1/2")'],['50|52.5|5.44','DN50 (2")'],['65|62.7|8.63','DN65 (2-1/2")'],['80|77.9|11.3','DN80 (3")'],['100|102.3|16.1','DN100 (4")'],['150|154.1|28.3','DN150 (6")'],['200|202.7|42.6','DN200 (8")']], def:'50|52.5|5.44'},
+      {k:'L', label:'الطول', unit:'m', def:6},
+      {k:'spacing', label:'مسافة الدعامات', unit:'m', def:3},
+    ],
+    run(v){
+      // ASME B36.10M Sch40 published weights (kg/m empty) and IDs (mm); water = pi/4*ID^2*1000 kg/m
+      const parts = v.size.split('|');
+      const dn = parts[0], id = parseFloat(parts[1]), wPipe = parseFloat(parts[2]);
+      const wWater = Math.PI/4 * Math.pow(id/1000,2) * 1000;
+      const wTotal = (wPipe + wWater) * v.L;
+      const wSupport = (wPipe + wWater) * v.spacing;
+      return {
+        main:'المملوءة: '+(wPipe+wWater).toFixed(2)+' كجم/م · حمل الدعامة ≈ '+wSupport.toFixed(1)+' كجم',
+        steps:'وزن الماسورة الفارغة = '+wPipe+' كجم/م (ASME B36.10M Sch40)\nوزن الماء (ID='+id+'مم) = '+wWater.toFixed(2)+' كجم/م\nالإجمالي = '+(wPipe+wWater).toFixed(2)+' كجم/م\nعلى '+v.L+' م = '+wTotal.toFixed(1)+' كجم\nحمل كل دعامة (كل '+v.spacing+' م) ≈ '+wSupport.toFixed(1)+' كجم',
+        status:'ok',
+        note:'الأوزان والأقطار الداخلية من ASME B36.10M للصلب Sch 40 (القيم المنشورة القياسية). حمل الدعامة المحسوب وزن فقط — أضف العزل والصمامات ومعامل أمان، وراجع جداول المسافات القصوى للدعامات في MSS SP-58 / متطلبات المشروع.'
+      };
+    }
+  },
 });
+;
 ;
 ;
 ;
