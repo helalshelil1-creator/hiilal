@@ -55006,5 +55006,79 @@ Object.assign(CALCS, {
   },
 });
 </script>
+<script id="mep-calcs-b62">
+/* ===== Batch 62: alarm sound coverage, expansion vessel, NPSHa ===== */
+Object.assign(CALCS, {
+  fireAlarmNotification:{
+    name:'تغطية أجهزة الإنذار الصوتية (NFPA 72)',
+    fields:[
+      {k:'src', label:'مستوى الصوت عند مسافة المرجع', unit:'dBA', def:90, min:1},
+      {k:'ref', label:'مسافة المرجع', unit:'m', def:3, min:0.1},
+      {k:'dist', label:'أبعد مسافة مطلوب تغطيتها', unit:'m', def:15, min:0.1},
+      {k:'amb', label:'الضوضاء المحيطة', unit:'dBA', def:60, min:0},
+      {k:'mg', label:'الهامش المطلوب فوق الضوضاء', unit:'dBA', def:15, min:0},
+    ],
+    run(v){
+      const att=20*Math.log10(v.dist/v.ref);
+      const at=v.src-att;
+      const need=Math.max(v.amb+v.mg,65);
+      const low=at<need, high=at>110;
+      return {
+        main:'عند <bdi>'+v.dist+' m</bdi> الصوت <bdi>'+at.toFixed(1)+' dBA</bdi> · المطلوب <bdi>'+need.toFixed(0)+' dBA</bdi>',
+        steps:'1) الانخفاض بالمسافة = 20 × log('+v.dist+' ÷ '+v.ref+') = '+att.toFixed(1)+' dB\n2) المستوى عند أبعد نقطة = '+v.src+' − '+att.toFixed(1)+' = '+at.toFixed(1)+' dBA\n3) المطلوب = الضوضاء المحيطة + الهامش = '+v.amb+' + '+v.mg+' = '+(v.amb+v.mg)+' dBA (وبحد أدنى 65 dBA)\n4) المقارنة: '+(at>=need?'مطابق':'غير مطابق')+(high?' — بس عدّى الحد الأقصى 110 dBA':'')+'\n5) عدد الأجهزة المطلوب تقريبًا لو الجهاز الواحد مش كافي = '+Math.max(1,Math.ceil(Math.pow(10,(need-at)/10)))+' جهاز بمسافات متساوية (كل جهاز بيضيف 3 dB)',
+        status: (low||high)?'bad':'ok',
+        note:'NFPA 72 في وضع الإنذار العام: مستوى الصوت لازم يبقى أعلى من متوسط الضوضاء المحيطة بـ15 dBA (أو 5 dBA أعلى من أقصى ضوضاء مستمرة، أيهما أعلى)، وبحد أدنى 65 dBA عند الوسادة، ومينفعش يزيد عن 110 dBA عند أقل مسافة سماع. الصوت بيقل 6 dB كل مرة تتضاعف فيها المسافة (20 log)، والحساب ده في الهواء الطلق — في الممرات والمباني الانخفاض أكتر بسبب الانعكاسات والجدران، فالأرقام دي تقديرية ولازم تتأكد بقياس ميداني. راجع الإصدار المعتمد من NFPA 72 عندك للحدود الدقيقة.'
+      };
+    }
+  },
+  expansionTank:{
+    name:'حجم خزان التمدد (أنظمة مغلقة)',
+    fields:[
+      {k:'vol', label:'حجم مياه النظام', unit:'L', def:500, min:1},
+      {k:'tc', label:'حرارة الماء البارد', unit:'°C', def:10, min:0},
+      {k:'th', label:'حرارة الماء الساخن', unit:'°C', def:60, min:1},
+      {k:'p1', label:'ضغط الشحن الاستاتيكي', unit:'bar', def:2, min:0},
+      {k:'p2', label:'أقصى ضغط مسموح', unit:'bar', def:4, min:0.5},
+    ],
+    run(v){
+      const rho={0:999.84,5:999.97,10:999.70,15:999.10,20:998.21,25:997.05,30:995.65,35:994.03,40:992.22,45:990.21,50:988.03,55:985.69,60:983.20,65:980.55,70:977.76,75:974.84,80:971.79,85:968.61,90:965.31};
+      const pick=t=>{const ks=Object.keys(rho).map(Number).sort((a,b)=>a-b);let best=ks[0];for(const k of ks){if(Math.abs(k-t)<Math.abs(best-t))best=k;}return {t:best,r:rho[best]};};
+      const c=pick(v.tc), h=pick(v.th);
+      const e=c.r/h.r-1;
+      const p1a=v.p1+1.013, p2a=v.p2+1.013;
+      const ves=v.vol*e/(1-p1a/p2a);
+      return {
+        main:'نسبة التمدد <bdi>'+(e*100).toFixed(2)+'%</bdi> · حجم الخزان <bdi>'+ves.toFixed(1)+' L</bdi>',
+        steps:'1) كثافة الماء عند '+c.t+'°C = '+c.r+' kg/m³، وعند '+h.t+'°C = '+h.r+' kg/m³\n2) نسبة التمدد = ('+c.r+' ÷ '+h.r+') − 1 = '+(e*100).toFixed(3)+'%\n3) حجم التمدد = '+v.vol+' × '+(e*100).toFixed(3)+'% = '+(v.vol*e).toFixed(2)+' L\n4) الضغوط المطلقة: شحن = '+p1a.toFixed(3)+' bar، أقصى = '+p2a.toFixed(3)+' bar\n5) حجم الخزان = '+(v.vol*e).toFixed(2)+' ÷ (1 − '+p1a.toFixed(3)+' ÷ '+p2a.toFixed(3)+') = '+ves.toFixed(1)+' L',
+        status: (v.p2<=v.p1)?'bad':'ok',
+        note:'حجم خزان التمدد = حجم التمدد ÷ (1 − p1/p2) بالضغوط المطلقة، وحجم التمدد = حجم مياه النظام × نسبة التمدد بين حرارة الملء وحرارة التشغيل (من فروق كثافة الماء). القيم المستخدمة كثافات الماء القياسية من 0 حتى 90°C. لازم ضغط الشحن يبقى أعلى من الضغط الاستاتيكي عند الخزان (وإلا الخزان يفضى منه الماء) وأقل من ضغط صمام الأمان — لو أقصى ضغط أقل من أو يساوي الشحن الحاسبة بترفض. الحساب ده للأنظمة المغلقة (مياه ساخنة / تسخين) ومش للأنظمة المفتوحة.'
+      };
+    }
+  },
+  pumpNPSH:{
+    name:'NPSH المتاح للمضخة',
+    fields:[
+      {k:'t', label:'حرارة الماء', unit:'°C', def:30, min:0},
+      {k:'patm', label:'الضغط الجوي', unit:'bar', def:1.013, min:0.1},
+      {k:'hs', label:'الرأس الاستاتيكي على السحب', unit:'m', def:3, min:-10, allowNeg:true},
+      {k:'hf', label:'فقد الاحتكاك في خط السحب', unit:'m', def:1.5, min:0},
+    ],
+    run(v){
+      const pv={0:0.0061,10:0.0123,20:0.0234,30:0.0425,40:0.0738,50:0.1235,60:0.1994,70:0.3119,80:0.4739,90:0.7011};
+      const ks=Object.keys(pv).map(Number);
+      let best=ks[0]; for(const k of ks){if(Math.abs(k-v.t)<Math.abs(best-v.t))best=k;}
+      const vapor=pv[best];
+      const ha=(v.patm-vapor)*10.197;
+      const npsha=ha+v.hs-v.hf;
+      return {
+        main:'NPSHa <bdi>'+npsha.toFixed(2)+' m</bdi> · ضغط البخار <bdi>'+vapor+' bar</bdi>',
+        steps:'1) ضغط بخار الماء عند '+best+'°C = '+vapor+' bar\n2) الرأس الجوي المتاح = ('+v.patm+' − '+vapor+') × 10.197 = '+ha.toFixed(2)+' m\n3) + الرأس الاستاتيكي = '+v.hs+' m\n4) − فقد السحب = '+v.hf+' m\n5) NPSHa = '+ha.toFixed(2)+' + '+v.hs+' − '+v.hf+' = '+npsha.toFixed(2)+' m',
+        status: npsha<3?'bad':(npsha<5?'warn':'ok'),
+        note:'NPSH المتاح = (الضغط الجوي − ضغط بخار الماء) + الرأس الاستاتيكي على السحب − فقد الاحتكاك في خط السحب، وكله بالمتر. لازم NPSHa يبقى أكبر من NPSH المطلوب من منحنى المضخة (NPSHr) بهامش أمان لا يقل عن 0.5–1 m. تحت 3 m الخطر عالي جدًا وcavitation شبه مؤكد (الحاسبة بترفض)، وبين 3 و5 m بتحذّر. ضغط البخار بيزيد بسرعة مع الحرارة — مياه 60°C ضغط بخارها 0.2 bar يعني حوالي 1.9 m من الرأس الجوي بتضيع قبل أي فقد. الرأس الاستاتيكي ممكن يكون سالب لو المضخة فوق منسوب المياه (سحب lift).'
+      };
+    }
+  },
+});
+</script>
 </body>
 </html>
