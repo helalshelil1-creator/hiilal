@@ -3516,7 +3516,7 @@ function doSearch(q){
   res.innerHTML = items.slice(0,30).map(it=>`
     <div class="sres" onclick="closeSearch();${it.calc?`state.calc='${it.calc}';`:''}navigate('${it.route}')">
       <div><div>${it.title}</div><div class="m">${it.type} · ${it.sub}</div></div>
-      <div class="m">↵</div>
+      <div class="m">←</div>
     </div>`).join('');
 }
 
@@ -4879,13 +4879,13 @@ doSearch = function(q){
       res.innerHTML = extra.slice(0,25).map(it=>`
         <div class="sres" onclick="closeSearch();navigate('${it.route}')">
           <div><div>${it.title}</div><div class="m">${it.type} · ${it.sub}</div></div>
-          <div class="m">↵</div>
+          <div class="m">←</div>
         </div>`).join('');
     } else {
       res.insertAdjacentHTML('afterbegin', extra.slice(0,15).map(it=>`
         <div class="sres" onclick="closeSearch();navigate('${it.route}')">
           <div><div>${it.title}</div><div class="m">${it.type} · ${it.sub}</div></div>
-          <div class="m">↵</div>
+          <div class="m">←</div>
         </div>`).join(''));
     }
   }
@@ -6249,7 +6249,7 @@ doSearch = function(q){
     res.insertAdjacentHTML('afterbegin', extra.slice(0,15).map(it=>`
       <div class="sres" onclick="closeSearch();navigate('${it.route}')">
         <div><div>${it.title}</div><div class="m">${it.type} · ${it.sub}</div></div>
-        <div class="m">↵</div>
+        <div class="m">←</div>
       </div>`).join(''));
   }
 };
@@ -7133,7 +7133,7 @@ doSearch = function(q){
     res.insertAdjacentHTML('afterbegin', extra.slice(0,15).map(it=>`
       <div class="sres" onclick="closeSearch();navigate('${it.route}')">
         <div><div>${it.title}</div><div class="m">${it.type} · ${it.sub}</div></div>
-        <div class="m">↵</div>
+        <div class="m">←</div>
       </div>`).join(''));
   }
 };
@@ -8649,7 +8649,7 @@ doSearch = function(q){
     res.insertAdjacentHTML('afterbegin', extra.slice(0,15).map(it=>`
       <div class="sres" onclick="closeSearch();navigate('${it.route}')">
         <div><div>${it.title}</div><div class="m">${it.type} · ${it.sub}</div></div>
-        <div class="m">↵</div>
+        <div class="m">←</div>
       </div>`).join(''));
   }
 };
@@ -11552,7 +11552,7 @@ doSearch = function(q){
     res.insertAdjacentHTML('afterbegin', extra.slice(0,15).map(it=>`
       <div class="sres" onclick="closeSearch();navigate('${it.route}')">
         <div><div>${it.title}</div><div class="m">${it.type} · ${it.sub}</div></div>
-        <div class="m">↵</div>
+        <div class="m">←</div>
       </div>`).join(''));
   }
 };
@@ -13042,7 +13042,7 @@ doSearch = function(q){
     res.insertAdjacentHTML('afterbegin', extra.slice(0,15).map(it=>`
       <div class="sres" onclick="closeSearch();navigate('${it.route}')">
         <div><div>${it.title}</div><div class="m">${it.type} · ${it.sub}</div></div>
-        <div class="m">↵</div>
+        <div class="m">←</div>
       </div>`).join(''));
   }
 };
@@ -13651,7 +13651,7 @@ function openCommandPalette(){
         <div class="cmd-results" id="cmdResults"></div>
         <div class="cmd-footer">
           <span>↑↓ Navigate</span>
-          <span>↵ Open</span>
+          <span>← Open</span>
           <span>ESC Close</span>
           <span class="cmd-kbd">Ctrl K</span>
         </div>
@@ -13755,7 +13755,7 @@ function renderCmdResults(){
             <div class="m">${it.sub||''}</div>
           </div>
         </div>
-        <span class="m">↵</span>
+        <span class="m">←</span>
       </div>`;
       idx++;
     });
@@ -15192,7 +15192,7 @@ doSearch = function(q){
     res.insertAdjacentHTML('afterbegin', extra.slice(0,15).map(it=>`
       <div class="sres" onclick="closeSearch();navigate('${it.route}')">
         <div><div>${it.title}</div><div class="m">${it.type} · ${it.sub}</div></div>
-        <div class="m">↵</div>
+        <div class="m">←</div>
       </div>`).join(''));
   }
 };
@@ -16908,7 +16908,7 @@ doSearch = function(q){
     res.insertAdjacentHTML('afterbegin', extra.slice(0,15).map(it=>`
       <div class="sres" onclick="closeSearch();navigate('${it.route}')">
         <div><div>${it.title}</div><div class="m">${it.type} · ${it.sub}</div></div>
-        <div class="m">↵</div>
+        <div class="m">←</div>
       </div>`).join(''));
   }
 };
@@ -18816,7 +18816,7 @@ doSearch = function(q){
     res.insertAdjacentHTML('afterbegin', extra.slice(0,15).map(it=>`
       <div class="sres" onclick="closeSearch();navigate('${it.route}')">
         <div><div>${it.title}</div><div class="m">${it.type} · ${it.sub}</div></div>
-        <div class="m">↵</div>
+        <div class="m">←</div>
       </div>`).join(''));
   }
 };
@@ -20475,7 +20475,7 @@ doSearch = function(q){
     res.insertAdjacentHTML('afterbegin', extra.slice(0,15).map(it=>`
       <div class="sres" onclick="closeSearch();navigate('${it.route}')">
         <div><div>${it.title}</div><div class="m">${it.type} · ${it.sub}</div></div>
-        <div class="m">↵</div>
+        <div class="m">←</div>
       </div>`).join(''));
   }
 };
@@ -21402,7 +21402,7 @@ doSearch = function(q){
       res.insertAdjacentHTML('afterbegin', extra.slice(0,10).map(it=>`
         <div class="sres" onclick="closeSearch();navigate('${it.route}')">
           <div><div>${it.title}</div><div class="m">${it.type} · ${it.sub}</div></div>
-          <div class="m">↵</div>
+          <div class="m">←</div>
         </div>`).join(''));
     }
   }
@@ -23166,7 +23166,7 @@ doSearch = function(q){
       res.insertAdjacentHTML('afterbegin', extra.slice(0,10).map(it=>`
         <div class="sres" onclick="closeSearch();navigate('${it.route}')">
           <div><div>${it.title}</div><div class="m">${it.type} · ${it.sub}</div></div>
-          <div class="m">↵</div>
+          <div class="m">←</div>
         </div>`).join(''));
     }
   }
@@ -24215,7 +24215,7 @@ doSearch = function(q){
       res.insertAdjacentHTML('afterbegin', extra.slice(0,10).map(it=>`
         <div class="sres" onclick="closeSearch();navigate('${it.route}')">
           <div><div>${it.title}</div><div class="m">${it.type} · ${it.sub}</div></div>
-          <div class="m">↵</div>
+          <div class="m">←</div>
         </div>`).join(''));
     }
   }
@@ -25456,7 +25456,7 @@ doSearch = function(q){
       res.insertAdjacentHTML('afterbegin', extra.slice(0,10).map(it=>`
         <div class="sres" onclick="closeSearch();navigate('${it.route}')">
           <div><div>${it.title}</div><div class="m">${it.type} · ${it.sub}</div></div>
-          <div class="m">↵</div>
+          <div class="m">←</div>
         </div>`).join(''));
     }
   }
@@ -27090,7 +27090,7 @@ doSearch = function(q){
       res.insertAdjacentHTML('afterbegin', extra.slice(0,10).map(it=>`
         <div class="sres" onclick="closeSearch();navigate('${it.route}')">
           <div><div>${it.title}</div><div class="m">${it.type} · ${it.sub}</div></div>
-          <div class="m">↵</div>
+          <div class="m">←</div>
         </div>`).join(''));
     }
   }
@@ -29683,7 +29683,7 @@ doSearch = function(q){
       res.insertAdjacentHTML('afterbegin', extra.slice(0,10).map(it=>`
         <div class="sres" onclick="closeSearch();navigate('${it.route}')">
           <div><div>${it.title}</div><div class="m">${it.type} · ${it.sub}</div></div>
-          <div class="m">↵</div>
+          <div class="m">←</div>
         </div>`).join(''));
     }
   }
@@ -33982,7 +33982,7 @@ doSearch = function(q){
       res.insertAdjacentHTML('afterbegin', extra.map(it=>`
         <div class="sres" onclick="closeSearch();navigate('${it.route}')">
           <div><div>${it.title}</div><div class="m">${it.type} · ${it.sub}</div></div>
-          <div class="m">↵</div>
+          <div class="m">←</div>
         </div>`).join(''));
     }
   }
@@ -35056,7 +35056,7 @@ doSearch = function(q){
       res.insertAdjacentHTML('afterbegin', extra.map(it => `
         <div class="sres" onclick="closeSearch();${it.type === 'ACTION' && it.title.includes('Email') ? 'openEmailModal()' : it.type === 'ACTION' && it.title.includes('Word') ? 'exportCurrentPageToWord()' : `navigate('${it.route}')`}">
           <div><div>${it.title}</div><div class="m">${it.type} · ${it.sub}</div></div>
-          <div class="m">↵</div>
+          <div class="m">←</div>
         </div>`).join(''));
     }
   }
@@ -36258,7 +36258,7 @@ doSearch = function(q){
       res.insertAdjacentHTML('afterbegin', extra.map(it => `
         <div class="sres" onclick="closeSearch();${it.action}">
           <div><div>${it.title}</div><div class="m">${it.type} · ${it.sub}</div></div>
-          <div class="m">↵</div>
+          <div class="m">←</div>
         </div>`).join(''));
     }
   }
@@ -38021,7 +38021,7 @@ doSearch = function(q){
       res.insertAdjacentHTML('afterbegin', extra.map(it => `
         <div class="sres" onclick="closeSearch();navigate('${it.route}')">
           <div><div>${it.title}</div><div class="m">${it.type} · ${it.sub}</div></div>
-          <div class="m">↵</div>
+          <div class="m">←</div>
         </div>`).join(''));
     }
   }
@@ -42412,7 +42412,7 @@ doSearch = function(q){
       res.insertAdjacentHTML('afterbegin', extra.map(it => `
         <div class="sres" onclick="closeSearch();navigate('${it.route}')">
           <div><div>${it.title}</div><div class="m">${it.type} · ${it.sub}</div></div>
-          <div class="m">↵</div>
+          <div class="m">←</div>
         </div>`).join(''));
     }
   }
@@ -43405,7 +43405,7 @@ doSearch = function(q){
       res.insertAdjacentHTML('afterbegin', extra.map(it => `
         <div class="sres" onclick="closeSearch();navigate('${it.route}')">
           <div><div>${it.title}</div><div class="m">${it.type} · ${it.sub}</div></div>
-          <div class="m">↵</div>
+          <div class="m">←</div>
         </div>`).join(''));
     }
   }
@@ -44502,7 +44502,7 @@ doSearch = function(q){
       res.insertAdjacentHTML('afterbegin', extra.map(it => `
         <div class="sres" onclick="closeSearch();navigate('${it.route}')">
           <div><div>${it.title}</div><div class="m">${it.type} · ${it.sub}</div></div>
-          <div class="m">↵</div>
+          <div class="m">←</div>
         </div>`).join(''));
     }
   }
@@ -46579,7 +46579,7 @@ doSearch = function(q){
       res.insertAdjacentHTML('afterbegin', extra.slice(0, 15).map(it => `
         <div class="sres" onclick="closeSearch();navigate('${it.route}')">
           <div><div>${it.title}</div><div class="m">${it.type} · ${it.sub}</div></div>
-          <div class="m">↵</div>
+          <div class="m">←</div>
         </div>`).join(''));
     }
   }
