@@ -28035,7 +28035,48 @@ Object.assign(CALCS, {
       };
     }
   },
+})
+Object.assign(CALCS, {
+  sprinklerCount:{
+    name:'عدد رشاشات الحريق التقديري',
+    fields:[
+      {k:'area', label:'مساحة الدور/المنطقة', unit:'m²', def:800},
+      {k:'hazard', label:'فئة الخطورة', type:'select', opts:[['20.9','خفيفة Light — 20.9 م²/رشاش'],['12.1','عادية Ordinary — 12.1 م²/رشاش'],['9.3','شديدة Extra — 9.3 م²/رشاش']], def:'12.1'},
+    ],
+    run(v){
+      const cov = parseFloat(v.hazard);
+      const n = Math.ceil(v.area / cov);
+      return {
+        main:'≥ '+n+' رشاش (تغطية '+cov+' م²/رشاش)',
+        steps:'n = مساحة / تغطية = '+v.area+' / '+cov+' = '+(v.area/cov).toFixed(1)+' ← '+n,
+        status:'ok',
+        note:'أقصى مساحات التغطية لكل رشاش من NFPA 13 (بند 8.6.2.2.1): خفيفة 225 قدم² (20.9 م²)، عادية 130 قدم² (12.1 م²)، شديدة 100 قدم² (9.3 م²). العدد الفعلي يتحدد بالتوزيع والمسافات القصوى بين الرشاشات ومن الحوائط والعوائق — هذا تقدير أولي للكميات فقط.'
+      };
+    }
+  },
+  fireWaterDemand:{
+    name:'طلب مياه الحريق (طريقة الكثافة)',
+    fields:[
+      {k:'density', label:'كثافة التصميم', unit:'mm/min', def:5},
+      {k:'area', label:'مساحة التشغيل التصميمية', unit:'m²', def:140},
+      {k:'hose', label:'إضافة خراطيم الحريق', unit:'L/min', def:950},
+      {k:'dur', label:'مدة الإمداد', unit:'min', def:60},
+    ],
+    run(v){
+      // Q = density x area (NFPA 13 density/area method); 1 mm/min = 1 L/min per m2
+      const qs = v.density * v.area;
+      const qtot = qs + v.hose;
+      const vol = qtot * v.dur / 1000;
+      return {
+        main:'رشاشات '+qs.toFixed(0)+' + خراطيم '+v.hose+' = '+qtot.toFixed(0)+' L/min · خزان ≥ '+vol.toFixed(1)+' م³',
+        steps:'Q_رشاشات = '+v.density+' × '+v.area+' = '+qs.toFixed(0)+' L/min\nQ_إجمالي = '+qs.toFixed(0)+' + '+v.hose+' = '+qtot.toFixed(0)+' L/min ('+(qtot*0.264172).toFixed(0)+' GPM)\nحجم الخزان = '+qtot.toFixed(0)+' × '+v.dur+' / 1000 = '+vol.toFixed(1)+' م³',
+        status:'ok',
+        note:'طريقة الكثافة/المساحة من NFPA 13 (1 مم/دقيقة = 1 لتر/دقيقة.م² بالتعريف). نقاط البداية الشائعة: خطورة خفيفة ~4.1 مم/دقيقة على 139 م²، عادية مجموعة 1 ~6.1 على 139 م²، عادية مجموعة 2 ~8.1 على 139 م² (NFPA 13 منحنيات الكثافة/المساحة). المضخة تُختار على Q_إجمالي مع الضغط المطلوب عند أبعد رشاش، والمدة من جداول NFPA 13/NFPA 22 حسب الفئة.'
+      };
+    }
+  },
 });
+;
 ;
 ;
 ;
