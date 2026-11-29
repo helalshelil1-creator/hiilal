@@ -126,6 +126,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   outline: 2px solid var(--accent, #f5b301); outline-offset: 2px; border-radius: 6px;
 }
 
+/* ---------- تبديل السمة (ليلي/نهاري ولون التمييز) بتلاشي لوني ناعم ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  body, .nav-inner, .welcome, .welcome-tile, .cat-card, .hub-card, .tool-card, .product-card, .project-card,
+  .section-head, .footer-container, .bottom-nav-inner, .fav-badge, .tools-search input, .search-input, .filter-btn {
+    transition-property: background-color, color, border-color, transform, box-shadow;
+    transition-duration: .3s;
+    transition-timing-function: ease;
+  }
+}
+
 /* ---------- قلب المفضلة: نبضة عند الإضافة (تعمل بإضافة الكلاس، بلا JS) ---------- */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes moFavPop { 0% { transform: scale(.5); } 55% { transform: scale(1.3); } 100% { transform: scale(1); } }
@@ -183,7 +193,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .hub-card, .cat-card, .tool-card, .product-card, .project-card,
   .uc-grid > .card, .uc-mini-card, .welcome-tile, .sw-grid > *, .lib-grid > *, .lib-links-grid > *,
   .bottom-nav-item {
-    transition: transform .18s ease, box-shadow .25s ease;
+    transition: transform .18s ease, box-shadow .25s ease, background-color .3s ease, color .3s ease, border-color .3s ease;
   }
   .hub-card:active, .cat-card:active, .tool-card:active, .product-card:active, .project-card:active,
   .uc-grid > .card:active, .uc-mini-card:active, .welcome-tile:active, .sw-grid > *:active,
