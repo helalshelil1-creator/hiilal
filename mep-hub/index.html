@@ -28121,7 +28121,47 @@ Object.assign(CALCS, {
       };
     }
   },
+})
+Object.assign(CALCS, {
+  lightingConvert:{
+    name:'تحويل وحدات الإضاءة',
+    fields:[
+      {k:'val', label:'القيمة', unit:'', def:500, allowNeg:true},
+      {k:'from', label:'من وحدة', type:'select', opts:[['lux','Lux (lx)'],['fc','Foot-candle (fc)']], def:'lux'},
+      {k:'area', label:'المساحة (لحساب اللومن)', unit:'m²', def:20},
+    ],
+    run(v){
+      const lux = v.from==='fc' ? v.val * 10.764 : v.val;
+      const lumens = lux * v.area;
+      return {
+        main:lux.toFixed(1)+' lx = '+(lux/10.764).toFixed(2)+' fc · لومن مطلوب ≈ '+lumens.toFixed(0)+' lm',
+        steps:'1 fc = 10.764 lx بالتعريف\n'+v.val+' '+(v.from==='fc'?'fc × 10.764 = '+lux.toFixed(1)+' lx':'lx')+'\nاللومن = الكشف × المساحة = '+lux.toFixed(1)+' × '+v.area+' = '+lumens.toFixed(0)+' lm (قبل معاملات الصيانة والاستغلال)',
+        status:'ok',
+        note:'1 foot-candle = 10.764 lux بالتعريف، و1 lux = 1 lumen/m². اللومن المحسوب هنا صافي على مستوى العمل — التدفق الكلي المطلوب من الكشافات أكبر بمعامل الاستغلال UF ومعامل الصيانة MF (استخدم حاسبة Lux الموجودة للحساب الكامل بطريقة lumen method).'
+      };
+    }
+  },
+  velocityPressure:{
+    name:'ضغط السرعة في الدكت',
+    fields:[
+      {k:'V', label:'سرعة الهواء', unit:'m/s', def:8},
+      {k:'Q', label:'معدل التدفق', unit:'m³/h', def:2000},
+    ],
+    run(v){
+      // Pv = 0.602 * V^2 (Pa) for standard air density 1.204 kg/m3 (ASHRAE)
+      const pv = 0.602 * v.V * v.V;
+      const A = (v.Q/3600) / v.V;
+      const side = Math.sqrt(A) * 1000;
+      return {
+        main:'Pv = '+pv.toFixed(1)+' Pa · مقطع الدكت المطلوب '+A.toFixed(3)+' م²',
+        steps:'Pv = 0.602 × V² = 0.602 × '+(v.V*v.V).toFixed(1)+' = '+pv.toFixed(1)+' Pa\nA = Q/V = '+(v.Q/3600).toFixed(3)+' / '+v.V+' = '+A.toFixed(3)+' م²\nدكت مربع مكافئ ≈ '+side.toFixed(0)+' × '+side.toFixed(0)+' مم',
+        status:'ok',
+        note:'Pv = ρV²/2 بكثافة الهواء القياسية 1.204 كجم/م³ (ASHRAE Fundamentals) — الثابت 0.602 صالح عند 20°C وضغط جوي قياسي. المقطع من Q=V×A. السرعات التصميمية الشائعة: دكت رئيسي 6-9 م/ث، فروع 4-6 م/ث، حسب مستوى الضوضاء المطلوب (للاسترشاد، ليست حدود كود).'
+      };
+    }
+  },
 });
+;
 ;
 ;
 ;
