@@ -28395,6 +28395,49 @@ Object.assign(CALCS, {
     }
   },
 });
+Object.assign(CALCS, {
+  freshAir:{
+    name:'هواء التهوية المطلوب (ASHRAE 62.1)',
+    fields:[
+      {k:'p', label:'عدد شاغلي المنطقة', unit:'شخص', def:20},
+      {k:'rp', label:'معدل الفرد Rp', unit:'L/s·شخص', def:2.5},
+      {k:'a', label:'مساحة المنطقة', unit:'m²', def:200},
+      {k:'ra', label:'معدل المساحة Ra', unit:'L/s·m²', def:0.3},
+    ],
+    run(v){
+      const vp=v.rp*v.p, va=v.ra*v.a, tot=vp+va;
+      return {
+        main:'الهواء المطلوب للمنطقة <bdi>'+tot.toFixed(0)+' L/s</bdi> · <bdi>'+(tot*3.6).toFixed(0)+' m³/h</bdi>',
+        steps:'1) نصيب الأشخاص = Rp × P = '+v.rp+' × '+v.p+' = '+vp.toFixed(1)+' L/s\n2) نصيب المساحة = Ra × A = '+v.ra+' × '+v.a+' = '+va.toFixed(1)+' L/s\n3) الإجمالي (Vbz) = '+vp.toFixed(1)+' + '+va.toFixed(1)+' = '+tot.toFixed(1)+' L/s\n4) = '+tot.toFixed(1)+' × 3.6 = '+(tot*3.6).toFixed(0)+' m³/h',
+        status:'ok',
+        note:'ده حساب معدل الهواء النقي في منطقة التنفس Vbz = Rp×Pz + Ra×Az بطريقة ASHRAE 62.1 (Ventilation Rate Procedure). القيم الافتراضية (2.5 L/s لكل شخص + 0.3 L/s لكل م²) هي قيم المكاتب في جدول 6.1 — لأي استخدام تاني (قاعات، مطاعم، صالات رياضية، مستشفيات) خد Rp وRa من الجدول حسب نوع المنطقة وكثافة الإشغال الفعلية. الحساب ده قبل معامل توزيع الهواء Ez وكفاءة تهوية المنظومة Ev؛ معدل الهواء الخارجي المطلوب على مستوى المنظومة Vot = Vbz ÷ (Ez × Ev).'
+      };
+    }
+  },
+  boilerFuel:{
+    name:'استهلاك وقود الغلاية',
+    fields:[
+      {k:'q', label:'قدرة الغلاية (خرج)', unit:'kW', def:300},
+      {k:'eff', label:'كفاءة الغلاية', unit:'%', def:88},
+      {k:'fuel', label:'نوع الوقود', type:'select', opts:[['diesel','ديزل (L)'],['gas','غاز طبيعي (m³)'],['lpg','بوتاجاز LPG (L)']], def:'diesel'},
+      {k:'hrs', label:'ساعات التشغيل في السنة', unit:'h/سنة', def:2000},
+    ],
+    run(v){
+      const qin=v.q/(v.eff/100);
+      const mj = v.fuel==='diesel'?35.9 : v.fuel==='gas'?35.5 : 25.3;
+      const unit = v.fuel==='gas'?'m³':'L';
+      const perH = qin*3600/(mj*1000);
+      const yearly = perH*v.hrs;
+      return {
+        main:'الاستهلاك <bdi>'+perH.toFixed(2)+' '+unit+'/h</bdi> · سنويًا <bdi>'+yearly.toFixed(0)+' '+unit+'</bdi>',
+        steps:'1) دخل الطاقة = القدرة ÷ الكفاءة = '+v.q+' ÷ '+(v.eff/100)+' = '+qin.toFixed(1)+' kW\n2) القيمة الحرارية المستخدمة = '+mj+' MJ لكل '+unit+'\n3) الاستهلاك لكل ساعة = ('+qin.toFixed(1)+' × 3600) ÷ ('+mj+' × 1000) = '+perH.toFixed(2)+' '+unit+'/h\n4) سنويًا = '+perH.toFixed(2)+' × '+v.hrs+' = '+yearly.toFixed(0)+' '+unit,
+        status: v.eff<80 ? 'warn' : 'ok',
+        note:'دخل الطاقة = قدرة الخرج ÷ الكفاءة، والاستهلاك = دخل الطاقة ÷ القيمة الحرارية للوقود. القيم الحرارية المستخدمة هي القيمة الحرارية الصغرى (LHV) التقريبية: ديزل 35.9 MJ/L، غاز طبيعي 35.5 MJ/m³، بوتاجاز 25.3 MJ/L — والقيم الفعلية بتختلف حسب المصدر والتركيب، فخدها من فاتورة/تحليل الوقود عندك لو متاحة. الكفاءة هنا كفاءة حرارية كلية (HHV/LHV) من كتالوج الغلاية، ومعدل التشغيل السنوي هو اللي بيحدد الاستهلاك الفعلي — الغلاية اللي بتشتغل على حمل جزئي أطول استهلاكها النوعي بيزيد.'
+      };
+    }
+  },
+});
+
 
 
 
