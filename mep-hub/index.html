@@ -54654,5 +54654,81 @@ Object.assign(CALCS, {
   },
 });
 </script>
+<script id="mep-calcs-b57">
+/* ===== Batch 57: lift RTT, required cars, gravity tank head ===== */
+Object.assign(CALCS, {
+  liftRTT:{
+    name:'زمن الرحلة الكاملة للأسانسير (RTT)',
+    fields:[
+      {k:'n', label:'عدد الأدوار المخدومة', unit:'دور', def:10, min:1},
+      {k:'fh', label:'ارتفاع الدور', unit:'m', def:3.2, min:1},
+      {k:'v', label:'سرعة الكابينة', unit:'m/s', def:1.6, min:0.1},
+      {k:'cap', label:'سعة الكابينة', unit:'شخص', def:13, min:1},
+      {k:'lf', label:'معامل التحميل', unit:'-', def:0.8, min:0.1},
+      {k:'door', label:'زمن فتح وغلق الأبواب لكل وقفة', unit:'ثانية', def:2.5, min:0},
+      {k:'tp', label:'زمن صعود/نزول الراكب', unit:'ثانية', def:1.2, min:0},
+    ],
+    run(v){
+      const p=Math.round(v.cap*v.lf);
+      const stops=v.n*(1-Math.pow(1-1/v.n,p));
+      const H=v.n*v.fh;
+      const travel=2*H/v.v;
+      const doorT=stops*v.door;
+      const paxT=2*p*v.tp;
+      const rtt=travel+doorT+paxT;
+      return {
+        main:'RTT <bdi>'+rtt.toFixed(0)+' ثانية</bdi> · وقفات محتملة <bdi>'+stops.toFixed(1)+'</bdi> · حركة <bdi>'+travel.toFixed(0)+' ثانية</bdi>',
+        steps:'1) عدد الركاب في الرحلة = '+v.cap+' × '+v.lf+' = '+p+' راكب\n2) الوقفات المحتملة = N × (1 − (1 − 1/N)^P) = '+v.n+' × (1 − (1 − 1/'+v.n+')^'+p+') = '+stops.toFixed(2)+' وقفة\n3) مسافة الحركة = عدد الأدوار × ارتفاع الدور = '+v.n+' × '+v.fh+' = '+H.toFixed(1)+' m\n4) زمن الحركة = 2 × '+H.toFixed(1)+' ÷ '+v.v+' = '+travel.toFixed(1)+' ثانية\n5) زمن الأبواب = '+stops.toFixed(2)+' × '+v.door+' = '+doorT.toFixed(1)+' ثانية\n6) زمن الركاب = 2 × '+p+' × '+v.tp+' = '+paxT.toFixed(1)+' ثانية\n7) RTT = '+travel.toFixed(1)+' + '+doorT.toFixed(1)+' + '+paxT.toFixed(1)+' = '+rtt.toFixed(1)+' ثانية',
+        status: rtt>180?'warn':'ok',
+        note:'ده حساب مبسط لزمن الرحلة الكاملة (Round Trip Time) على طريقة CIBSE Guide D: زمن الحركة (ذهاب وعودة) + زمن الوقفات المحتملة + زمن صعود ونزول الركاب. عدد الوقفات المحتملة بمعادلة الاحتمال S = N × (1 − (1 − 1/N)^P) حيث N عدد الأدوار المخدومة وP عدد الركاب في الكابينة. الحساب ده بيفترض تشغيل ممتلئ من الدور الأرضي للأعلى (صعود فقط) وبيتجاهل زمن التسارع والتباطؤ — للارتفاعات الكبيرة استخدم برنامج تحليل حركة معتمد أو جداول الشركة المصنعة. الناتج ده هو اللي تحطه في حاسبة حركة الأسانسير كـRTT بدل التقدير.'
+      };
+    }
+  },
+  liftCarsRequired:{
+    name:'عدد الكابينات المطلوبة',
+    fields:[
+      {k:'pop', label:'عدد السكان المخدومين', unit:'شخص', def:300, min:1},
+      {k:'cap', label:'سعة الكابينة', unit:'شخص', def:13, min:1},
+      {k:'lf', label:'معامل التحميل', unit:'-', def:0.8, min:0.1},
+      {k:'rtt', label:'زمن الرحلة الكاملة RTT', unit:'ثانية', def:90, min:1},
+      {k:'ti', label:'أقصى فاصل زمني مقبول', unit:'ثانية', def:30, min:1},
+      {k:'pct', label:'أدنى نسبة سكان كل 5 دقائق', unit:'%', def:12, min:0.1},
+    ],
+    run(v){
+      const perCar=(300/v.rtt)*v.cap*v.lf;
+      const byInterval=Math.ceil(v.rtt/v.ti);
+      const byCapacity=Math.ceil((v.pop*v.pct/100)/perCar);
+      const cars=Math.max(byInterval,byCapacity,1);
+      const hc=perCar*cars;
+      const interval=v.rtt/cars;
+      const served=v.pop>0?hc/v.pop*100:0;
+      return {
+        main:'مطلوب <bdi>'+cars+' كابينة</bdi> · فاصل <bdi>'+interval.toFixed(1)+' ثانية</bdi> · تغطية <bdi>'+served.toFixed(1)+'%</bdi>',
+        steps:'1) قدرة الكابينة الواحدة = (300 ÷ '+v.rtt+') × '+v.cap+' × '+v.lf+' = '+perCar.toFixed(1)+' شخص/5 دقائق\n2) شرط الفاصل: عدد الكابينات ≥ RTT ÷ أقصى فاصل = '+v.rtt+' ÷ '+v.ti+' = '+byInterval+' كابينة\n3) شرط التغطية: عدد الكابينات ≥ (السكان × النسبة) ÷ قدرة الكابينة = ('+v.pop+' × '+v.pct+'%) ÷ '+perCar.toFixed(1)+' = '+byCapacity+' كابينة\n4) المطلوب = أكبر القيمتين = '+cars+' كابينة\n5) الناتج: قدرة تشغيل '+hc.toFixed(0)+' شخص/5 دقائق، فاصل '+interval.toFixed(1)+' ثانية، تغطية '+served.toFixed(1)+'% من السكان',
+        status: (interval>v.ti+0.5||served<v.pct-0.5)?'warn':'ok',
+        note:'الحساب ده معاكس لحاسبة حركة الأسانسير: بيحدد أقل عدد كابينات يحقق شرطين مع بعض — أقصى فاصل زمني مقبول وأدنى نسبة من السكان تتخدم في 5 دقائق. المعايير المرجعية (CIBSE Guide D / ISO 8100-32): المكاتب فاصل 25–30 ثانية وتغطية 10–15% كل 5 دقائق، والمباني المرموقة 20–25 ثانية؛ السكني 4–7% كل 5 دقائق. العدد النهائي بيتأثر كمان بتوزيع الكابينات (مجمعة/منفصلة)، ومناورات الحريق، وأبعاد بئر الأسانسير — فده عدد أدنى للتصميم مش قرار نهائي.'
+      };
+    }
+  },
+  gravityTankHead:{
+    name:'ارتفاع الخزان العلوي للضغط بالجاذبية',
+    fields:[
+      {k:'p', label:'الضغط المطلوب عند أبعد نقطة', unit:'bar', def:1.5, min:0},
+      {k:'fric', label:'فقد الاحتكاك الكلي في الشبكة', unit:'bar', def:0.5, min:0},
+      {k:'extra', label:'ارتفاع أمان إضافي', unit:'m', def:0, min:0},
+    ],
+    run(v){
+      const totalBar=v.p+v.fric;
+      const h=totalBar*10.197+v.extra;
+      return {
+        main:'فرق منسوب مطلوب <bdi>'+h.toFixed(1)+' m</bdi> · ضغط كلي <bdi>'+totalBar.toFixed(2)+' bar</bdi>',
+        steps:'1) الضغط الكلي المطلوب = الضغط عند أبعد نقطة + فقد الاحتكاك = '+v.p+' + '+v.fric+' = '+totalBar.toFixed(2)+' bar\n2) عمود الماء المكافئ = '+totalBar.toFixed(2)+' × 10.197 = '+(totalBar*10.197).toFixed(1)+' m\n3) + ارتفاع الأمان = '+h.toFixed(1)+' m\n4) يعني منسوب أدنى مستوى ماء في الخزان لازم يكون أعلى من أبعد نقطة بـ '+h.toFixed(1)+' m',
+        status: h>60?'warn':'ok',
+        note:'1 bar = 10.197 متر عمود ماء (و1 psi = 0.703 متر). الضغط بالجاذبية = فرق المنسوب × 0.0981 bar لكل متر. الحساب هنا للفرق المطلوب بين أدنى منسوب ماء في الخزان وأعلى/أبعد نقطة استهلاك، وبيضاف عليه فقد الاحتكاك في الشبكة عند أسوأ مسار. لو الفرق طلع كبير (أكتر من ~60 m) الضغط عند الأدوار السفلية هيبقى عالي ويحتاج مخفضات ضغط (PRV) على كل فرع، أو تقسيم المبنى لمناطق ضغط. الضغط المطلوب عند الأجهزة عادة 1.0–2.0 bar حسب الكود المحلي ونوع الجهاز — راجع جدول الأجهزة في الكود المعتمد.'
+      };
+    }
+  },
+});
+</script>
 </body>
 </html>
