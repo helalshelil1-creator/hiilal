@@ -41,3 +41,5 @@ Hub card images (assets/hub/v2/, 2026-11-28):
 - `card-mail.webp`: "Lenovo G500s laptop-2903.jpg", CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Lenovo_G500s_laptop-2903.jpg
 - `card-call.webp`: "Telephone call box, Belfast - geograph.org.uk - 6644602.jpg", CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Telephone_call_box,_Belfast_-_geograph.org.uk_-_6644602.jpg
 - Other cards reuse existing site images (owner packs / Pexels / Openverse listed above).
+- Pexels (Pexels License): card-theory-elec 33962540, card-theory-mech 37226176, card-content 35689925, card-codes 13745412, card-specs 8000524, card-products 34128760 (https://www.pexels.com/photo/<id>/).
+- assets/courses/*.webp (Pexels License), one distinct photo per course card on content.html: c7 15764116, c8 19895882, c9 3862379, c13 3862367, c16 110469, c11 35630647, c12 37331525, c14 35630644, c15 33379151, c17 6615103, c18 29148783, c19 37352142, c20 26212372, c21 5965211, c22 39183052, c23 31470430, c24 3958649, c25 32588555, c26 27134985, c27 30749458, c28 6419128, c29 4494662, c30 38171148, c31 7937307, c32 5691633 (https://www.pexels.com/photo/<id>/).

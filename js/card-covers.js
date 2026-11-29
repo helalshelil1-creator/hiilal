@@ -2,10 +2,10 @@
 (function(){
   var H='assets/hub/', C='assets/covers/';
   var MAP=[
-    ['content.html',H+'v2/resources.webp'],
-    ['codes.html',H+'library.webp'],
-    ['specs.html',H+'cables.webp'],
-    ['products.html',H+'power.webp'],
+    ['content.html',H+'v2/card-content.webp'],
+    ['codes.html',H+'v2/card-codes.webp'],
+    ['specs.html',H+'v2/card-specs.webp'],
+    ['products.html',H+'v2/card-products.webp'],
     ['favorites.html',H+'v2/card-fav.webp'],
     ['encyclopedia.html',C+'schedules-reference.webp'],
     ['software-guide',C+'software-guide.webp'],
@@ -13,7 +13,7 @@
     ['wa.me',H+'v2/card-wa.webp'],
     ['tel:',H+'v2/card-call.webp']
   ];
-  var THEORY={'الشرح الكهربائي':H+'electrical.webp','الشرح الميكانيكي':H+'hvac.webp'};
+  var THEORY={'الشرح الكهربائي':H+'v2/card-theory-elec.webp','الشرح الميكانيكي':H+'v2/card-theory-mech.webp'};
   function src(a){
     var h=(a.getAttribute('href')||'');
     if(h.indexOf('theory.html')===0){var t=(a.querySelector('h3')||{}).textContent||'';return THEORY[t.trim()]||null;}
