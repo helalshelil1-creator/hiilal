@@ -28,7 +28,7 @@
     if (!reduced && ("IntersectionObserver" in window)) {
       io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
-          if (en.isIntersecting) { en.target.classList.add("mo-in"); io.unobserve(en.target); }
+          if (en.isIntersecting) { en.target.classList.add("mo-in"); markSeen(en.target); io.unobserve(en.target); }
         });
       }, { threshold: 0.06, rootMargin: "0px 0px -40px 0px" });
     }
@@ -49,6 +49,20 @@
     }
     claimItems();
 
+    function markSeen(g) {
+      Array.prototype.forEach.call(g.children, function (c) { c.setAttribute("data-mo-seen", "1"); });
+    }
+    /* شبكة ظاهرة أعادت رسم عناصرها (فلاتر حية): العناصر الجديدة تدخل بحركة */
+    function claimRefresh() {
+      document.querySelectorAll(".mo-stagger.mo-in").forEach(function (g) {
+        Array.prototype.forEach.call(g.children, function (c) {
+          if (!c.hasAttribute("data-mo-seen")) {
+            c.setAttribute("data-mo-seen", "1");
+            if (!reduced) c.classList.add("mo-pop");
+          }
+        });
+      });
+    }
     function claimAll() {
       var fresh = document.querySelectorAll(SEL);
       fresh.forEach(function (g) {
@@ -67,13 +81,13 @@
       var mo = new MutationObserver(function () {
         if (pending) return;
         pending = true;
-        setTimeout(function () { pending = false; claimAll(); claimItems(); }, 400);
+        setTimeout(function () { pending = false; claimAll(); claimItems(); claimRefresh(); }, 400);
       });
       mo.observe(document.body, { childList: true, subtree: true });
     }
     // أمان: أظهر الكل بعد 3.5 ثانية مهما حدث
     setTimeout(function () {
-      document.querySelectorAll(SEL).forEach(function (g) { g.classList.add("mo-stagger"); g.classList.add("mo-in"); });
+      document.querySelectorAll(SEL).forEach(function (g) { g.classList.add("mo-stagger"); g.classList.add("mo-in"); markSeen(g); });
       document.querySelectorAll(".mo-rise").forEach(function (el) { el.classList.add("mo-in"); });
     }, 3500);
   }
