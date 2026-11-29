@@ -55369,5 +55369,67 @@ Object.assign(CALCS, {
   },
 });
 </script>
+<script id="mep-calcs-b68">
+/* ===== Batch 68: air changes, water heater power, water hammer ===== */
+Object.assign(CALCS, {
+  ventACH:{
+    name:'معدل تغيير الهواء (ACH)',
+    fields:[
+      {k:'q', label:'تدفق الهواء', unit:'m³/h', def:1200, min:0.1},
+      {k:'a', label:'مساحة الغرفة', unit:'m²', def:30, min:1},
+      {k:'h', label:'ارتفاع السقف', unit:'m', def:3, min:1},
+    ],
+    run(v){
+      const vol=v.a*v.h;
+      const ach=v.q/vol;
+      const ls=v.q/3.6;
+      return {
+        main:'<bdi>'+ach.toFixed(1)+' ACH</bdi> · حجم الغرفة <bdi>'+vol.toFixed(0)+' m³</bdi> · <bdi>'+ls.toFixed(0)+' L/s</bdi>',
+        steps:'1) حجم الغرفة = '+v.a+' × '+v.h+' = '+vol.toFixed(1)+' m³\n2) ACH = التدفق ÷ الحجم = '+v.q+' ÷ '+vol.toFixed(1)+' = '+ach.toFixed(2)+' مرة/ساعة\n3) التدفق بالتر/ثانية = '+v.q+' ÷ 3.6 = '+ls.toFixed(1)+' L/s',
+        status:'ok',
+        note:'ACH = تدفق الهواء (m³/h) ÷ حجم الغرفة (m³). الحاسبة بتحسب المعدل الفعلي بس ومش بتحكم عليه: المعدل المطلوب بيتحدد من الكود المعتمد ونوع الاستخدام (مثلاً ASHRAE 62.1 بيحدد معدل لكل شخص ولكل م² مش ACH ثابت، وASHRAE 170 للمستشفيات بيحدد ACH لكل نوع غرفة). قارن الناتج بالجدول المعتمد في مشروعك.'
+      };
+    }
+  },
+  waterHeaterPower:{
+    name:'قدرة تسخين المياه',
+    fields:[
+      {k:'v', label:'حجم المياه', unit:'L', def:200, min:1},
+      {k:'t1', label:'حرارة البداية', unit:'°C', def:20, min:0},
+      {k:'t2', label:'حرارة الهدف', unit:'°C', def:60, min:1},
+      {k:'h', label:'زمن التسخين', unit:'h', def:2, min:0.05},
+      {k:'eff', label:'كفاءة السخان', unit:'%', def:95, min:10, max:100},
+    ],
+    run(v){
+      const kwh=v.v*4.186*(v.t2-v.t1)/3600;
+      const kw=kwh/v.h/(v.eff/100);
+      return {
+        main:'قدرة <bdi>'+kw.toFixed(2)+' kW</bdi> · طاقة مفيدة <bdi>'+kwh.toFixed(2)+' kWh</bdi>',
+        steps:'1) الطاقة المفيدة = الحجم × 4.186 × ΔT ÷ 3600 = '+v.v+' × 4.186 × '+(v.t2-v.t1)+' ÷ 3600 = '+kwh.toFixed(3)+' kWh\n2) القدرة = الطاقة ÷ الزمن ÷ الكفاءة = '+kwh.toFixed(3)+' ÷ '+v.h+' ÷ '+(v.eff/100).toFixed(2)+' = '+kw.toFixed(2)+' kW',
+        status: v.t2<=v.t1?'bad':(v.t2<55?'warn':'ok'),
+        note:'الطاقة = الكتلة × الحرارة النوعية للماء (4.186 kJ/kg·K) × فرق الحرارة (1 L ≈ 1 kg، و3600 kJ = 1 kWh). الحساب بدون فقد الخزان وفقد المواسير. تخزين المياه الساخنة تحت 55–60°C بيزود خطر نمو الليجيونيلا (إرشادات ASHRAE 188 / HSE)، فالحاسبة بتحذّر لو الهدف أقل من 55°C. لو الهدف أقل من أو يساوي حرارة البداية بترفض.'
+      };
+    }
+  },
+  waterHammer:{
+    name:'ضغطة المياه (Joukowsky)',
+    fields:[
+      {k:'v', label:'سرعة المياه قبل الغلق', unit:'m/s', def:2, min:0.01},
+      {k:'a', label:'سرعة الموجة في الماسورة', unit:'m/s', def:1000, min:100},
+      {k:'p0', label:'ضغط التشغيل', unit:'bar', def:5, min:0},
+    ],
+    run(v){
+      const dp=1000*v.a*v.v/1e5;
+      const pmax=v.p0+dp;
+      return {
+        main:'زيادة الضغط <bdi>'+dp.toFixed(1)+' bar</bdi> · أقصى ضغط <bdi>'+pmax.toFixed(1)+' bar</bdi>',
+        steps:'1) Δp = ρ × a × Δv = 1000 × '+v.a+' × '+v.v+' = '+(1000*v.a*v.v).toFixed(0)+' Pa\n2) = '+dp.toFixed(2)+' bar\n3) أقصى ضغط = '+v.p0+' + '+dp.toFixed(2)+' = '+pmax.toFixed(2)+' bar',
+        status: pmax>16?'bad':(pmax>10?'warn':'ok'),
+        note:'معادلة Joukowsky للغلق السريع جدًا: Δp = ρ·a·Δv، وهي أسوأ حالة (غلق أسرع من زمن ذهاب وإياب الموجة 2L/a). سرعة الموجة a بتتوقف على مادة الماسورة: حوالي 1000–1300 m/s للصلب وأقل بكتير للبلاستيك (200–500 m/s) — خد القيمة من المصنّع. الحدود 10 و16 bar هنا حدود تنبيه عامة تقابل ضغوط تشغيل شائعة (PN10/PN16)، راجع ضغط الماسورة الفعلي. الغلق الأبطأ بيقلل الزيادة؛ الحل بمخمدات أو صمامات بطيئة الغلق.'
+      };
+    }
+  },
+});
+</script>
 </body>
 </html>
