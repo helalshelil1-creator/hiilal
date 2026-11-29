@@ -70,8 +70,9 @@ let changed = false;
 const fails = [];
 
 try {
-    const [cement, aggregates, concrete, index] = await Promise.all([
-        get("/cement"), get("/aggregates"), get("/concrete"), get("/")
+    const [cement, aggregates, concrete, index, bricks, tiles, paints, labour] = await Promise.all([
+        get("/cement"), get("/aggregates"), get("/concrete"), get("/"),
+        get("/bricks"), get("/tiles"), get("/paints"), get("/labour")
     ]);
 
     const jobs = [
@@ -84,7 +85,23 @@ try {
         ["readyMixM3", extract(concrete, "Ready-mix concrete 300", "m³", [1500, 10000]),
             v => ({ price: v.price, unit: "م³", updated: v.updated, source: "خرسانة جاهزة C300 توريد داخل القاهرة الكبرى شامل الضريبة، المضخة بسعر منفصل (QS Mind)" })],
         ["rebarTon", rebarAverage(index),
-            v => ({ price: v.price, unit: "طن", updated: v.updated, source: `متوسط الأسعار المعلنة لـ ${v.count} مصنعاً (QS Mind) — غالبها تسليم أرض المصنع؛ سعر المستهلك أعلى بالنقل والتوزيع` })]
+            v => ({ price: v.price, unit: "طن", updated: v.updated, source: `متوسط الأسعار المعلنة لـ ${v.count} مصنعاً (QS Mind) — غالبها تسليم أرض المصنع؛ سعر المستهلك أعلى بالنقل والتوزيع` })],
+        ["redBrick1000", extract(bricks, "Red clay brick", "1,000 bricks", [1500, 10000]),
+            v => ({ price: v.price, unit: "ألف طوبة", updated: v.updated, source: "طوب أحمر طيني 24×11×6 سم، سعر سوق القاهرة (نشرة القاهرة تشمل عادة النقل والتجهيز)، غير شامل الضريبة على قائمة المصنع (QS Mind)" })],
+        ["block20cm1000", extract(bricks, "Hollow cement block 20 cm", "1,000 blocks", [8000, 60000]),
+            v => ({ price: v.price, unit: "ألف بلكة", updated: v.updated, source: "بلوك أسمنتي مفرغ 40×20×20 سم، قائمة المنتجين شاملة الضرائب غير شاملة النقل (QS Mind)" })],
+        ["porcelain60120M2", extract(tiles, "Local porcelain tile 60×120", "m²", [200, 3000]),
+            v => ({ price: v.price, unit: "م²", updated: v.updated, source: "بورسلين محلي 60×120 فرز أول (جمّا/كليوباترا/رويال)، سعر موزع القاهرة الكبرى توريد فقط شامل الضريبة (QS Mind)" })],
+        ["ceramicFloor60M2", extract(tiles, "Royal Ceramica floor tile 60×60", "m²", [150, 1500]),
+            v => ({ price: v.price, unit: "م²", updated: v.updated, source: "سيراميك أرضيات 60×60 فرز أول (رويال سيراميكا، النوع القياسي)، سعر موزع القاهرة الكبرى توريد فقط (QS Mind)" })],
+        ["plasticPaintPail", extract(paints, "Pachin interior plastic paint", "9 L pail", [300, 3000]),
+            v => ({ price: v.price, unit: "عبوة 9 لتر", updated: v.updated, source: "دهان بلاستيك داخلي مط (باكين، النوع القياسي) أبيض، سعر تجزئة القاهرة الكبرى (QS Mind)" })],
+        ["painterDay", extract(labour, "Painter", "day", [200, 2000]),
+            v => ({ price: v.price, unit: "يومية", updated: v.updated, source: "يومية نقاش دهانات بدون خامات، متوسط مصر (QS Mind)" })],
+        ["steelFixerDay", extract(labour, "Steel fixer", "day", [400, 4000]),
+            v => ({ price: v.price, unit: "يومية", updated: v.updated, source: "يومية حداد مسلح ماهر بدون خامات، متوسط مصر (QS Mind)" })],
+        ["labourerDay", extract(labour, "General labourer", "day", [150, 1500]),
+            v => ({ price: v.price, unit: "يومية", updated: v.updated, source: "يومية عامل عادي/مساعد، متوسط مصر (QS Mind)" })]
     ];
 
     for (const [key, val, build] of jobs) {
