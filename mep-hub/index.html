@@ -55593,5 +55593,34 @@ Object.assign(CALCS, {
   },
 });
 </script>
+<script id="mep-calcs-b72">
+/* ===== Batch 72: LMTD heat exchanger, air density vs altitude, pipe fall ===== */
+Object.assign(CALCS, {
+  lmtdExchanger:{
+    name:'مبادل حراري (LMTD)',
+    fields:[
+      {k:'q', label:'الحمل الحراري', unit:'kW', def:100, min:0.1},
+      {k:'u', label:'معامل انتقال الحرارة U', unit:'W/m²·K', def:1500, min:1},
+      {k:'th1', label:'ساخن - دخول', unit:'°C', def:80, allowNeg:true},
+      {k:'th2', label:'ساخن - خروج', unit:'°C', def:60, allowNeg:true},
+      {k:'tc1', label:'بارد - دخول', unit:'°C', def:40, allowNeg:true},
+      {k:'tc2', label:'بارد - خروج', unit:'°C', def:60, allowNeg:true},
+    ],
+    run(v){
+      // counter-flow
+      const d1=v.th1-v.tc2, d2=v.th2-v.tc1;
+      if(d1<=0||d2<=0) return {main:'الفروق الحرارية غير صالحة (تقاطع حراري)', steps:'ΔT1 = '+d1+' · ΔT2 = '+d2+' (لازم الاتنين أكبر من صفر)', status:'bad', note:'في التيار المعاكس لازم خروج البارد يكون أقل من دخول الساخن وخروج الساخن أعلى من دخول البارد، وإلا المبادل مستحيل بالمعطيات دي.'};
+      const lm=(d1===d2)?d1:(d1-d2)/Math.log(d1/d2);
+      const A=v.q*1000/(v.u*lm);
+      return {
+        main:'LMTD <bdi>'+lm.toFixed(2)+' K</bdi> · مساحة <bdi>'+A.toFixed(2)+' m²</bdi>',
+        steps:'1) ΔT1 = '+v.th1+' − '+v.tc2+' = '+d1.toFixed(1)+' K\n2) ΔT2 = '+v.th2+' − '+v.tc1+' = '+d2.toFixed(1)+' K\n3) LMTD = (ΔT1 − ΔT2) ÷ ln(ΔT1/ΔT2) = '+lm.toFixed(3)+' K\n4) A = Q ÷ (U × LMTD) = '+(v.q*1000)+' ÷ ('+v.u+' × '+lm.toFixed(3)+') = '+A.toFixed(3)+' m²',
+        status: Math.min(d1,d2)<3?'warn':'ok',
+        note:'Q = U·A·LMTD لمبادل بتيار معاكس (counter-flow). U من كتالوج المبادل أو من مراجع الـ heat transfer للسائلين المستخدمين، وتشمل التراكمات (fouling). لو أقل فرق حرارة طرفي أقل من 3 كلفن المساحة بتكبر بشدة ومبادل لوحي مش اقتصادي (الحاسبة بتحذّر). المبادل متعدد الممرات أو متقاطع بيحتاج معامل تصحيح F.'
+      };
+    }
+  },
+});
+</script>
 </body>
 </html>
