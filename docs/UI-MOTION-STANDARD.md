@@ -8,6 +8,26 @@ Source: WhatsApp wamid ...A5AD3788157C1A49E158A2F1C080F545A. Applies to hiilal O
 - Lottie/Rive/Three.js: only if an asset adds real value; no hotlinked paid assets.
 - Rules honored: transform/opacity-only animations, reduced-motion respected, hover effects pointer-only, no fake data, no broken controls, no changes to business logic/routes/SW semantics (version bump only).
 
+## Implemented batches (local, verified at 390px mobile, 0 JS errors)
+
+1. Card hover lift/glow/shine, staggered grid reveals, hero entrance, pointer tilt, magnetic buttons, focus rings. (0750cb8)
+2. Wiring into mep-hub + 6 hub pages; SPA-safe hover. (01b8d6b)
+3. Wiring into all remaining pages — every one of the 35 HTML pages loads the layer. (021e81e)
+4. Hero parallax, search focus glow, SPA-aware stagger via MutationObserver, animated counters (hub stats 40+/20+/18+/12). (4f68ebe)
+5. Contact cards (WhatsApp/call, real verified number, existing i18n keys) filling the empty contact grid; hub hero entrance stagger. (7474bf5)
+6. Card-image fade-in (pure CSS keyframes, covers SPA-inserted images); live touch press feedback on cards and bottom nav. (17dc8e4)
+7. Card hover border glow; unified 0.38s page fade-in; footer columns reveal on scroll. (032e441)
+8. Full 34-page automated regression sweep (all 200, layer loaded everywhere, zero JS errors); theory page: 57 episode rows reveal individually on scroll. (86b4936)
+9. Smooth loader exit (was instant snap); chat bubbles keep their built-in msgIn, now disabled under reduced-motion. (e6a0a25)
+10. Live filter/search results in tools pages enter with a staggered pop (moPopIn) instead of appearing instantly. (b9deb11)
+11. Favorite heart pop (scale bounce on activation, pure CSS via class match); fav badge press feedback. (ee61716)
+12. preconnect to the assistant API (text.pollinations.ai) on the 4 chat pages; visual pass over about/encyclopedia/library/products/projects/specs/favorites/hub views — all clean. Live verification on production: the assistant answers correctly; the local "connection error" was the sandbox blocking external calls. (40d9af0)
+13. Theme switch (dark/light and accent) cross-fades colors over 0.3s instead of snapping. (da8b054)
+14. Accessibility: hidden skip-to-content link (first Tab, every page incl. hub), aria-current="page" on active nav items. (2986c95)
+15. Hub module cards (clickable divs) are now focusable (tabindex=0, role=link) and activate with Enter/Space; survives SPA re-renders. (f700d3c)
+
+The mep-hub SPA keeps its own deliberate design language (sharp corners, mono type); the layer adds only behavior it lacked (hero entrance, keyboard access), not the main site's rounded/bouncy aesthetic.
+
 ## Master prompt (verbatim)
 
 ADVANCED WEB UI, MOTION & INTERACTION DEVELOPMENT MASTER PROMPT
