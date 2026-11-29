@@ -28519,6 +28519,48 @@ Object.assign(CALCS, {
     }
   },
 });
+Object.assign(CALCS, {
+  airflowCooling:{
+    name:'تدفق الهواء لحمل تبريدي',
+    fields:[
+      {k:'kw', label:'حمل التبريد المحسوس', unit:'kW', def:50},
+      {k:'dt', label:'فرق حرارة الهواء (رجوع − إمداد)', unit:'K', def:10},
+    ],
+    run(v){
+      const m3s = v.kw/(1.2*1.005*v.dt);
+      const m3h = m3s*3600;
+      const cfm = m3h*0.5886;
+      return {
+        main:'التدفق <bdi>'+m3s.toFixed(2)+' m³/s</bdi> · <bdi>'+m3h.toFixed(0)+' m³/h</bdi> · <bdi>'+cfm.toFixed(0)+' CFM</bdi>',
+        steps:'1) Q = الحمل ÷ (ρ × cp × ΔT) = '+v.kw+' ÷ (1.2 × 1.005 × '+v.dt+') = '+m3s.toFixed(2)+' m³/s\n2) = '+m3s.toFixed(2)+' × 3600 = '+m3h.toFixed(0)+' m³/h\n3) = '+m3h.toFixed(0)+' × 0.5886 = '+cfm.toFixed(0)+' CFM',
+        status: v.dt<6 ? 'warn' : 'ok',
+        note:'القانون Q = kW ÷ (ρ·cp·ΔT) بكثافة هواء 1.2 كجم/م³ وحرارة نوعية 1.005 kJ/kg·K (ASHRAE Fundamentals عند ظروف قريبة من 20°C). الحساب للحمل المحسوس فقط — لو الحمل كلي (محسوس + كامن) لازم تفصل الكامن وتتعامل معاه بالرطوبة مش بفرق الحرارة. فرق حرارة الهواء 8-12 كلفن هو النطاق الشائع لوحدات مناولة الهواء؛ أقل من 6 كلفن معناه تدفق كبير جدًا ومقاسات دكت ومراوح أكبر، وأكبر من 14 كلفن بيحتاج ملفات أعمق ويقلل الراحة. التدفق ده لازم يتحقق معه توزيع الهواء (عدد الديفيوزرات والسرعة) واشتراط الهواء النقي في نفس الوقت.'
+      };
+    }
+  },
+  motorStarting:{
+    name:'تيار بدء المحرك',
+    fields:[
+      {k:'kw', label:'قدرة المحرك', unit:'kW', def:30},
+      {k:'v', label:'الجهد', unit:'V', def:400},
+      {k:'pf', label:'معامل القدرة', unit:'-', def:0.86},
+      {k:'eff', label:'الكفاءة', unit:'%', def:92},
+      {k:'lrc', label:'تيار البدء المباشر (LRC) كأضعاف التيار', unit:'×', def:6},
+    ],
+    run(v){
+      const In = v.kw*1000/(Math.sqrt(3)*v.v*v.pf*(v.eff/100));
+      const Ist = In*v.lrc;
+      const kvaSt = Math.sqrt(3)*v.v*Ist/1000;
+      return {
+        main:'التيار المقنن <bdi>'+In.toFixed(1)+' A</bdi> · تيار البدء <bdi>'+Ist.toFixed(0)+' A</bdi> · <bdi>'+kvaSt.toFixed(0)+' kVA</bdi>',
+        steps:'1) التيار المقنن = (kW × 1000) ÷ (√3 × V × pf × الكفاءة) = ('+v.kw+' × 1000) ÷ (√3 × '+v.v+' × '+v.pf+' × '+(v.eff/100)+') = '+In.toFixed(1)+' A\n2) تيار البدء = '+In.toFixed(1)+' × '+v.lrc+' = '+Ist.toFixed(0)+' A\n3) القدرة الظاهرية عند البدء = √3 × '+v.v+' × '+Ist.toFixed(0)+' ÷ 1000 = '+kvaSt.toFixed(0)+' kVA',
+        status: v.lrc>7 ? 'warn' : 'ok',
+        note:'تيار البدء المباشر (DOL) للمحرك الحثي عادة 5-8 أضعاف التيار المقنن، وخده من كتالوج المحرك (Locked Rotor Current) مش من رقم عام. القدرة الظاهرية عند البدء هي اللي بتحكم هبوط الجهد على المحول والمولد وبتحدد لو محتاج طريقة بدء مخفّضة (Star-Delta أو Soft Starter أو Inverter). القاطع والفاصل لازم يتحملوا تيار البدء وزمنه، والكابل لازم يتحقق من هبوط الجهد أثناء البدء. للحمل الكامل بعد البدء استخدم حاسبة تيار المحرك الموجودة.'
+      };
+    }
+  },
+});
+
 
 
 
