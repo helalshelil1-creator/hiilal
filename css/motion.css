@@ -121,6 +121,16 @@
   .welcome .electric-bg { will-change: transform; }
 }
 
+/* ---------- رابط تخطي إلى المحتوى (مخفي حتى التركيز) ---------- */
+.mo-skip {
+  position: fixed; top: -70px; inset-inline-start: 12px; z-index: 100000;
+  background: var(--accent, #0cbde8); color: #04121f;
+  font-weight: 800; font-size: 13px; font-family: inherit;
+  padding: 10px 16px; border-radius: 10px; text-decoration: none;
+  transition: top .25s ease; box-shadow: 0 8px 24px rgba(0,0,0,.35);
+}
+.mo-skip:focus-visible { top: 10px; }
+
 /* ---------- تركيز واضح للوصول ---------- */
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
   outline: 2px solid var(--accent, #f5b301); outline-offset: 2px; border-radius: 6px;

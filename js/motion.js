@@ -196,6 +196,26 @@
     }, { passive: true });
   }
 
+  /* ---------- وصول: رابط تخطي للمحتوى + aria-current للروابط النشطة ---------- */
+  function a11yExtras() {
+    if (!document.querySelector(".mo-skip")) {
+      var nav = document.querySelector("nav.navbar, .topbar");
+      var anchor = document.createElement("span");
+      anchor.id = "mo-main";
+      anchor.setAttribute("tabindex", "-1");
+      if (nav && nav.parentNode) nav.parentNode.insertBefore(anchor, nav.nextSibling);
+      else document.body.insertBefore(anchor, document.body.firstChild);
+      var skip = document.createElement("a");
+      skip.className = "mo-skip";
+      skip.href = "#mo-main";
+      skip.textContent = "تخطي إلى المحتوى";
+      document.body.insertBefore(skip, document.body.firstChild);
+    }
+    document.querySelectorAll(".nav-links a.active, .bottom-nav-item.active").forEach(function (a) {
+      a.setAttribute("aria-current", "page");
+    });
+  }
+
   function throttle(fn, ms) {
     var last = 0, queued = null;
     return function (e) {
@@ -209,6 +229,7 @@
   ready(function () {
     heroIn();
     staggerGrids();
+    a11yExtras();
     tilt();
     magnets();
     scanCounters();
