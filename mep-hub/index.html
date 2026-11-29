@@ -55431,5 +55431,50 @@ Object.assign(CALCS, {
   },
 });
 </script>
+<script id="mep-calcs-b69">
+/* ===== Batch 69: Manning full-pipe flow, rational runoff, fan affinity ===== */
+Object.assign(CALCS, {
+  manningPipe:{
+    name:'تصريف ماسورة الصرف بالجاذبية (Manning)',
+    fields:[
+      {k:'d', label:'القطر الداخلي', unit:'mm', def:200, min:20},
+      {k:'s', label:'الميل', unit:'%', def:1, min:0.01},
+      {k:'n', label:'معامل Manning n', unit:'', def:0.013, min:0.005, max:0.05},
+    ],
+    run(v){
+      const D=v.d/1000, S=v.s/100;
+      const A=Math.PI*D*D/4, R=D/4;
+      const V=Math.pow(R,2/3)*Math.sqrt(S)/v.n;
+      const Q=V*A;
+      return {
+        main:'تصريف (ماسورة ممتلئة) <bdi>'+(Q*1000).toFixed(1)+' L/s</bdi> · سرعة <bdi>'+V.toFixed(2)+' m/s</bdi>',
+        steps:'1) المساحة = π × '+D.toFixed(3)+'² ÷ 4 = '+A.toFixed(5)+' m²\n2) نصف القطر الهيدروليكي R = D ÷ 4 = '+R.toFixed(4)+' m\n3) السرعة V = (1/n) × R^(2/3) × S^(1/2) = (1/'+v.n+') × '+Math.pow(R,2/3).toFixed(4)+' × '+Math.sqrt(S).toFixed(4)+' = '+V.toFixed(3)+' m/s\n4) التصريف Q = V × A = '+V.toFixed(3)+' × '+A.toFixed(5)+' = '+(Q*1000).toFixed(2)+' L/s = '+(Q*3600).toFixed(1)+' m³/h',
+        status: (V<0.6||V>3)?'warn':'ok',
+        note:'معادلة Manning لسريان الجاذبية: V = (1/n)·R^(2/3)·S^(1/2). الحساب هنا للماسورة الممتلئة بالكامل (أقصى تصريف نظري)؛ التصميم الفعلي بيستخدم نسبة امتلاء أقل (عادة حتى 50–80%). معامل n شائع: 0.009–0.011 للبلاستيك الأملس، 0.013 للخرسانة أو الفخار — خد القيمة من المصنّع أو الكود. السرعة الدنيا للتنظيف الذاتي حوالي 0.6 m/s والقصوى حوالي 3 m/s (تحذير لو خارجها). مش بديل عن جداول الكود (IPC/UPC) لمقاسات الصرف الصحي.'
+      };
+    }
+  },
+  fanAffinity:{
+    name:'قوانين التشابه للمروحة',
+    fields:[
+      {k:'n1', label:'السرعة الأصلية', unit:'rpm', def:1450, min:1},
+      {k:'n2', label:'السرعة الجديدة', unit:'rpm', def:1200, min:1},
+      {k:'q1', label:'التدفق الأصلي', unit:'m³/s', def:2, min:0.01},
+      {k:'p1', label:'الضغط الأصلي', unit:'Pa', def:500, min:1},
+      {k:'w1', label:'القدرة الأصلية', unit:'kW', def:1.5, min:0.01},
+    ],
+    run(v){
+      const r=v.n2/v.n1;
+      const q2=v.q1*r, p2=v.p1*r*r, w2=v.w1*r*r*r;
+      return {
+        main:'تدفق <bdi>'+q2.toFixed(2)+' m³/s</bdi> · ضغط <bdi>'+p2.toFixed(0)+' Pa</bdi> · قدرة <bdi>'+w2.toFixed(2)+' kW</bdi>',
+        steps:'1) نسبة السرعة = '+v.n2+' ÷ '+v.n1+' = '+r.toFixed(4)+'\n2) التدفق ∝ N: '+v.q1+' × '+r.toFixed(4)+' = '+q2.toFixed(3)+' m³/s\n3) الضغط ∝ N²: '+v.p1+' × '+(r*r).toFixed(4)+' = '+p2.toFixed(1)+' Pa\n4) القدرة ∝ N³: '+v.w1+' × '+(r*r*r).toFixed(4)+' = '+w2.toFixed(3)+' kW',
+        status:'ok',
+        note:'قوانين المراوح (Fan Laws): التدفق يتناسب مع السرعة، الضغط مع مربعها، والقدرة مع مكعبها، لنفس المروحة وكثافة الهواء. دقيقة تقريبًا لتغييرات السرعة المتوسطة ولو نقطة التشغيل بتتحرك على منحنى النظام نفسه. لو الكثافة اتغيرت (حرارة/ارتفاع) الضغط والقدرة بيتناسبوا مع الكثافة كمان. الحد الأقصى للسرعة لازم يتأكد من المصنّع.'
+      };
+    }
+  },
+});
+</script>
 </body>
 </html>
