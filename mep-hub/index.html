@@ -29093,6 +29093,49 @@ Object.assign(CALCS, {
     }
   },
 });
+Object.assign(CALCS, {
+  pipeFriction:{
+    name:'فقد الاحتكاك في الماسورة (Darcy تلقائي)',
+    fields:[
+      {k:'q', label:'التدفق', unit:'m³/h', def:50},
+      {k:'d', label:'القطر الداخلي', unit:'mm', def:100},
+      {k:'l', label:'طول الخط', unit:'m', def:100},
+      {k:'e', label:'خشونة السطح', unit:'mm', def:0.045},
+    ],
+    run(v){
+      const Q=v.q/3600, D=v.d/1000;
+      const A=Math.PI*Math.pow(D/2,2);
+      const V=Q/A;
+      const Re=V*D/1e-6;
+      const f=0.25/Math.pow(Math.log10((v.e/v.d)/3.7+5.74/Math.pow(Re,0.9)),2);
+      const hf=f*(v.l/D)*(V*V/(2*9.81));
+      return {
+        main:'الفقد <bdi>'+hf.toFixed(2)+' m</bdi> · <bdi>'+(hf/v.l*1000).toFixed(1)+' m/كم</bdi> · سرعة <bdi>'+V.toFixed(2)+' m/s</bdi>',
+        steps:'1) المقطع = π × ('+(D/2).toFixed(4)+')² = '+A.toFixed(6)+' م²\n2) السرعة = '+Q.toFixed(4)+' ÷ '+A.toFixed(6)+' = '+V.toFixed(2)+' م/ث\n3) رينولدز = V·D/ν = ('+V.toFixed(2)+' × '+D.toFixed(3)+') ÷ 0.000001 = '+Re.toFixed(0)+'\n4) f (Swamee-Jain) = '+f.toFixed(4)+'\n5) hf = f × (L/D) × V²/2g = '+f.toFixed(4)+' × '+(v.l/D).toFixed(0)+' × '+(V*V/(2*9.81)).toFixed(4)+' = '+hf.toFixed(2)+' م\n6) التدرج = '+(hf/v.l*1000).toFixed(1)+' م لكل كيلومتر',
+        status: V>3 ? 'warn' : 'ok',
+        note:'hf = f·(L/D)·V²/2g مع معامل احتكاك f محسوب تلقائيًا من رقم رينولدز والخشونة النسبية بتقريب Swamee-Jain لمعادلة Colebrook. الخشونة ε: فولاذ جديد 0.045 مم، فولاذ صدأ/قديم 0.5-2 مم، حديد زهر 0.26، نحاس/بلاستيك 0.0015-0.007 — والخشونة هي أكبر سبب للفرق بين حساب نظري وشبكة قديمة. اللزوجة الحركية 1×10⁻⁶ م²/ث (ماء 20°C). الحساب للماء البارد؛ الماء الساخن لزوجته أقل والفرق بسيط في التدفق المضطرب. الفقد ده للمستقيم فقط — الوصلات بتضاف كأطوال مكافئة.'
+      };
+    }
+  },
+  cylTankVolume:{
+    name:'حجم ووزن خزان أسطواني',
+    fields:[
+      {k:'d', label:'القطر', unit:'m', def:2},
+      {k:'h', label:'عمق الماء', unit:'m', def:2.5},
+    ],
+    run(v){
+      const vol=Math.PI*Math.pow(v.d/2,2)*v.h;
+      const kg=vol*1000;
+      return {
+        main:'الحجم <bdi>'+vol.toFixed(2)+' m³</bdi> · وزن الماء <bdi>'+kg.toFixed(0)+' kg</bdi>',
+        steps:'1) المساحة = π × (D/2)² = π × '+(v.d/2).toFixed(2)+'² = '+(Math.PI*Math.pow(v.d/2,2)).toFixed(3)+' م²\n2) الحجم = المساحة × العمق = '+(Math.PI*Math.pow(v.d/2,2)).toFixed(3)+' × '+v.h+' = '+vol.toFixed(2)+' م³\n3) = '+(vol*1000).toFixed(0)+' لتر = '+kg.toFixed(0)+' كجم ماء',
+        status:'ok',
+        note:'الحجم = مساحة القاعدة × عمق الماء. الوزن ده حمل الماء فقط — أضف وزن جسم الخزان (حديد/خرسانة) وملحقاته، وراجع تحمل القاعدة/السقف مع الإنشائي. لو الخزان أفقي (أسطوانة نائمة) الحجم = مساحة الدائرة × الطول، والمساحة تتأثر بارتفاع منسوب الماء لو الخزان مش ممتلئ — ساعتها الحجم المحسوب هنا مبالغ فيه.'
+      };
+    }
+  },
+});
+
 
 
 
