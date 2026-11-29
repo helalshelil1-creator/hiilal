@@ -22,6 +22,9 @@
     transform: translateY(-6px);
     box-shadow: 0 18px 40px -18px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06) inset;
   }
+  .hub-card:hover, .cat-card:hover, .tool-card:hover, .product-card:hover, .project-card:hover {
+    border-color: rgba(0,217,255,.45);
+  }
   .hub-card .hub-card-media img, .tool-card-media img, .product-card img, .project-card img {
     transition: transform .6s cubic-bezier(.22,.61,.36,1);
   }
@@ -123,6 +126,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   outline: 2px solid var(--accent, #f5b301); outline-offset: 2px; border-radius: 6px;
 }
 
+/* ---------- دخول الصفحة: تلاشي سريع موحد (خلف شاشة التحميل حيث توجد) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes moPageIn { from { opacity: 0; } to { opacity: 1; } }
+  body { animation: moPageIn .38s ease both; }
+}
+
 /* ---------- صور البطاقات: تلاشي ناعم عند دخولها الـDOM (CSS فقط، شامل الـSPA) ---------- */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes moImgIn { from { opacity: 0; } to { opacity: 1; } }
@@ -147,6 +156,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* ---------- إيقاف كامل عند تفضيل تقليل الحركة ---------- */
 @media (prefers-reduced-motion: reduce) {
   .mo-stagger > * { opacity: 1 !important; transform: none !important; transition: none !important; }
+  body { animation: none !important; }
   .hub-card-media img, .tool-card-media img, .product-card img, .project-card img { animation: none !important; }
   .hub-card, .cat-card, .tool-card, .product-card, .project-card,
   .hub-card .hub-card-media img, .btn, .filter-btn { transition: none !important; }

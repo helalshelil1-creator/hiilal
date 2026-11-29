@@ -23,7 +23,7 @@
 
   /* ---------- ظهور متتابع للشبكات (يشمل الشبكات المتولدة لاحقاً في SPA) ---------- */
   function staggerGrids() {
-    var SEL = ".hub-grid, .cat-grid, .tools-grid, .products-grid, .projects-grid, .uc-grid, .sw-grid, .lib-grid, .lib-links-grid";
+    var SEL = ".hub-grid, .cat-grid, .tools-grid, .products-grid, .projects-grid, .uc-grid, .sw-grid, .lib-grid, .lib-links-grid, .footer-container";
     var io = null;
     if (!reduced && ("IntersectionObserver" in window)) {
       io = new IntersectionObserver(function (entries) {
