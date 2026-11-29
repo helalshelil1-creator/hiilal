@@ -28351,6 +28351,51 @@ Object.assign(CALCS, {
     }
   },
 });
+Object.assign(CALCS, {
+  rainWater:{
+    name:'تصريف مياه الأمطار',
+    fields:[
+      {k:'a', label:'مساحة السطح المخدومة', unit:'m²', def:500},
+      {k:'i', label:'شدة المطر التصميمية', unit:'mm/h', def:100},
+      {k:'c', label:'معامل الجريان C', unit:'-', def:0.9},
+      {k:'v', label:'سرعة التصريف المستهدفة', unit:'m/s', def:1.5},
+    ],
+    run(v){
+      const lps = v.c*v.i*v.a/3600;
+      const m3h = lps*3.6;
+      const area = (lps/1000)/v.v;
+      const d = Math.sqrt(4*area/Math.PI)*1000;
+      const sizes=[32,40,50,63,75,90,110,125,160,200,250,315,400];
+      const dn = sizes.find(x=>x>=d) || Math.ceil(d/50)*50;
+      return {
+        main:'التصريف <bdi>'+lps.toFixed(2)+' L/s</bdi> · <bdi>'+m3h.toFixed(1)+' m³/h</bdi> · ماسورة ≈ <bdi>DN '+dn+'</bdi>',
+        steps:'1) Q = C × i × A ÷ 3600 = '+v.c+' × '+v.i+' × '+v.a+' ÷ 3600 = '+lps.toFixed(2)+' L/s\n2) = '+lps.toFixed(2)+' × 3.6 = '+m3h.toFixed(1)+' m³/h\n3) مقطع الماسورة = Q ÷ السرعة = '+(lps/1000).toFixed(4)+' ÷ '+v.v+' = '+area.toFixed(5)+' م²\n4) القطر = √(4A/π) = '+(d).toFixed(0)+' مم → أقرب مقاس قياسي DN '+dn,
+        status: v.i>150 ? 'warn' : 'ok',
+        note:'طريقة Rational Method: Q = C·i·A، والنتيجة هنا L/s عند i بالمليمتر/ساعة و A بالمتر المربع. معامل الجريان C بيتوقف على نوع السطح: أسطح صلبة/خرسانة 0.85-0.95، بلاط 0.75-0.85، حصى 0.5-0.7، حدائق 0.1-0.3. شدة المطر التصميمية خدها من بيانات الأمطار لموقعك (منحنى الشدة-المدة-التكرار) وفترة الرجوع المعتمدة في الكود — مفيش رقم عام صالح لكل مدينة. القطر المحسوب هو حد أدنى هيدروليكي عند السرعة المدخلة؛ راجع الحد الأدنى للقطر وعدد المصارف واشتراطات NFPA 5000 / الكود المحلي لأعمال الصرف، وكمان الميول والمسافة بين المصارف.'
+      };
+    }
+  },
+  eerCop:{
+    name:'كفاءة التبريد (EER/COP)',
+    fields:[
+      {k:'eer', label:'EER (BTU/Wh)', unit:'-', def:12},
+      {k:'tr', label:'قدرة التبريد', unit:'TR', def:100},
+    ],
+    run(v){
+      const cop = v.eer/3.412;
+      const kwth = v.tr*3.517;
+      const kwel = kwth/cop;
+      const kwPerTr = 3.517/cop;
+      return {
+        main:'COP <bdi>'+cop.toFixed(2)+'</bdi> · القدرة الكهربائية <bdi>'+kwel.toFixed(1)+' kW</bdi> · <bdi>'+kwPerTr.toFixed(3)+' kW/TR</bdi>',
+        steps:'1) COP = EER ÷ 3.412 = '+v.eer+' ÷ 3.412 = '+cop.toFixed(2)+'\n2) قدرة التبريد بالكيلوواط = '+v.tr+' × 3.517 = '+kwth.toFixed(1)+' kW\n3) القدرة الكهربائية = قدرة التبريد ÷ COP = '+kwth.toFixed(1)+' ÷ '+cop.toFixed(2)+' = '+kwel.toFixed(1)+' kW\n4) نصيب الطن تبريد = 3.517 ÷ '+cop.toFixed(2)+' = '+kwPerTr.toFixed(3)+' kW/TR',
+        status: cop<2.8 ? 'warn' : 'ok',
+        note:'1 طن تبريد = 3.517 kW تبريد، و1 BTU/Wh = 0.293 W/W، فالعلاقة COP = EER ÷ 3.412. EER بيقيس الكفاءة عند ظروف ثابتة (35°C خارجي نموذجي)، وSEER متوسط موسمي مش قابل للتحويل المباشر لـEER — فمتستخدمش نفس المعامل مع SEER. الأرقام دي كفاءة لحظية عند ظروف التسمية: كفاءة التشغيل الفعلية أقل بسبب الحمل الجزئي والاتساخ وظروف الموقع.'
+      };
+    }
+  },
+});
+
 
 
 
