@@ -27758,7 +27758,51 @@ Object.assign(CALCS, {
       };
     }
   },
+})
+Object.assign(CALCS, {
+  conduitFill:{
+    name:'امتلاء الماسورة بالكابلات',
+    fields:[
+      {k:'n', label:'عدد الموصلات', unit:'', def:4, min:1},
+      {k:'dCond', label:'القطر الخارجي للموصل الواحد', unit:'mm', def:9},
+      {k:'D', label:'القطر الداخلي للماسورة', unit:'mm', def:25},
+    ],
+    run(v){
+      // NEC Chapter 9 Table 1: max fill = 53% (1 conductor), 31% (2), 40% (>2)
+      const maxFill = v.n === 1 ? 53 : (v.n === 2 ? 31 : 40);
+      const aCond = Math.PI * Math.pow(v.dCond/2, 2);
+      const aPipe = Math.PI * Math.pow(v.D/2, 2);
+      const fill = v.n * aCond / aPipe * 100;
+      const ok = fill <= maxFill;
+      return {
+        main:'الامتلاء = '+fill.toFixed(1)+'% (الحد '+maxFill+'%)',
+        steps:'مساحة موصل = π×('+v.dCond+'/2)² = '+aCond.toFixed(1)+' مم²\nمساحة '+v.n+' موصلات = '+(v.n*aCond).toFixed(1)+' مم²\nمساحة الماسورة = π×('+v.D+'/2)² = '+aPipe.toFixed(1)+' مم²\nالامتلاء = '+fill.toFixed(1)+'%',
+        status: ok ? 'ok' : 'bad',
+        note: 'الحدود من NEC Chapter 9 Table 1: حد أقصى 53% لموصل واحد، 31% لموصلين، و40% لثلاثة موصلات فأكثر. الحساب الهندسي هنا تقديري — للامتثال الرسمي استخدم جداول NEC Annex C بمساحات الموصلات الفعلية حسب نوع العازل. مواسير الكابلات الأرضية (ducts) في القواعد المصرية تُملأ عادة حتى 40-50%.'
+      };
+    }
+  },
+  motorTorque:{
+    name:'عزم المحرك',
+    fields:[
+      {k:'P', label:'قدرة المحرك', unit:'kW', def:15},
+      {k:'n', label:'السرعة', unit:'rpm', def:1450},
+      {k:'Ist', label:'تيار البدء (× FLA)', unit:'', def:6},
+    ],
+    run(v){
+      // T = 9550 * P(kW) / n(rpm)  — derived from P = T * omega
+      const T = 9550 * v.P / v.n;
+      const Tst = T * Math.min(v.Ist, 3) / 2; // indicative only
+      return {
+        main:'T = '+T.toFixed(1)+' N·m',
+        steps:'T = 9550 × P / n\nT = 9550 × '+v.P+' / '+v.n+' = '+T.toFixed(1)+' N·m',
+        status:'ok',
+        note:'المعادلة مشتقة من P = T×ω حيث 9550 = 60×1000/(2π). عزم البدء الفعلي لا يُشتق من تيار البدء مباشرة — يؤخذ من منحنى عزم-سرعة المصنع (عادة 150-250% من العزم المقنن للـ DOL). قارن عزم البدء بعزم الحمل عند السرعات المنخفضة خاصة للمراوح والمضخات.'
+      };
+    }
+  },
 });
+;
 ;
 ;
 
