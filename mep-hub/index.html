@@ -27712,7 +27712,54 @@ Object.assign(CALCS, {
       };
     }
   },
+})
+Object.assign(CALCS, {
+  drainageSlope:{
+    name:'ميل مواسير الصرف',
+    fields:[
+      {k:'d', label:'قطر الماسورة الاسمي', type:'select', opts:[['50','50 مم (2 بوصة)'],['75','75 مم (3 بوصة)'],['110','110 مم (4 بوصة)'],['160','160 مم (6 بوصة)'],['200','200 مم (8 بوصة)'],['250','250 مم (10 بوصة)'],['315','315 مم (12 بوصة)']], def:'110'},
+      {k:'L', label:'طول المسار الأفقي', unit:'m', def:10},
+    ],
+    run(v){
+      // IPC 2021 Table 704.1 minimum slopes: <=2.5in: 1/4 in/ft (2.08%), 3-6in: 1/8 in/ft (1.04%), >=8in: 1/16 in/ft (0.52%)
+      const d = parseFloat(v.d);
+      const slope = d <= 63 ? 2.083 : (d <= 160 ? 1.042 : 0.521); // % (mm per 100mm)
+      const fall = slope / 100 * v.L * 1000; // mm over run
+      return {
+        main:'الميل الأدنى '+slope.toFixed(2)+'% · هبوط '+fall.toFixed(0)+' مم على '+v.L+' م',
+        steps:'القطر = '+d+' مم\nالفئة: '+(d<=63?'حتى 2.5 بوصة ← 1/4 بوصة/قدم':(d<=160?'3–6 بوصة ← 1/8 بوصة/قدم':'8 بوصة فأكبر ← 1/16 بوصة/قدم'))+'\nالهبوط = '+slope.toFixed(3)+'% × '+v.L+' م = '+fall.toFixed(0)+' مم',
+        status:'ok',
+        note:'القيم من جدول 704.1 في International Plumbing Code (IPC): حد أدنى 1/4 بوصة لكل قدم (2.08%) للمواسير حتى 2.5 بوصة، و1/8 بوصة/قدم (1.04%) من 3 لـ 6 بوصة، و1/16 بوصة/قدم (0.52%) من 8 بوصة فأكثر. الميل الأكبر من اللازم يفصل المواد الصلبة عن الماء — الالتزام بالحدود الجدولية ومتطلبات السلطة المحلية.'
+      };
+    }
+  },
+  pressureConvert:{
+    name:'تحويل وحدات الضغط',
+    fields:[
+      {k:'val', label:'القيمة', unit:'', def:10, allowNeg:true},
+      {k:'from', label:'من وحدة', type:'select', opts:[['100000','bar'],['6894.757','psi'],['1000','kPa'],['9806.65','m عمود ماء'],['133.322','mmHg'],['1','Pa']], def:'100000'},
+    ],
+    run(v){
+      const pa = v.val * parseFloat(v.from);
+      const rows = [
+        'bar: '+(pa/100000).toFixed(4),
+        'psi: '+(pa/6894.757).toFixed(3),
+        'kPa: '+(pa/1000).toFixed(3),
+        'm عمود ماء: '+(pa/9806.65).toFixed(3),
+        'mmHg: '+(pa/133.322).toFixed(2),
+        'Pa: '+pa.toFixed(1),
+      ];
+      return {
+        mainRows: rows,
+        main:'',
+        steps:'التحويل عبر الباسكال: 1 bar = 100 kPa · 1 psi = 6.8948 kPa · 1 m عمود ماء = 9.8067 kPa (عند 4°C) · 1 mmHg = 133.322 Pa',
+        status:'ok',
+        note:'عوامل تحويل تعريفية قياسية. عمود الماء محسوب عند كثافة الماء القياسية (ρg = 9806.65 N/m³).'
+      };
+    }
+  },
 });
+;
 ;
 
 
