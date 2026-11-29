@@ -55531,5 +55531,67 @@ Object.assign(CALCS, {
   },
 });
 </script>
+<script id="mep-calcs-b71">
+/* ===== Batch 71: mixed air temperature, CO2 ventilation, hot water recirculation ===== */
+Object.assign(CALCS, {
+  mixedAirTemp:{
+    name:'حرارة خلط الهواء (خارجي + راجع)',
+    fields:[
+      {k:'qo', label:'هواء خارجي', unit:'m³/h', def:2000, min:0},
+      {k:'qr', label:'هواء راجع', unit:'m³/h', def:6000, min:0},
+      {k:'to', label:'حرارة الهواء الخارجي', unit:'°C', def:40, allowNeg:true},
+      {k:'tr', label:'حرارة الهواء الراجع', unit:'°C', def:24, allowNeg:true},
+    ],
+    run(v){
+      const q=v.qo+v.qr;
+      const tm=q>0?(v.qo*v.to+v.qr*v.tr)/q:0;
+      const frac=q>0?v.qo/q*100:0;
+      return {
+        main:'حرارة الخليط <bdi>'+tm.toFixed(1)+'°C</bdi> · نسبة الخارجي <bdi>'+frac.toFixed(0)+'%</bdi>',
+        steps:'1) إجمالي التدفق = '+v.qo+' + '+v.qr+' = '+q+' m³/h\n2) الحرارة = (Qo×To + Qr×Tr) ÷ Q = ('+v.qo+'×'+v.to+' + '+v.qr+'×'+v.tr+') ÷ '+q+' = '+tm.toFixed(2)+'°C\n3) نسبة الهواء الخارجي = '+v.qo+' ÷ '+q+' = '+frac.toFixed(1)+'%',
+        status: q<=0?'bad':'ok',
+        note:'متوسط مرجّح بالتدفق الحجمي لحرارتين (ميزان طاقة حسّاس بافتراض كثافة وحرارة نوعية ثابتتين). دقيق للحرارة الحسّاسة فقط؛ الرطوبة لازم تتحسب بالإنثالبي من المخطط السيكرومتري. لو التدفقين بعيد عن بعض في الكثافة (ارتفاعات أو حرارات بعيدة) الخطأ يزيد شوية.'
+      };
+    }
+  },
+  co2Ventilation:{
+    name:'الهواء النقي من تركيز CO2 (حالة مستقرة)',
+    fields:[
+      {k:'n', label:'عدد الأشخاص', unit:'شخص', def:20, min:1},
+      {k:'g', label:'إنتاج CO2 للشخص', unit:'L/s', def:0.0052, min:0.001},
+      {k:'ci', label:'الحد المسموح داخل الفراغ', unit:'ppm', def:1000, min:400},
+      {k:'co', label:'تركيز الهواء الخارجي', unit:'ppm', def:420, min:300},
+    ],
+    run(v){
+      const dc=v.ci-v.co;
+      const q=dc>0?v.n*v.g*1e6/dc:Infinity;
+      const pp=q/v.n;
+      return {
+        main:'هواء نقي <bdi>'+(isFinite(q)?q.toFixed(1):'—')+' L/s</bdi> · <bdi>'+(isFinite(q)?(q*3.6).toFixed(0):'—')+' m³/h</bdi> · <bdi>'+(isFinite(pp)?pp.toFixed(1):'—')+' L/s/شخص</bdi>',
+        steps:'1) الفرق = '+v.ci+' − '+v.co+' = '+dc+' ppm\n2) Q = N × G × 10⁶ ÷ ΔC = '+v.n+' × '+v.g+' × 10⁶ ÷ '+dc+' = '+(isFinite(q)?q.toFixed(2):'—')+' L/s\n3) للشخص = '+(isFinite(pp)?pp.toFixed(2):'—')+' L/s',
+        status: dc<=0?'bad':(pp<2.5?'warn':'ok'),
+        note:'معادلة الاتزان المستقر: Q = N·G ÷ (Ci − Co) مع G إنتاج CO2 للشخص (حوالي 0.0052 L/s لنشاط مكتبي خفيف حسب ASHRAE Fundamentals، ويزيد مع النشاط). الحد 1000 ppm مؤشر راحة شائع مش حد صحي في الكود. لو الحد الداخلي أقل من أو يساوي الخارجي الحاسبة بترفض. المعدل الفعلي المطلوب بيتحدد من ASHRAE 62.1 بمعدل لكل شخص ولكل م²، والحساب ده فحص مكمّل بس. تحذير لو أقل من 2.5 L/s للشخص.'
+      };
+    }
+  },
+  hotWaterRecirc:{
+    name:'تدفق إعادة دوران المياه الساخنة',
+    fields:[
+      {k:'loss', label:'فقد الحرارة من الشبكة', unit:'W', def:1500, min:1},
+      {k:'dt', label:'هبوط الحرارة المسموح', unit:'K', def:5, min:0.5},
+    ],
+    run(v){
+      const kgs=v.loss/(4186*v.dt);
+      const lh=kgs*3600;
+      return {
+        main:'تدفق <bdi>'+lh.toFixed(0)+' L/h</bdi> · <bdi>'+(kgs).toFixed(3)+' L/s</bdi>',
+        steps:'1) m = الفقد ÷ (cp × ΔT) = '+v.loss+' ÷ (4186 × '+v.dt+') = '+kgs.toFixed(4)+' kg/s\n2) = '+lh.toFixed(1)+' L/h (1 L ≈ 1 kg)',
+        status: v.dt>8?'warn':'ok',
+        note:'تدفق الدوران = فقد الحرارة ÷ (الحرارة النوعية 4186 J/kg·K × هبوط الحرارة المسموح). هبوط 5 كلفن شائع في التصميم (المياه ترجع للسخان أبرد بـ 5 كلفن). فقد الحرارة لازم يتحسب من طول المواسير وسمك العزل. فوق 8 كلفن الماء بيوصل بارد للمستهلك آخر الشبكة. احتفظ بحرارة التخزين 55–60°C على الأقل (الليجيونيلا).'
+      };
+    }
+  },
+});
+</script>
 </body>
 </html>
