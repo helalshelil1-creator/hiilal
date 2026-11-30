@@ -79,7 +79,7 @@
   header{margin-bottom:18px;}
   .eyebrow{
     display:flex;align-items:center;gap:8px;
-    font-family:'JetBrains Mono',monospace;
+    font-family:'Lora','Amiri','Noto Naskh Arabic',serif;
     font-size:12px;color:var(--amber);
     letter-spacing:.02em;
   }
@@ -97,7 +97,7 @@
     display:flex;align-items:center;justify-content:space-between;
     background:var(--panel-2);
   }
-  .card-head span.tag{ font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-dim);font-weight:500; }
+  .card-head span.tag{ font-family:'Lora','Amiri','Noto Naskh Arabic',serif;font-size:11px;color:var(--ink-dim);font-weight:500; }
   .card-body{padding:14px 16px 16px;}
 
   .field{margin-bottom:13px;}
@@ -106,7 +106,7 @@
   label .hint{font-size:11px;opacity:.75;}
   input[type=number], select{
     width:100%; background:var(--bg); border:1px solid var(--line); color:var(--ink);
-    border-radius:7px; padding:10px 11px; font-family:'JetBrains Mono',monospace;
+    border-radius:7px; padding:10px 11px; font-family:'Lora','Amiri','Noto Naskh Arabic',serif;
     font-size:14.5px; font-weight:500; -moz-appearance:textfield;
   }
   select{font-family:'Tajawal',sans-serif;font-weight:500;}
@@ -116,7 +116,7 @@
   .hero{ display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 16px 6px; }
   .stat{ background:var(--panel-2);border:1px solid var(--line);border-radius:9px; padding:12px 12px;text-align:center; }
   .stat .k{font-size:11px;color:var(--ink-dim);margin-bottom:6px;font-weight:500;}
-  .stat .v{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:20px;color:var(--ink);}
+  .stat .v{font-family:'Lora','Amiri','Noto Naskh Arabic',serif;font-weight:700;font-size:20px;color:var(--ink);}
   .stat .v small{font-size:12px;font-weight:500;color:var(--ink-dim);}
   .stat.accent .v{color:var(--amber-strong);}
 
@@ -136,19 +136,19 @@
   }
   .plate .plate-label{
     font-size:11px; color:var(--ink-dim); font-weight:700; margin-bottom:8px;
-    font-family:'JetBrains Mono',monospace;
+    font-family:'Lora','Amiri','Noto Naskh Arabic',serif;
   }
   .plate svg{ width:100%; height:auto; display:block; }
   .plate .plate-caption{
-    margin-top:8px; font-family:'JetBrains Mono',monospace; font-size:12px;
+    margin-top:8px; font-family:'Lora','Amiri','Noto Naskh Arabic',serif; font-size:12px;
     color:var(--ink); font-weight:600; line-height:1.6;
   }
   .plate .plate-caption b{color:var(--amber-strong);}
 
   table{width:100%;border-collapse:collapse;font-size:12.5px;}
   th,td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line);}
-  th{ font-family:'JetBrains Mono',monospace;font-weight:500;font-size:10.5px; color:var(--ink-dim);background:var(--panel-2); }
-  td{font-family:'JetBrains Mono',monospace;}
+  th{ font-family:'Lora','Amiri','Noto Naskh Arabic',serif;font-weight:500;font-size:10.5px; color:var(--ink-dim);background:var(--panel-2); }
+  td{font-family:'Lora','Amiri','Noto Naskh Arabic',serif;}
   tr.recommended td{background:var(--ok-bg);color:var(--ok);font-weight:700;}
   .badge{display:inline-block;padding:2px 7px;border-radius:20px;font-size:11px;font-weight:700;}
   .badge.yes{background:var(--ok-bg);color:var(--ok);}
@@ -158,10 +158,18 @@
   footer{ text-align:center;color:var(--ink-dim);font-size:11px;line-height:1.7;margin-top:8px;padding:0 10px; }
   footer .credit{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);}
   footer .credit strong{color:var(--amber-strong);}
-  footer .credit a{color:var(--amber);text-decoration:none;font-weight:700;font-family:'JetBrains Mono',monospace;}
+  footer .credit a{color:var(--amber);text-decoration:none;font-weight:700;font-family:'Lora','Amiri','Noto Naskh Arabic',serif;}
 </style>
 <link rel="stylesheet" href="../css/motion.css">
 <script src="../js/motion.js" defer></script>
+<style id="hiilal-fonts">
+@font-face{font-family:'Amiri';font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/amiri-400.woff2) format('woff2')}
+@font-face{font-family:'Amiri';font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/amiri-700.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-weight:400 700;font-style:normal;font-display:swap;src:url(../fonts/lora.woff2) format('woff2')}
+:root{--font-display:'Lora','Amiri','Noto Naskh Arabic',serif;--font-body:'Lora','Amiri','Noto Naskh Arabic',serif}
+html body,html body *{font-family:'Lora','Amiri','Noto Naskh Arabic',serif !important}
+html body{font-weight:500}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -366,12 +374,12 @@ function breakerSVG(ratingLabel, poles, curve, isOn){
     <rect x="${leverX}" y="${leverY}" width="${leverW}" height="${leverH}" rx="4" fill="url(#leverGrad)" stroke="var(--amber-strong)" stroke-width="1"/>
     <line x1="${bodyW/2-leverW*0.22}" y1="${leverY+10}" x2="${bodyW/2+leverW*0.22}" y2="${leverY+10}" stroke="rgba(0,0,0,.25)" stroke-width="2"/>
     <line x1="${bodyW/2-leverW*0.22}" y1="${leverY+leverH-10}" x2="${bodyW/2+leverW*0.22}" y2="${leverY+leverH-10}" stroke="rgba(0,0,0,.25)" stroke-width="2"/>
-    <text x="${bodyW/2}" y="24" text-anchor="middle" font-size="9" font-weight="700" fill="#EDEFF2" font-family="JetBrains Mono, monospace">I</text>
-    <text x="${bodyW/2}" y="76" text-anchor="middle" font-size="9" font-weight="700" fill="#EDEFF2" font-family="JetBrains Mono, monospace">O</text>
+    <text x="${bodyW/2}" y="24" text-anchor="middle" font-size="9" font-weight="700" fill="#EDEFF2" font-family="Lora, Amiri, serif">I</text>
+    <text x="${bodyW/2}" y="76" text-anchor="middle" font-size="9" font-weight="700" fill="#EDEFF2" font-family="Lora, Amiri, serif">O</text>
     <circle cx="${bodyW/2}" cy="90" r="4" fill="${ledColor}"/>
-    <text x="${bodyW/2}" y="112" text-anchor="middle" font-size="17" font-weight="700" fill="#F5F6F8" font-family="JetBrains Mono, monospace">${ratingLabel}</text>
-    <text x="10" y="${h-16}" font-size="10" font-weight="600" fill="#C9CFD6" font-family="JetBrains Mono, monospace">Type ${curve}</text>
-    <text x="${bodyW-10}" y="${h-16}" text-anchor="end" font-size="10" font-weight="600" fill="#C9CFD6" font-family="JetBrains Mono, monospace">${poles}P</text>
+    <text x="${bodyW/2}" y="112" text-anchor="middle" font-size="17" font-weight="700" fill="#F5F6F8" font-family="Lora, Amiri, serif">${ratingLabel}</text>
+    <text x="10" y="${h-16}" font-size="10" font-weight="600" fill="#C9CFD6" font-family="Lora, Amiri, serif">Type ${curve}</text>
+    <text x="${bodyW-10}" y="${h-16}" text-anchor="end" font-size="10" font-weight="600" fill="#C9CFD6" font-family="Lora, Amiri, serif">${poles}P</text>
   </svg>`;
 }
 
@@ -421,7 +429,7 @@ function cableSVG(size, threePhase){
     <circle cx="${cx}" cy="${cy}" r="${jacketR}" fill="url(#jacketGrad)" stroke="var(--ink-dim)" stroke-width="1.5"/>
     <circle cx="${cx}" cy="${cy}" r="${jacketR-4}" fill="none" stroke="rgba(0,0,0,.08)" stroke-width="1" stroke-dasharray="2 3"/>
     ${coreEls}
-    <text x="${cx}" y="${vb-14}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)" font-family="JetBrains Mono, monospace">${size} mm²</text>
+    <text x="${cx}" y="${vb-14}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)" font-family="Lora, Amiri, serif">${size} mm²</text>
   </svg>`;
 }
 

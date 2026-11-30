@@ -259,3 +259,15 @@
     }
   });
 })();
+
+/* tap glow: position the highlight at the touch point */
+(function(){
+  var sel='.tool-card,.hub-card,.cat-card,.btn,.social-btn';
+  document.addEventListener('pointerdown',function(e){
+    var el=e.target.closest&&e.target.closest(sel);if(!el)return;
+    var r=el.getBoundingClientRect();
+    el.style.setProperty('--rx',(e.clientX-r.left)+'px');el.style.setProperty('--ry',(e.clientY-r.top)+'px');
+    el.classList.add('tap-ripple');
+    setTimeout(function(){el.classList.remove('tap-ripple')},350);
+  },{passive:true});
+})();

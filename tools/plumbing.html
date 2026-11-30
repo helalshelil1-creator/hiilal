@@ -21,18 +21,18 @@
 table.fx{width:100%;border-collapse:collapse;font-size:14px;}
 table.fx th,table.fx td{padding:9px 8px;border-bottom:1px solid var(--border);text-align:right;}
 table.fx th{font-size:12px;color:var(--muted);font-weight:800;}
-table.fx input{width:80px;padding:9px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;text-align:center;outline:none;}
+table.fx input{width:80px;padding:9px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);font-family:'Lora','Amiri','Noto Naskh Arabic',serif;font-size:14px;font-weight:700;text-align:center;outline:none;}
 table.fx input:focus{border-color:var(--cyan);}
 .f label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;}
 .f select{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);font-family:inherit;font-size:14px;font-weight:700;outline:none;}
 .res{margin-top:16px;padding:18px;background:rgba(0,217,255,.07);border:1.5px solid var(--cyan);border-radius:14px;}
-.res-big{font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:700;color:var(--cyan);}
+.res-big{font-family:'Lora','Amiri','Noto Naskh Arabic',serif;font-size:30px;font-weight:700;color:var(--cyan);}
 .res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px;}
 .res-item{background:var(--surface-2);border-radius:10px;padding:12px;}
-.res-item b{display:block;font-family:'JetBrains Mono',monospace;font-size:16px;margin-top:3px;}
+.res-item b{display:block;font-family:'Lora','Amiri','Noto Naskh Arabic',serif;font-size:16px;margin-top:3px;}
 .res-lbl{font-size:12px;color:var(--muted);font-weight:700;}.res-big,.res-item b{direction:ltr;unicode-bidi:isolate;}
 
-.steps{margin-top:14px;font-size:13px;line-height:2;background:var(--surface-2);border-radius:12px;padding:14px 18px;font-family:'JetBrains Mono',monospace;direction:ltr;text-align:left;}
+.steps{margin-top:14px;font-size:13px;line-height:2;background:var(--surface-2);border-radius:12px;padding:14px 18px;font-family:'Lora','Amiri','Noto Naskh Arabic',serif;direction:ltr;text-align:left;}
 .note{margin-top:16px;padding:14px 18px;background:rgba(255,180,0,.08);border-inline-start:4px solid #e6a800;border-radius:12px;font-size:13px;line-height:1.9;}
 .ref{margin-top:12px;font-size:12px;color:var(--muted);line-height:1.8;}
 </style>
@@ -196,7 +196,7 @@ function calc(){
 
 // بناء جدول الأجهزة
 document.getElementById("fxBody").innerHTML = FIXTURES.map(fx =>
-    `<tr><td>${fx.name}</td><td style="font-family:'JetBrains Mono',monospace">${fx.wsfu}</td>
+    `<tr><td>${fx.name}</td><td style="font-family:'Lora','Amiri','Noto Naskh Arabic',serif">${fx.wsfu}</td>
      <td><input type="number" id="n_${fx.id}" min="0" value="0" oninput="calc()"></td></tr>`
 ).join("");
 calc();
