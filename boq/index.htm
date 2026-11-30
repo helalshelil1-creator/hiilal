@@ -666,6 +666,26 @@ tbody tr:nth-child(even) td.spec {
 :root{--font-display:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;--font-body:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif}
 html body,html body *{font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif !important}
 html body{font-weight:500}
+
+/* ===== إخفاء البنود والأقسام ===== */
+tr.row-hidden,.section.sec-hidden,.sum-row.sum-hidden{display:none!important}
+tbody tr[data-price]{-webkit-touch-callout:none}
+tbody tr[data-price] td.desc,tbody tr[data-price] td.spec{-webkit-user-select:none;user-select:none}
+.sec-head{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.hide-btn{display:none;font-family:inherit;font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;border-radius:30px;padding:4px 12px;cursor:pointer}
+.row-x{display:none;font-family:inherit;border:0;background:#fde8e8;color:#b42318;border-radius:50%;width:20px;height:20px;line-height:20px;font-size:12px;padding:0;cursor:pointer;margin-top:4px}
+@media (hover:hover) and (pointer:fine){.hide-btn{display:inline-block}tbody tr[data-price]:hover .row-x{display:inline-block}}
+.hide-hint{background:#fff8e1;border:1px solid #f0d98a;color:#6b5200;border-radius:12px;padding:8px 14px;margin:14px 0 0;font-size:12.5px;text-align:center}
+#hideToast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#0f2744;color:#fff;border-radius:40px;padding:10px 16px;z-index:1200;display:none;align-items:center;gap:12px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:92vw}
+#hideToast button{font-family:inherit;border:0;background:#c9a227;color:#2b2200;border-radius:30px;padding:5px 14px;font-weight:700;cursor:pointer}
+#hiddenPanel{position:fixed;inset:0;background:rgba(10,20,40,.55);z-index:1300;display:none;align-items:flex-end;justify-content:center}
+#hiddenPanel.open{display:flex}
+#hiddenPanel .hp{background:#fff;width:100%;max-width:560px;max-height:75vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px}
+#hiddenPanel h4{margin:0 0 10px;font-size:15px;color:#0f2744}
+#hiddenPanel .hi{display:flex;align-items:center;gap:10px;justify-content:space-between;border-bottom:1px solid #eee;padding:8px 0;font-size:13px}
+#hiddenPanel .hi button,#hiddenPanel .hp-actions button{font-family:inherit;border:0;border-radius:30px;padding:6px 14px;font-weight:700;cursor:pointer;background:#0f2744;color:#fff}
+#hiddenPanel .hp-actions{display:flex;gap:8px;margin-top:12px}
+@media print{#hideToast,#hiddenPanel,.hide-hint,.hide-btn,.row-x{display:none!important}}
 </style>
 </head>
 <body>
@@ -1447,6 +1467,7 @@ function changeQty(btn, delta) {
     qty += delta;
     if (qty < 0) qty = 0;
     qtySpan.textContent = qty;
+    if (qty === 0 && delta < 0 && window.hideRow) { window.hideRow(row, true); }
     
     qtySpan.classList.add('flash');
     setTimeout(() => { qtySpan.classList.remove('flash'); }, 200);
@@ -1464,7 +1485,9 @@ function updateAll() {
     
     sections.forEach(table => {
         let sum = 0;
+        const secHidden = table.closest('.section').classList.contains('sec-hidden');
         table.querySelectorAll('tbody tr[data-price]').forEach(row => {
+            if (secHidden || row.classList.contains('row-hidden')) return;
             const unitPrice = parseFloat(row.dataset.price);
             const qty = parseInt(row.querySelector('.qty-value').textContent);
             const total = qty * unitPrice;
@@ -1549,6 +1572,87 @@ document.addEventListener('blur',function(e){var c=e.target.classList&&e.target.
       if(j&&j.rates&&j.rates.EGP){var o={rate:j.rates.EGP,date:new Date().toISOString().slice(0,10)};try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}show(o)}
     }).catch(function(){});
   }
+})();
+
+// ===== إخفاء/استعادة البنود والأقسام =====
+(function(){
+  var hiddenStack=[];
+  var toast=document.createElement('div');toast.id='hideToast';document.body.appendChild(toast);
+  var panel=document.createElement('div');panel.id='hiddenPanel';panel.innerHTML='<div class="hp"><h4>العناصر المخفية</h4><div id="hpList"></div><div class="hp-actions"><button id="hpAll">استعادة الكل</button><button id="hpClose" style="background:#e5e7eb;color:#0f2744">إغلاق</button></div></div>';document.body.appendChild(panel);
+  var bar=document.getElementById('floatingToolbar');
+  var hb=document.createElement('button');hb.className='btn-top';hb.id='btnHidden';hb.style.display='none';bar.insertBefore(hb,bar.firstChild);
+  var tm;
+  function label(el){if(el.tagName==='TR'){var d=el.querySelector('.desc');return d?d.textContent.trim():'بند';}var h=el.querySelector('h3');return h?h.textContent.trim():'قسم';}
+  function secOf(el){return el.classList.contains('section')?el:null;}
+  function sumRow(sec){var t=sec.querySelector('table[data-section]');if(!t)return null;var v=document.querySelector('.summary-val[data-section="'+t.dataset.section+'"]');return v?v.closest('.sum-row'):null;}
+  function refresh(){
+    var n=hiddenStack.length;hb.style.display=n?'flex':'none';hb.textContent='👁 المخفي ('+n+')';
+    if(panel.classList.contains('open'))renderPanel();
+  }
+  function showToast(el){
+    toast.innerHTML='<span>تم إخفاء: '+label(el).slice(0,40)+'</span><button type="button">تراجع</button>';toast.style.display='flex';
+    toast.querySelector('button').onclick=function(){restore(el);toast.style.display='none';};
+    clearTimeout(tm);tm=setTimeout(function(){toast.style.display='none';},6000);
+  }
+  function hide(el,silent){
+    if(hiddenStack.indexOf(el)>-1)return;
+    if(el.tagName==='TR')el.classList.add('row-hidden');
+    else{el.classList.add('sec-hidden');var sr=sumRow(el);if(sr)sr.classList.add('sum-hidden');}
+    hiddenStack.push(el);updateAll();refresh();showToast(el);
+    if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}
+  }
+  function restore(el){
+    var i=hiddenStack.indexOf(el);if(i<0)return;hiddenStack.splice(i,1);
+    if(el.tagName==='TR'){el.classList.remove('row-hidden');}
+    else{el.classList.remove('sec-hidden');var sr=sumRow(el);if(sr)sr.classList.remove('sum-hidden');}
+    updateAll();refresh();
+  }
+  window.hideRow=hide;
+  function renderPanel(){
+    var l=document.getElementById('hpList');l.innerHTML='';
+    if(!hiddenStack.length){l.innerHTML='<div class="hi">لا يوجد عناصر مخفية</div>';return;}
+    hiddenStack.slice().forEach(function(el){
+      var d=document.createElement('div');d.className='hi';
+      d.innerHTML='<span>'+(el.tagName==='TR'?'بند: ':'قسم: ')+label(el).slice(0,60)+'</span>';
+      var b=document.createElement('button');b.type='button';b.textContent='إظهار';b.onclick=function(){restore(el)};d.appendChild(b);l.appendChild(d);
+    });
+  }
+  hb.onclick=function(){renderPanel();panel.classList.add('open');};
+  panel.addEventListener('click',function(e){if(e.target===panel)panel.classList.remove('open');});
+  document.getElementById('hpClose').onclick=function(){panel.classList.remove('open');};
+  document.getElementById('hpAll').onclick=function(){hiddenStack.slice().forEach(restore);panel.classList.remove('open');};
+  // visible buttons (desktop)
+  document.querySelectorAll('table[data-section]').forEach(function(t){
+    var sec=t.closest('.section');var head=sec.querySelector('.sec-head');
+    var b=document.createElement('button');b.type='button';b.className='hide-btn no-print';b.textContent='إخفاء القسم';
+    b.onclick=function(e){e.stopPropagation();hide(sec)};head.appendChild(b);
+    t.querySelectorAll('tbody tr[data-price]').forEach(function(r){
+      var c=r.cells[0];var x=document.createElement('button');x.type='button';x.className='row-x no-print';x.title='إخفاء البند';x.textContent='✕';
+      x.onclick=function(e){e.stopPropagation();hide(r)};c.appendChild(document.createElement('br'));c.appendChild(x);
+    });
+  });
+  var first=document.querySelector('.section');
+  if(first){var h=document.createElement('div');h.className='hide-hint no-print';h.textContent='اضغط مطولاً على أي بند أو عنوان قسم لإخفائه (أو اضبط الكمية على 0). زر "المخفي" يرجّع أي عنصر. الطباعة وPDF بيشملوا الظاهر فقط.';first.parentNode.insertBefore(h,first);}
+  // long press (touch only)
+  var timer=null,sx=0,sy=0,sy0=0;
+  function target(e){
+    var t=e.target;if(t.closest('.qty-btn,.brand-tag,.est-price,button,[contenteditable]'))return null;
+    var tr=t.closest('tbody tr[data-price]');if(tr)return tr;
+    var h=t.closest('.sec-head');if(h){var s=h.closest('.section');if(s&&s.querySelector('table[data-section]'))return s;}
+    return null;
+  }
+  document.addEventListener('touchstart',function(e){
+    var el=target(e);if(!el||e.touches.length!==1)return;
+    sx=e.touches[0].clientX;sy=e.touches[0].clientY;sy0=window.scrollY;clearTimeout(timer);
+    timer=setTimeout(function(){timer=null;hide(el);},650);
+  },{passive:true});
+  document.addEventListener('touchmove',function(e){
+    if(!timer)return;var t=e.touches[0];if(Math.abs(t.clientX-sx)>8||Math.abs(t.clientY-sy)>8){clearTimeout(timer);timer=null;}
+  },{passive:true});
+  ['touchend','touchcancel'].forEach(function(n){document.addEventListener(n,function(){clearTimeout(timer);timer=null;},{passive:true});});
+  window.addEventListener('scroll',function(){if(timer&&Math.abs(window.scrollY-sy0)>10){clearTimeout(timer);timer=null;}},{passive:true});
+  // desktop right-click
+  document.addEventListener('contextmenu',function(e){var el=target(e);if(!el)return;e.preventDefault();hide(el);});
 })();
 </script>
 
