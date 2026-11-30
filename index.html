@@ -65,14 +65,14 @@
      PRECONNECT
 ======================================== -->
 <link rel="preconnect" href="https://text.pollinations.ai" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+
 <link rel="dns-prefetch" href="https://www.youtube.com">
 
 <!-- ========================================
      FONTS
 ======================================== -->
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
 
 <!-- ========================================
      STYLES
@@ -275,7 +275,7 @@
 
 
 /* Chatbot Window */
-.chatbot-window{position:fixed;bottom:100px;right:20px;width:360px;height:500px;background:rgba(10,22,40,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(0,217,255,.3);border-radius:20px;display:flex;flex-direction:column;z-index:10000;overflow:hidden;transform:translateY(20px);opacity:0;visibility:hidden;transition:all .4s cubic-bezier(.16,1,.3,1);box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(0,217,255,.2);font-family:'Tajawal',sans-serif}
+.chatbot-window{position:fixed;bottom:100px;right:20px;width:360px;height:500px;background:rgba(10,22,40,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(0,217,255,.3);border-radius:20px;display:flex;flex-direction:column;z-index:10000;overflow:hidden;transform:translateY(20px);opacity:0;visibility:hidden;transition:all .4s cubic-bezier(.16,1,.3,1);box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(0,217,255,.2);font-family:var(--font-main)}
 .chatbot-window.show{transform:translateY(0);opacity:1;visibility:visible}
 .chatbot-header{display:flex;justify-content:space-between;align-items:center;padding:15px;background:linear-gradient(135deg,rgba(0,217,255,.15),rgba(0,217,255,.05));border-bottom:1px solid rgba(0,217,255,.2)}
 .chatbot-header-info{display:flex;align-items:center;gap:10px}
