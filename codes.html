@@ -199,6 +199,7 @@
             const iconHTML = (window.Icons && Icons.build) ? Icons.build("file-text", "", 26) : "";
             return `
                 <div class="tool-card">
+                    ${(function(){var k=({"iec-60898":"codes-iec-60898-1","bs-5839":"codes-bs-5839-1"})[c.id]||("codes-"+c.id);return `<div class="tool-card-media"><img src="assets/covers/v4/${k}.webp" alt="" loading="lazy" onerror="this.parentNode.remove()"></div>`})()}
                     <div class="tool-card-head">
                         <div class="cat-icon">${iconHTML}</div>
                         <div style="flex:1;">
