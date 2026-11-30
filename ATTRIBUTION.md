@@ -47,3 +47,5 @@ Hub card images (assets/hub/v2/, 2026-11-28):
 
 ## Al-Naqeeb Group logo (Nov 30, 2026)
 - assets/hub/alnaqeeb-logo.webp: logo from the owner repo helalshelil1-creator/alnaqeebgroup (public/img/logo.webp). assets/covers/v3/boq-fire-alnaqeeb.webp is the home-page BOQ fire card preview (logo on white); other pages keep the old image.
+
+- Noto Color Emoji (Google), SIL OFL 1.1, self-hosted in fonts/emoji/. Used for all emoji icons site-wide.
