@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=980">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مستخلص مشروع إنذار وإطفاء حريق – مصنع كوفرتينا</title>
 <style>
 :root{
@@ -686,6 +686,33 @@ tbody tr[data-price] td.desc,tbody tr[data-price] td.spec{-webkit-user-select:no
 #hiddenPanel .hi button,#hiddenPanel .hp-actions button{font-family:inherit;border:0;border-radius:30px;padding:6px 14px;font-weight:700;cursor:pointer;background:#0f2744;color:#fff}
 #hiddenPanel .hp-actions{display:flex;gap:8px;margin-top:12px}
 @media print{#hideToast,#hiddenPanel,.hide-hint,.hide-btn,.row-x{display:none!important}}
+
+/* ===== بطاقات البنود على الموبايل (الطباعة بدون تغيير) ===== */
+@media screen and (max-width:768px){
+  table.m-cards{min-width:0!important;table-layout:auto;display:block;width:100%}
+  table.m-cards colgroup,table.m-cards thead{display:none}
+  table.m-cards tbody{display:block}
+  table.m-cards tbody tr[data-price]{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:12px;border-bottom:1px solid #e3e9f0;border-right:3px solid var(--copper);position:relative;background:#fff}
+  table.m-cards tbody tr:nth-child(even){background:#fafcfe}
+  table.m-cards tbody tr[data-price] td{display:block;padding:0;border:0;text-align:right;background:none;border-right:0!important}
+  table.m-cards td:nth-child(1){position:absolute;top:10px;left:12px;font-size:11px;color:var(--muted);font-weight:700}
+  table.m-cards td.desc{grid-column:1/-1;font-size:14px;padding-left:28px!important;line-height:1.6}
+  table.m-cards td.spec{grid-column:1/-1;font-size:12px}
+  table.m-cards td[data-label]:not(.desc):not(.spec):not(:first-child){display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+  table.m-cards td[data-label]:not(.desc):not(.spec):not(:first-child)::before{content:attr(data-label);font-size:10.5px;color:var(--muted);font-weight:700}
+  table.m-cards td.qty-cell{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start}
+  table.m-cards td.qty-cell::before{display:none!important}
+  table.m-cards td.money{direction:ltr;text-align:right;align-items:flex-end!important;font-size:14px}
+  table.m-cards td.total{font-size:15px;background:none}
+  table.m-cards tfoot,table.m-cards tfoot tr{display:flex;width:100%;justify-content:space-between;align-items:center}
+  table.m-cards tfoot td{display:block;flex:1}
+  table.m-cards tfoot td[colspan]{flex:2}
+  .row-x{position:absolute;left:12px;top:30px}
+  table.m-cards td.total .total-currency,table.m-cards td.money .total-currency{display:inline;margin:0 4px}
+  body .reveal{opacity:1!important;transform:none!important}
+  table.m-cards td.money,table.m-cards td.total{display:block!important}
+  table.m-cards td.money::before,table.m-cards td.total::before{display:block;text-align:right}
+}
 </style>
 </head>
 <body>
@@ -1654,6 +1681,12 @@ document.addEventListener('blur',function(e){var c=e.target.classList&&e.target.
   // desktop right-click
   document.addEventListener('contextmenu',function(e){var el=target(e);if(!el)return;e.preventDefault();hide(el);});
 })();
+
+(function(){document.querySelectorAll('table[data-section]').forEach(function(t){
+  var ths=[].map.call(t.querySelectorAll('thead th'),function(x){return x.textContent.trim()});
+  if(!ths.length)return;t.classList.add('m-cards');
+  t.querySelectorAll('tbody tr').forEach(function(r){[].forEach.call(r.cells,function(c,i){if(ths[i])c.setAttribute('data-label',ths[i]);});});
+});})();
 </script>
 
 </body>
