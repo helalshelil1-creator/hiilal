@@ -49,3 +49,6 @@ Hub card images (assets/hub/v2/, 2026-11-28):
 - assets/hub/alnaqeeb-logo.webp: logo from the owner repo helalshelil1-creator/alnaqeebgroup (public/img/logo.webp). assets/covers/v3/boq-fire-alnaqeeb.webp is the home-page BOQ fire card preview (logo on white); other pages keep the old image.
 
 - Noto Color Emoji (Google), SIL OFL 1.1, self-hosted in fonts/emoji/. Used for all emoji icons site-wide.
+
+## Homepage hub cards v3 (assets/hub/v3/, Nov 30, 2026)
+All 23 card images in `assets/hub/v3/` are AI-generated (1024×384 webp, subject centred for 137×72 mobile / 363×88 desktop crops). AI-generated images carry no attribution requirement; no stock or third-party photos used in this set.
