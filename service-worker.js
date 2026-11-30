@@ -12,7 +12,7 @@
    
 ======================================== */
 
-const CACHE_VERSION = "v3.5.80";
+const CACHE_VERSION = "v3.5.81";
 const STATIC_CACHE = `eng-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `eng-runtime-${CACHE_VERSION}`;
 
@@ -96,6 +96,15 @@ const CORE_ASSETS = [
 
     // Calculators
     "./calculators/cable-breaker.html",
+    "./tools/bim-lod.html",
+    "./tools/cad-symbols.html",
+    "./tools/duct-sizing.html",
+    "./tools/fire-alarm.html",
+    "./tools/fire-pump.html",
+    "./tools/plumbing.html",
+    "./calc-v2/index.html",
+    "./boq/index.htm",
+    "./mep-hub/index.html",
 
     // Images
     "./images/logo.png",
