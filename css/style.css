@@ -1,3 +1,6 @@
+@font-face{font-family:'Amiri';font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/amiri-400.woff2) format('woff2')}
+@font-face{font-family:'Amiri';font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/amiri-700.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-weight:400 700;font-style:normal;font-display:swap;src:url(../fonts/lora.woff2) format('woff2')}
 /* ========================================
    ENG. HELAL SHELIL - STYLE.CSS
    الإصدار: 2.0 — مع 20 ميزة جديدة
@@ -45,7 +48,7 @@
     --r-xl: 28px;
     --r-full: 999px;
 
-    --font-main: 'Tajawal', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    --font-main: 'Lora', 'Amiri', 'Noto Naskh Arabic', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
 
     /* ميزة 4: Bottom Nav height */
@@ -96,6 +99,7 @@ html {
 
 body {
     font-family: var(--font-main);
+    font-weight: 500;
     background: var(--bg);
     color: var(--text);
     -webkit-font-smoothing: antialiased;
@@ -2155,3 +2159,5 @@ footer {
     padding: 0 14px 14px;
   }
 }
+
+button,input,select,textarea{font-family:inherit}
