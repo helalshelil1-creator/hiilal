@@ -23,6 +23,7 @@
     return null;
   }
   function run(){
+    if(/\/(index\.html)?$/.test(location.pathname)) document.querySelectorAll('img[src*="v3/boq-fire.webp"]').forEach(function(i){i.src='assets/covers/v3/boq-fire-alnaqeeb.webp';});
     document.querySelectorAll('a.cat-card,a.lib-card,a.hub-card').forEach(function(a){
       if(a.dataset.cc||a.querySelector('img,.hub-card-media'))return;
       var s=src(a); if(!s)return; a.dataset.cc='1';

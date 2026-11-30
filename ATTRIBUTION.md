@@ -46,4 +46,4 @@ Hub card images (assets/hub/v2/, 2026-11-28):
 - assets/courses c1 7937305, c2 5806812, c4 38240587, c5 36137497, c6 34938429 (Pexels License), covers for the remaining content cards.
 
 ## Al-Naqeeb Group logo (Nov 30, 2026)
-- assets/hub/alnaqeeb-logo.webp: logo from the owner's own repo helalshelil1-creator/alnaqeebgroup (public/img/logo.webp). assets/hub/fire-fighting-alnaqeeb.webp is the home fire-fighting hub card preview (logo on white, same size as the old image).
+- assets/hub/alnaqeeb-logo.webp: logo from the owner repo helalshelil1-creator/alnaqeebgroup (public/img/logo.webp). assets/covers/v3/boq-fire-alnaqeeb.webp is the home-page BOQ fire card preview (logo on white); other pages keep the old image.
