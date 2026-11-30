@@ -198,6 +198,7 @@
             const iconHTML = (window.Icons && Icons.build) ? Icons.build("package", "", 26) : "";
             return `
                 <div class="tool-card">
+                    ${p.image ? `<div class="tool-card-media"><img src="${p.image}" alt="${p.name}" loading="lazy"></div>` : ""}
                     <div class="tool-card-head">
                         <div class="cat-icon">${iconHTML}</div>
                         <div style="flex:1;">
