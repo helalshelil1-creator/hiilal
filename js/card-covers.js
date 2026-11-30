@@ -27,7 +27,7 @@
     document.querySelectorAll('a.cat-card,a.lib-card,a.hub-card').forEach(function(a){
       if(a.dataset.cc||a.querySelector('img,.hub-card-media'))return;
       var s=src(a); if(!s)return; a.dataset.cc='1';
-      var d=document.createElement('div'); d.className='card-cover-media';
+      var d=document.createElement('div'); d.className=a.classList.contains('hub-card')?'hub-card-media':'card-cover-media';
       var i=document.createElement('img'); i.src=s; i.alt=''; i.loading='lazy'; d.appendChild(i);
       a.insertBefore(d,a.firstChild);
     });
