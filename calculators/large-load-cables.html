@@ -237,6 +237,10 @@ html body{font-weight:500}
         <label>معامل تصحيح إضافي (حرارة، تربة، عمق) <span class="hint">— حاصل ضرب معاملات أداة معاملات التصحيح</span></label>
         <input type="number" id="kx" value="1" step="any" inputmode="decimal">
       </div>
+      <div class="field" id="w_bm">
+        <label>طريقة تحجيم الكابل</label>
+        <select id="bm"><option value="lec">حسب المحاضرة: القاطع = التيار × 1.25، والكابل = القاطع ÷ 0.8</option><option value="dir">مباشرة من التيار (بدون 1.25 و0.8)</option></select>
+      </div>
       <div class="field" id="w_mx">
         <label>أقصى مقطع للكابل الواحد (مم²)</label>
         <input type="number" id="mx" value="300" step="any" inputmode="decimal">
@@ -247,7 +251,7 @@ html body{font-weight:500}
 
   <div class="card" id="resCard">
     <div class="card-head">النتيجة<span class="tag">RESULT</span></div>
-    <div class="hero" style="flex-wrap:wrap"><div class="stat"><div class="k">عدد المسارات</div><div class="v mo-counted" id="rN">—</div></div><div class="stat accent"><div class="k">المقطع</div><div class="v mo-counted" id="rS">—</div></div><div class="stat"><div class="k">الترتيب</div><div class="v mo-counted" id="rL">—</div></div><div class="stat accent"><div class="k">معامل التصحيح K</div><div class="v mo-counted" id="rK">—</div></div></div>
+    <div class="hero" style="flex-wrap:wrap"><div class="stat"><div class="k">عدد المسارات</div><div class="v mo-counted" id="rN">—</div></div><div class="stat accent"><div class="k">المقطع</div><div class="v mo-counted" id="rS">—</div></div><div class="stat"><div class="k">الترتيب</div><div class="v mo-counted" id="rL">—</div></div><div class="stat"><div class="k">القاطع</div><div class="v mo-counted" id="rB">—</div></div><div class="stat accent"><div class="k">معامل التصحيح K</div><div class="v mo-counted" id="rK">—</div></div></div>
     <div class="status-bar ok" id="status"><span class="ico">✔</span><span id="statusTxt"></span></div>
     <div class="card-body">
       <div class="table-scroll"><table><thead><tr><th>البند</th><th>الحساب</th><th>القيمة</th></tr></thead><tbody id="steps"></tbody></table></div>
@@ -280,9 +284,16 @@ html body{font-weight:500}
     if(n>6)return null;var r=G12[String(n)][sp];return [(f==='S'&&lay==='t')?r[1]:r[0],'جدول 12-4 '+n+' دوائر '+((f==='S'&&lay==='t')?'Trefoil':'Flat')+' '+(sp==='t'?'Touching':sp+' سم')+(env==='duct'?' (تطبيقه على المواسير افتراض)':'')]}
   function calc(){
     $('steps').innerHTML='';var il=+$('il').value,src=$('src').value,env=$('env').value,lay=$('lay').value,sp=$('sp').value,ga=$('ga').value,af=$('af').value,kx=+$('kx').value||1,mx=+$('mx').value||300;
-    ['rN','rS','rL','rK'].forEach(function(k){$(k).textContent='—'});
+    ['rN','rS','rL','rK','rB'].forEach(function(k){$(k).textContent='—'});
     function bad(t){$('status').className='status-bar bad';$('statusTxt').textContent=t}
     if(!(il>0&&kx>0&&mx>0))return bad('دخّل التيار أكبر من صفر.');
+    var CBL=[10,16,20,25,32,40,50,63,80,100,125,160,200,250,315,400,500,630,800,1000,1250,1600,2000,2500,3200,4000,5000,6300],bm=$('bm').value,cbs=null,ile=il;
+    for(var q0=0;q0<CBL.length;q0++){if(CBL[q0]>=il*1.25-1e-9){cbs=CBL[q0];break}}
+    if(!cbs)return bad('التيار أكبر من أكبر قاطع في القائمة (6300 A): استخدم Busduct أو قسّم الحمل.');
+    if(bm==='lec')ile=cbs/0.8;
+    addStep('القاطع (المحاضرة 7)','I × 1.25 = '+f1(Math.round(il*1.25*10)/10)+' A لأقرب قاطع قياسي',cbs+' A');
+    addStep('نوع القاطع','العادة: MCB حتى 125 أمبير، MCCB من 100 إلى 1600 أمبير، ACB من 800 أمبير فما فوق. النطاقات دي معروفة في الكتالوجات وغير مكتوبة في المحاضرة، راجع كتالوج المصنع',cbs<=125?'MCB أو MCCB':cbs<=800?'MCCB':cbs<=1600?'MCCB أو ACB':'ACB');
+    if(bm==='lec')addStep('تيار الكابل المطلوب (المحاضرة 7)','القاطع ÷ 0.8 = '+cbs+' ÷ 0.8',f1(Math.round(ile))+' A');
     var ei={ground:0,duct:1,air:2}[env],best=null,fams=[];
     function amp(f,s){
       if(f==='M'){if(src==='BS')return BS[String(s)];var t=SEW[src]['3'][String(s)];return t?t[ei]:undefined}
@@ -292,12 +303,12 @@ html body{font-weight:500}
     ['M','S'].forEach(function(f){
       if(f==='S'&&src==='BS'){addStep(famL.S,'جداول BS 7671 للكابل الأحادي مش موجودة في الأداة','—');return}
       var sizes=Object.keys(f==='M'?(src==='BS'?BS:SEW[src]['3']):SEW[src]['S']).map(Number).sort(function(a,b){return a-b}).filter(function(x){return x<=mx}),found=null;
-      for(var n=1;n<=9&&!found;n++){var g=kg(f,n,env,lay,sp,ga);if(!g)break;var need=il/(n*g[0]*kx);for(var q=0;q<sizes.length;q++){var a=amp(f,sizes[q]);if(a!==undefined&&a>=need-1e-9){found={f:f,n:n,s:sizes[q],a:a,k:g[0],kl:g[1],need:need};break}}}
+      for(var n=1;n<=9&&!found;n++){var g=kg(f,n,env,lay,sp,ga);if(!g)break;var need=ile/(n*g[0]*kx);for(var q=0;q<sizes.length;q++){var a=amp(f,sizes[q]);if(a!==undefined&&a>=need-1e-9){found={f:f,n:n,s:sizes[q],a:a,k:g[0],kl:g[1],need:need};break}}}
       if(!found){addStep(famL[f],'مفيش حل لحد 6 دوائر تحت الأرض أو 9 في الهواء بمقطع ≤ '+mx+' مم²','—');return}
       var tot=found.n*found.a*found.k*kx,cu=found.n*found.s;found.tot=tot;found.cu=cu;fams.push(found);
       addStep(famL[f],found.n+' × '+(f==='S'?'3 كابل أحادي':'كابل')+' '+found.s+' مم² لكل طور، K = '+found.k+(kx!==1?' × '+kx:'')+' ('+found.kl+')، سعة الكابل '+found.a+' A',f1(Math.round(tot))+' A');
       if(!best||found.cu<best.cu)best=found});
-    if(!best){$('rN').textContent='—';$('rS').textContent='—';$('rL').textContent='—';$('rK').textContent='—';return bad('مفيش حل: جرّب بسّط الحمل أو زوّد أقصى مقطع أو استخدم Busduct.')}
+    if(!best){$('rN').textContent='—';$('rS').textContent='—';$('rL').textContent='—';$('rK').textContent='—';$('rB').textContent=cbs+' A';return bad('مفيش حل: جرّب بسّط الحمل أو زوّد أقصى مقطع أو استخدم Busduct.')}
     var nz=best.s>=16?nxt(best.s/2):best.s,ez=best.s>=35?nxt(best.s/2):best.s;
     addStep('النيوترال والأرضي (المحاضرة 8)','النيوترال نصف مقطع الفاز من 16 مم² فأكبر، والأرضي نصف المقطع من 35 مم² فأكبر',nz+' مم² / '+ez+' مم²');
     if(best.f==='S'){var sup=best.s<50?'أقل من 50 مم²: الكابل الأحادي مش مسموح على الصواني أو السلالم حسب ملخص المحاضرة':env==='air'?(best.s<=120?'صينية (من 50 مم²) أو سلم (50 إلى 120 مم² بشرط مسافة الدرجات ≤ 225 مم)، ممنوع على Solid Bottom':'صينية مثقبة فقط (فوق 120 مم² خارج نطاق السلم في الملخص)، ممنوع على Solid Bottom'):'لا ينطبق (مدفون أو مواسير)';
@@ -305,10 +316,10 @@ html body{font-weight:500}
       addStep('الأحادي: المسافات','طبقة واحدة: المسافة بين الكابلات = القطر الخارجي للأكبر. ثلاثي أو رباعي: 2.15 × القطر الخارجي للأكبر. التثبيت كل 1.5 م بحد أقصى. القطر الفعلي من كتالوج الكابل (مش في الأداة)','—')}
     addStep('البديل: Busduct','قضبان Busduct للأحمال الكبيرة جدا: مصدر بياناتها خارجي (كتالوج المصنع)، ومش موجودة في مواد الدبلومة ولا في هذه الأداة. اطلب جداول المصنع','—');
     addStep('ملاحظة اللوحة','لو الدوائر هتتوزع على لوحات فرعية: أقصى 36 دائرة في اللوحة الواحدة (المقاس القياسي لحد 42 مع الاحتياطي)','—');
-    $('rN').textContent=best.n+' مسار'+(best.f==='S'?' (×3 كابل)':'');$('rS').textContent=best.s+' مم²';$('rL').textContent=best.f==='M'?'متعدد القلوب':(lay==='t'?'أحادي Trefoil':'أحادي Flat');$('rK').textContent=String(Math.round(best.k*kx*10000)/10000);
-    $('status').className='status-bar ok';$('statusTxt').textContent='الأقل نحاسا: '+best.n+' '+(best.f==='S'?'دوائر × 3 كابلات أحادية':'كابلات متوازية')+' مقطع '+best.s+' مم² (سعة إجمالية '+f1(Math.round(best.tot))+' A). نيوترال '+nz+' وأرضي '+ez+' مم².';
+    $('rB').textContent=cbs+' A'+(best.cu?'':'');$('rN').textContent=best.n+' مسار'+(best.f==='S'?' (×3 كابل)':'');$('rS').textContent=best.s+' مم²';$('rL').textContent=best.f==='M'?'متعدد القلوب':(lay==='t'?'أحادي Trefoil':'أحادي Flat');$('rK').textContent=String(Math.round(best.k*kx*10000)/10000);
+    $('status').className='status-bar ok';$('statusTxt').textContent='الأقل نحاسا: '+best.n+' '+(best.f==='S'?'دوائر × 3 كابلات أحادية':'كابلات متوازية')+' مقطع '+best.s+' مم² (سعة إجمالية '+f1(Math.round(best.tot))+' A). نيوترال '+nz+' وأرضي '+ez+' مم². القاطع '+cbs+' A.';
   }
-  ['il','src','env','lay','sp','ga','af','kx','mx'].forEach(function(i){$(i).addEventListener('input',calc)});
+  ['il','src','env','lay','sp','ga','af','kx','mx','bm'].forEach(function(i){$(i).addEventListener('input',calc)});
   calc();
 })();
 </script>

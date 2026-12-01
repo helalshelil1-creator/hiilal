@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script>(function(){try{var k="hilal_visit_theme",n=performance.getEntriesByType("navigation")[0],ok=false;if(n&&n.type!=="reload"&&document.referrer&&new URL(document.referrer).origin===location.origin)ok=true;if(!ok)sessionStorage.removeItem(k);window.__hilalTheme=sessionStorage.getItem(k)||"dark"}catch(e){window.__hilalTheme="dark"}if(window.__hilalTheme==="dark")document.documentElement.setAttribute("data-theme","dark")})()</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جدول اللوحة الفرعية الكامل | Eng. Helal Shelil</title>
+<link rel="icon" type="image/png" href="../images/logo.png">
+
+
+
+<style>
+  :root{
+    --bg: #EDE7DA;
+    --bg-grid: #E3DCC9;
+    --panel: #FFFFFF;
+    --panel-2: #F6F1E6;
+    --panel-3: #EFE9DA;
+    --ink: #1B2430;
+    --ink-dim: #5B6472;
+    --line: #D8D0BC;
+    --line-strong:#C2B89E;
+    --amber: #B4720A;
+    --amber-strong:#8A5808;
+    --amber-soft:#F3E3C4;
+    --ok: #1B7A43;
+    --ok-bg:#E3F3E8;
+    --bad: #B23A2E;
+    --bad-bg:#FBE7E4;
+    --shadow: 0 1px 2px rgba(27,36,48,.06);
+    --shadow-lg: 0 6px 20px rgba(27,36,48,.10);
+    --body-plastic:#3A3F46;
+    --body-plastic-2:#4A5058;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0D1117; --bg-grid:#131B24; --panel:#161F2B; --panel-2:#1B2530; --panel-3:#202B38;
+      --ink:#EDEFF2; --ink-dim:#9AA5B1; --line:#2A3543; --line-strong:#3A4759;
+      --amber:#F0A93B; --amber-strong:#F7C066; --amber-soft:#3A2E14;
+      --ok:#3ECB78; --ok-bg:#123322; --bad:#FF6B5E; --bad-bg:#3A1A18;
+      --shadow: 0 1px 2px rgba(0,0,0,.4); --shadow-lg:0 10px 30px rgba(0,0,0,.45);
+      --body-plastic:#20242B; --body-plastic-2:#2C3239;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0D1117; --bg-grid:#131B24; --panel:#161F2B; --panel-2:#1B2530; --panel-3:#202B38;
+    --ink:#EDEFF2; --ink-dim:#9AA5B1; --line:#2A3543; --line-strong:#3A4759;
+    --amber:#F0A93B; --amber-strong:#F7C066; --amber-soft:#3A2E14;
+    --ok:#3ECB78; --ok-bg:#123322; --bad:#FF6B5E; --bad-bg:#3A1A18;
+    --shadow: 0 1px 2px rgba(0,0,0,.4); --shadow-lg:0 10px 30px rgba(0,0,0,.45);
+    --body-plastic:#20242B; --body-plastic-2:#2C3239;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      linear-gradient(var(--bg-grid) 1px, transparent 1px) 0 0/100% 28px,
+      linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px) 0 0/28px 100%,
+      var(--bg);
+    color:var(--ink);
+    font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;
+    min-height:100vh;
+    padding:18px 14px 60px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:640px;margin:0 auto;}
+
+  .back-link{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:9px 16px;margin-bottom:14px;
+    background:var(--panel);border:1px solid var(--line);
+    border-radius:9px;color:var(--ink);
+    text-decoration:none;font-weight:700;font-size:13px;
+    box-shadow:var(--shadow);
+  }
+  .back-link:hover{background:var(--panel-2);border-color:var(--amber);color:var(--amber-strong);}
+
+  header{margin-bottom:18px;}
+  .eyebrow{
+    display:flex;align-items:center;gap:8px;
+    font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;
+    font-size:12px;color:var(--amber);
+    letter-spacing:.02em;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px color-mix(in srgb, var(--amber) 25%, transparent);}
+  h1{ font-size:26px;font-weight:900;margin:6px 0 2px;line-height:1.25; }
+  .sub{color:var(--ink-dim);font-size:13.5px;line-height:1.6;max-width:52ch;}
+
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    box-shadow:var(--shadow); margin-bottom:14px; overflow:hidden;
+  }
+  .card-head{
+    padding:12px 16px;border-bottom:1px solid var(--line);
+    font-weight:700;font-size:14px;
+    display:flex;align-items:center;justify-content:space-between;
+    background:var(--panel-2);
+  }
+  .card-head span.tag{ font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;font-size:11px;color:var(--ink-dim);font-weight:500; }
+  .card-body{padding:14px 16px 16px;}
+
+  .field{margin-bottom:13px;}
+  .field:last-child{margin-bottom:0;}
+  label{ display:block;font-size:12.5px;color:var(--ink-dim);margin-bottom:5px;font-weight:500; }
+  label .hint{font-size:11px;opacity:.75;}
+  input[type=number], select{
+    width:100%; background:var(--bg); border:1px solid var(--line); color:var(--ink);
+    border-radius:7px; padding:10px 11px; font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;
+    font-size:14.5px; font-weight:500; -moz-appearance:textfield;
+  }
+  select{font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;font-weight:500;}
+  input:focus, select:focus{ outline:2px solid var(--amber);outline-offset:1px;border-color:var(--amber); }
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+
+  .hero{ display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 16px 6px; }
+  .stat{ background:var(--panel-2);border:1px solid var(--line);border-radius:9px; padding:12px 12px;text-align:center; }
+  .stat .k{font-size:11px;color:var(--ink-dim);margin-bottom:6px;font-weight:500;}
+  .stat .v{font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;font-weight:700;font-size:20px;color:var(--ink);}
+  .stat .v small{font-size:12px;font-weight:500;color:var(--ink-dim);}
+  .stat.accent .v{color:var(--amber-strong);}
+
+  .status-bar{
+    margin:12px 16px 0;padding:11px 13px;border-radius:8px;
+    font-size:13px;font-weight:700;display:flex;align-items:center;gap:9px;
+  }
+  .status-bar.ok{background:var(--ok-bg);color:var(--ok);}
+  .status-bar.bad{background:var(--bad-bg);color:var(--bad);}
+  .status-bar .ico{font-size:15px;}
+
+  .plates{ display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:16px; }
+  @media (max-width:400px){ .plates{grid-template-columns:1fr;} }
+  .plate{
+    background:var(--panel-3); border:1px solid var(--line-strong); border-radius:10px;
+    padding:10px 10px 12px; text-align:center;
+  }
+  .plate .plate-label{
+    font-size:11px; color:var(--ink-dim); font-weight:700; margin-bottom:8px;
+    font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;
+  }
+  .plate svg{ width:100%; height:auto; display:block; }
+  .plate .plate-caption{
+    margin-top:8px; font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif; font-size:12px;
+    color:var(--ink); font-weight:600; line-height:1.6;
+  }
+  .plate .plate-caption b{color:var(--amber-strong);}
+
+  table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  th,td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line);}
+  th{ font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;font-weight:500;font-size:10.5px; color:var(--ink-dim);background:var(--panel-2); }
+  td{font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;}
+  tr.recommended td{background:var(--ok-bg);color:var(--ok);font-weight:700;}
+  .badge{display:inline-block;padding:2px 7px;border-radius:20px;font-size:11px;font-weight:700;}
+  .badge.yes{background:var(--ok-bg);color:var(--ok);}
+  .badge.no{background:var(--bad-bg);color:var(--bad);}
+  .table-scroll{overflow-x:auto;}
+
+  footer{ text-align:center;color:var(--ink-dim);font-size:11px;line-height:1.7;margin-top:8px;padding:0 10px; }
+  footer .credit{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);}
+  footer .credit strong{color:var(--amber-strong);}
+  footer .credit a{color:var(--amber);text-decoration:none;font-weight:700;font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;}
+</style>
+<link rel="stylesheet" href="../css/motion.css">
+<script src="../js/motion.js" defer></script>
+<style id="hiilal-fonts">
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-0.woff2) format('woff2');unicode-range:U+1f1e6-1f1ff;}
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-1.woff2) format('woff2');unicode-range:U+200d, U+2620, U+26a7, U+fe0f, U+1f308, U+1f38c, U+1f3c1, U+1f3f3-1f3f4, U+1f6a9, U+e0062-e0063, U+e0065, U+e0067, U+e006c, U+e006e, U+e0073-e0074, U+e0077, U+e007f;}
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-2.woff2) format('woff2');unicode-range:U+23, U+2a, U+30-39, U+a9, U+ae, U+200d, U+203c, U+2049, U+20e3, U+2122, U+2139, U+2194-2199, U+21a9-21aa, U+23cf, U+23e9-23ef, U+23f8-23fa, U+24c2, U+25aa-25ab, U+25b6, U+25c0, U+25fb-25fe, U+2611, U+2622-2623, U+2626, U+262a, U+262e-262f, U+2638, U+2640, U+2642, U+2648-2653, U+2660, U+2663, U+2665-2666, U+2668, U+267b, U+267e-267f, U+2695, U+269b-269c, U+26a0, U+26a7, U+26aa-26ab, U+26ce, U+26d4, U+2705, U+2714, U+2716, U+271d, U+2721, U+2733-2734, U+2747, U+274c, U+274e, U+2753-2755, U+2757, U+2764, U+2795-2797, U+27a1, U+27b0, U+27bf, U+2934-2935, U+2b05-2b07, U+2b1b-2b1c, U+2b55, U+3030, U+303d, U+3297, U+3299, U+fe0f, U+1f170-1f171, U+1f17e-1f17f, U+1f18e, U+1f191-1f19a, U+1f201-1f202, U+1f21a, U+1f22f, U+1f232-1f23a, U+1f250-1f251, U+1f310, U+1f3a6, U+1f3b5-1f3b6, U+1f3bc, U+1f3e7, U+1f441, U+1f499-1f49c, U+1f49f-1f4a0, U+1f4ac-1f4ad, U+1f4b1-1f4b2, U+1f4b9, U+1f4db, U+1f4f2-1f4f6, U+1f500-1f507, U+1f515, U+1f518-1f524, U+1f52f-1f53d, U+1f549, U+1f54e, U+1f5a4, U+1f5e8, U+1f5ef, U+1f6ab, U+1f6ad-1f6b1, U+1f6b3, U+1f6b7-1f6bc, U+1f6be, U+1f6c2-1f6c5, U+1f6d0-1f6d1, U+1f6d7, U+1f6dc, U+1f7e0-1f7eb, U+1f7f0, U+1f90d-1f90e, U+1f9d1-1f9d2, U+1f9e1, U+1fa75-1fa77, U+1faaf;}
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-3.woff2) format('woff2');unicode-range:U+200d, U+231a-231b, U+2328, U+23f0-23f3, U+2602, U+260e, U+2692, U+2694, U+2696-2697, U+2699, U+26b0-26b1, U+26cf, U+26d1, U+26d3, U+2702, U+2709, U+270f, U+2712, U+fe0f, U+1f302, U+1f321, U+1f392-1f393, U+1f3a9, U+1f3bd, U+1f3ee, U+1f3f7, U+1f3fa, U+1f451-1f462, U+1f484, U+1f489-1f48a, U+1f48c-1f48e, U+1f4a1, U+1f4a3, U+1f4a5, U+1f4b0, U+1f4b3-1f4b8, U+1f4bb-1f4da, U+1f4dc-1f4f1, U+1f4ff, U+1f508-1f514, U+1f516-1f517, U+1f526-1f529, U+1f52c-1f52e, U+1f550-1f567, U+1f56f-1f570, U+1f576, U+1f587, U+1f58a-1f58d, U+1f5a5, U+1f5a8, U+1f5b1-1f5b2, U+1f5c2-1f5c4, U+1f5d1-1f5d3, U+1f5dc-1f5de, U+1f5e1, U+1f5f3, U+1f6aa, U+1f6ac, U+1f6bd, U+1f6bf, U+1f6c1, U+1f6cb, U+1f6cd-1f6cf, U+1f6d2, U+1f6e0-1f6e1, U+1f6f0, U+1f97b-1f97f, U+1f9af, U+1f9ba, U+1f9e2-1f9e6, U+1f9ea-1f9ec, U+1f9ee-1f9f4, U+1f9f7-1f9ff, U+1fa71-1fa74, U+1fa79-1fa7b, U+1fa86, U+1fa8e-1fa8f, U+1fa91-1fa93, U+1fa96, U+1fa99-1faa0, U+1faa2-1faa7, U+1faaa-1faae;}
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-4.woff2) format('woff2');unicode-range:U+265f, U+26bd-26be, U+26f3, U+26f8, U+fe0f, U+1f004, U+1f0cf, U+1f380-1f384, U+1f386-1f38b, U+1f38d-1f391, U+1f396-1f397, U+1f399-1f39b, U+1f39e-1f39f, U+1f3a3-1f3a5, U+1f3a7-1f3a9, U+1f3ab-1f3b4, U+1f3b7-1f3bb, U+1f3bd-1f3c0, U+1f3c5-1f3c6, U+1f3c8-1f3c9, U+1f3cf-1f3d3, U+1f3f8-1f3f9, U+1f47e, U+1f4e2, U+1f4f7-1f4fd, U+1f52b, U+1f579, U+1f58c-1f58d, U+1f5bc, U+1f6f7, U+1f6f9, U+1f6fc, U+1f93f, U+1f941, U+1f945, U+1f947-1f94f, U+1f9e7-1f9e9, U+1f9f5-1f9f6, U+1fa70-1fa71, U+1fa80-1fa81, U+1fa83-1fa85, U+1fa87-1fa8a, U+1fa94-1fa95, U+1fa97-1fa98, U+1faa1, U+1faa9, U+1fadf;}
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-5.woff2) format('woff2');unicode-range:U+2693, U+26e9-26ea, U+26f1-26f2, U+26f4-26f5, U+26fa, U+26fd, U+2708, U+fe0f, U+1f301, U+1f303, U+1f306-1f307, U+1f309, U+1f310, U+1f3a0-1f3a2, U+1f3aa, U+1f3cd-1f3ce, U+1f3d5, U+1f3d7-1f3db, U+1f3df-1f3e6, U+1f3e8-1f3ed, U+1f3ef-1f3f0, U+1f488, U+1f492, U+1f4ba, U+1f54b-1f54d, U+1f5fa-1f5ff, U+1f680-1f6a2, U+1f6a4-1f6a8, U+1f6b2, U+1f6d1, U+1f6d5-1f6d6, U+1f6dd-1f6df, U+1f6e2-1f6e5, U+1f6e9, U+1f6eb-1f6ec, U+1f6f3-1f6f6, U+1f6f8, U+1f6fa-1f6fb, U+1f9bc-1f9bd, U+1f9ed, U+1f9f3, U+1fa7c;}
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-6.woff2) format('woff2');unicode-range:U+200d, U+2615, U+fe0f, U+1f32d-1f330, U+1f336, U+1f33d, U+1f344-1f37f, U+1f382, U+1f52a, U+1f7e9, U+1f7eb, U+1f942-1f944, U+1f950-1f96f, U+1f99e, U+1f9aa, U+1f9c0-1f9cb, U+1fad0-1fadc;}
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-7.woff2) format('woff2');unicode-range:U+200d, U+2600-2601, U+2603-2604, U+2614, U+2618, U+26a1, U+26c4-26c5, U+26c8, U+26f0, U+2728, U+2744, U+2b1b, U+2b50, U+fe0f, U+1f300, U+1f304-1f305, U+1f308, U+1f30a-1f30f, U+1f311-1f321, U+1f324-1f32c, U+1f331-1f335, U+1f337-1f33c, U+1f33e-1f344, U+1f3d4, U+1f3d6, U+1f3dc-1f3de, U+1f3f5, U+1f400-1f43f, U+1f490, U+1f4a7, U+1f4ae, U+1f525, U+1f54a, U+1f573, U+1f577-1f578, U+1f648-1f64a, U+1f6d8, U+1f940, U+1f980-1f9ae, U+1f9ba, U+1fa90, U+1faa8, U+1fab0-1fabf, U+1facd-1facf, U+1fae7;}
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-8.woff2) format('woff2');unicode-range:U+200d, U+2640, U+2642, U+2695-2696, U+26f7, U+26f9, U+2708, U+2764, U+27a1, U+fe0f, U+1f33e, U+1f373, U+1f37c, U+1f384-1f385, U+1f393, U+1f3a4, U+1f3a8, U+1f3c2-1f3c4, U+1f3c7, U+1f3ca-1f3cc, U+1f3eb, U+1f3ed, U+1f3fb-1f3ff, U+1f430, U+1f466-1f469, U+1f46b-1f478, U+1f47c, U+1f481-1f483, U+1f486-1f487, U+1f48b, U+1f48f, U+1f491, U+1f4bb-1f4bc, U+1f527, U+1f52c, U+1f574-1f575, U+1f57a, U+1f645-1f647, U+1f64b, U+1f64d-1f64e, U+1f680, U+1f692, U+1f6a3, U+1f6b4-1f6b6, U+1f6c0, U+1f6cc, U+1f91d, U+1f926, U+1f930-1f931, U+1f934-1f93a, U+1f93c-1f93e, U+1f977, U+1f9af-1f9b3, U+1f9b8-1f9b9, U+1f9bc-1f9bd, U+1f9cc-1f9cf, U+1f9d1-1f9df, U+1fa70, U+1fa82, U+1fac3-1fac5, U+1fac8, U+1faef;}
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-9.woff2) format('woff2');unicode-range:U+200d, U+2194-2195, U+2603, U+261d, U+2620, U+2639-263a, U+2665, U+26a1, U+26c4, U+270a-270d, U+2728, U+2763-2764, U+2b50, U+fe0f, U+1f31a-1f31f, U+1f32b, U+1f389-1f38a, U+1f3fb-1f3ff, U+1f440-1f450, U+1f463-1f465, U+1f479-1f47b, U+1f47d-1f480, U+1f485, U+1f48b-1f48c, U+1f493-1f49f, U+1f4a2, U+1f4a4-1f4a6, U+1f4a8-1f4ab, U+1f4af, U+1f525, U+1f573, U+1f590, U+1f595-1f596, U+1f5a4, U+1f5e3, U+1f600-1f644, U+1f648-1f64a, U+1f64c, U+1f64f, U+1f90c-1f925, U+1f927-1f92f, U+1f932-1f933, U+1f970-1f976, U+1f978-1f97a, U+1f9a0, U+1f9b4-1f9b7, U+1f9bb, U+1f9be-1f9bf, U+1f9d0, U+1f9e0-1f9e1, U+1fa75-1fa79, U+1fac0-1fac2, U+1fac6, U+1fae0-1fae6, U+1fae8-1faea, U+1faef-1fafa;}
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-10.woff2) format('woff2');unicode-range:U+1f6d9, U+1fa8b-1fa8d, U+1facc, U+1fadd, U+1faeb;}
+@font-face{font-family:'Amiri';font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/amiri-400.woff2) format('woff2')}
+@font-face{font-family:'Amiri';font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/amiri-700.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-weight:400 700;font-style:normal;font-display:swap;src:url(../fonts/lora.woff2) format('woff2')}
+:root{--font-display:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;--font-body:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif}
+html body,html body *{font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif !important}
+html body{font-weight:500}
+</style>
+<style>
+  .crow{border:1px solid var(--line);border-radius:9px;padding:10px 10px 2px;margin-bottom:10px;background:var(--panel-2)}
+  .crow .cn{font-size:12px;font-weight:700;color:var(--amber-strong);margin-bottom:6px}
+  .hint-box{font-size:12px;color:var(--ink-dim);line-height:1.7;margin-top:8px}
+  .steps-title{font-weight:700;font-size:13px;margin-bottom:8px}
+  .sumline{background:var(--panel-3);border:1px solid var(--line-strong);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.9;word-break:break-word}
+  .note{font-size:12px;color:var(--ink-dim);line-height:1.7;margin-top:10px}
+  td:first-child{text-align:right}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a href="../tools/distribution.html" class="back-link">← أدوات التوزيع</a>
+
+  <header>
+    <div class="eyebrow"><span class="dot"></span>LECTURES 7-8 · PANEL SCHEDULE</div>
+    <h1>جدول اللوحة الفرعية الكامل</h1>
+    <p class="sub">دوائر الإنارة والبرايز والتكييف والسخانات، القاطع العمومي والكابل والاتزان</p>
+  </header>
+
+  <div class="card">
+    <div class="card-head">المدخلات<span class="tag">INPUT</span></div>
+    <div class="card-body">
+      <div class="field" id="w_ph">
+        <label>تغذية اللوحة</label>
+        <select id="ph"><option value="3">3 فاز 380 فولت</option><option value="1">فاز واحد 220 فولت</option></select>
+      </div>
+      <div class="field" id="w_nl">
+        <label>الإنارة: عدد الدوائر</label>
+        <input type="number" id="nl" value="6" step="1" inputmode="decimal">
+      </div>
+      <div class="field" id="w_vl">
+        <label>الإنارة: حمل الدائرة (VA)</label>
+        <input type="number" id="vl" value="1200" step="any" inputmode="decimal">
+      </div>
+      <div class="field" id="w_dl">
+        <label>الإنارة: Demand Factor</label>
+        <input type="number" id="dl" value="1" step="any" inputmode="decimal">
+      </div>
+      <div class="field" id="w_pl">
+        <label>الإنارة: Power Factor</label>
+        <input type="number" id="pl" value="0.9" step="any" inputmode="decimal">
+      </div>
+      <div class="field" id="w_ns">
+        <label>البرايز: عدد الدوائر</label>
+        <input type="number" id="ns" value="8" step="1" inputmode="decimal">
+      </div>
+      <div class="field" id="w_vs">
+        <label>البرايز: حمل الدائرة (VA)</label>
+        <input type="number" id="vs" value="2000" step="any" inputmode="decimal">
+      </div>
+      <div class="field" id="w_ds">
+        <label>البرايز: Demand Factor</label>
+        <input type="number" id="ds" value="0.7" step="any" inputmode="decimal">
+      </div>
+      <div class="field" id="w_ps">
+        <label>البرايز: Power Factor</label>
+        <input type="number" id="ps" value="0.8" step="any" inputmode="decimal">
+      </div>
+      <div class="field" id="w_na">
+        <label>التكييف: عدد الدوائر</label>
+        <input type="number" id="na" value="4" step="1" inputmode="decimal">
+      </div>
+      <div class="field" id="w_va">
+        <label>التكييف: حمل الدائرة (VA)</label>
+        <input type="number" id="va" value="3000" step="any" inputmode="decimal">
+      </div>
+      <div class="field" id="w_da">
+        <label>التكييف: Demand Factor</label>
+        <input type="number" id="da" value="1" step="any" inputmode="decimal">
+      </div>
+      <div class="field" id="w_pa">
+        <label>التكييف: Power Factor</label>
+        <input type="number" id="pa" value="0.8" step="any" inputmode="decimal">
+      </div>
+      <div class="field" id="w_ne">
+        <label>سخانات المياه: عدد الدوائر</label>
+        <input type="number" id="ne" value="2" step="1" inputmode="decimal">
+      </div>
+      <div class="field" id="w_ve">
+        <label>سخانات المياه: حمل الدائرة (VA)</label>
+        <input type="number" id="ve" value="3000" step="any" inputmode="decimal">
+      </div>
+      <div class="field" id="w_de">
+        <label>سخانات المياه: Demand Factor</label>
+        <input type="number" id="de" value="1" step="any" inputmode="decimal">
+      </div>
+      <div class="field" id="w_pe">
+        <label>سخانات المياه: Power Factor</label>
+        <input type="number" id="pe" value="1" step="any" inputmode="decimal">
+      </div>
+      <div class="field" id="w_sp">
+        <label>Spare % من عدد الدوائر <span class="hint">— المحاضرة 7: 20%</span></label>
+        <input type="number" id="sp" value="20" step="any" inputmode="decimal">
+      </div>
+      <div class="field" id="w_sq">
+        <label>Space % من عدد الدوائر <span class="hint">— المحاضرة 7: 10%</span></label>
+        <input type="number" id="sq" value="10" step="any" inputmode="decimal">
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card" id="resCard">
+    <div class="card-head">النتيجة<span class="tag">RESULT</span></div>
+    <div class="hero" style="flex-wrap:wrap"><div class="stat"><div class="k">عدد المواضع</div><div class="v mo-counted" id="rN">—</div></div><div class="stat accent"><div class="k">حجم اللوحة</div><div class="v mo-counted" id="rW">—</div></div><div class="stat"><div class="k">القاطع العمومي</div><div class="v mo-counted" id="rM">—</div></div><div class="stat accent"><div class="k">عدم الاتزان</div><div class="v mo-counted" id="rU">—</div></div></div>
+    <div class="status-bar ok" id="status"><span class="ico">✔</span><span id="statusTxt"></span></div>
+    <div class="card-body">
+      <div class="table-scroll"><table><thead><tr><th>البند</th><th>الحساب</th><th>القيمة</th></tr></thead><tbody id="steps"></tbody></table></div>
+      <div class="note" id="stdNote"></div>
+    </div>
+  </div>
+
+  <footer>
+    المصدر: المحاضرتين 7 و8 (م. محمد إمام): I = S ÷ 220 لدائرة فاز واحد، I = S ÷ (√3 × 380) للـ3 فاز، القاطع = I × 1.25 لأقرب قياسي، السلك = القاطع ÷ 0.8 (اخترنا من جدول BS 7671 طريقة C الموجود بالموقع، والمحاضرة بتقول السويدي)، Spare 20% وSpace 10% من عدد الدوائر، أحجام اللوحات 6 إلى 42 وحد 36 دائرة، النيوترال نصف الفاز من 16 مم² والأرضي من 35 مم²، الاتزان لا يتعدى 5%. جدول الدوائر الاسترشادي (إنارة 16، برايز 20 أو 25، تكييف 25 أو 32، سخان 25) مبني على الخبرة (مش كود) وبيظهر جنب الحساب. الـDemand Factor والـPF قيم افتراضية من المدى المكتوب في المحاضرة وتقدر تغيّرها: إنارة 0.8 إلى 1، برايز 0.5 إلى 0.7 سكني و0.8 إداري و0.9 مستشفيات وبنوك و1 طوارئ، تكييف 1 إلى 0.5 حسب المشروع. خانة DF لسخانات المياه مكتوبة في المصدر 0.1 إلى 0.5 وفيها احتمال خطأ مطبعي عن 1 إلى 0.5، فالقيمة الافتراضية 1 (الأمان) وراجعها. الدوائر الأخرى تتحسب بدراسة منفصلة.
+    <div class="credit">
+      © 2026 <strong>هلال شليل</strong> — </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id)};
+  function f1(x){return (Math.round(x*10)/10).toString().replace(/\.0$/,'')}
+  // lengths: show cm first with mm small beside it, e.g. cm(176.2) -> "17.6 سم <small>(176.2 مم)</small>"
+  function cm(mm){return f1(mm/10)+' سم <small>('+f1(mm)+' مم)</small>'}
+  // only verified values from the cited source go in tables here; never fill a gap with an estimate
+  var TBL={};
+  function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td>'+calc+'</td><td>'+val+'</td>';$('steps').appendChild(tr)}
+  var CB=[10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 400, 630, 800, 1000, 1250, 1600, 2000, 2500, 3200, 4000, 5000, 6300],CAB=[[1.5, 19.5, 17.5], [2.5, 27, 24], [4, 36, 32], [6, 46, 41], [10, 63, 57], [16, 85, 76], [25, 112, 96], [35, 138, 119], [50, 168, 144], [70, 213, 184], [95, 258, 223], [120, 299, 259], [150, 344, 299], [185, 392, 341], [240, 461, 403]],OD={"4": 6.5, "6": 7.0, "10": 7.7, "16": 8.7, "25": 10.0, "35": 11.1, "50": 12.6, "70": 14.4, "95": 16.1, "120": 17.7, "150": 19.7, "185": 21.8, "240": 24.6};
+  function nextCB(i){for(var k=0;k<CB.length;k++)if(CB[k]>=i-1e-9)return CB[k];return null}
+  function cab(i,ph){for(var k=0;k<CAB.length;k++)if(CAB[k][ph==='3'?2:1]>=i-1e-9)return CAB[k];return null}
+  var T=[['l','الإنارة','16 (استرشادي)','3×3','20'],['s','البرايز','20 أو 25','3×3 أو 3×4','20 أو 25'],['a','التكييف','25 أو 32','3×4 أو 3×6','25 أو 32'],['e','سخانات المياه','25','3×4','25']],WAYS=[6,12,18,24,30,36,42];
+  function calc(){
+    $('steps').innerHTML='';['rN','rW','rM','rU'].forEach(function(k){$(k).textContent='—'});
+    function bad(t){$('status').className='status-bar bad';$('statusTxt').textContent=t}
+    function R(x){return f1(Math.round(x*100)/100)}
+    var ph=$('ph').value,sp=+$('sp').value||0,sq=+$('sq').value||0,N=0,Sd=0,Sc=0,P=0,list=[],okf=1;
+    T.forEach(function(t){var k=t[0],n=Math.max(0,Math.round(+$('n'+k).value||0)),v=+$('v'+k).value||0,d=+$('d'+k).value,pf=+$('p'+k).value;
+      if(n===0)return;if(!(v>0&&d>0&&d<=1&&pf>0&&pf<=1)){bad('راجع '+t[1]+': الحمل أكبر من صفر وDF وPF بين 0 و1.');okf=0;return}
+      var i=v/220,is=i*1.25,cb=nextCB(is),ic=cb?cb/0.8:null,c=ic?cab(ic,'1'):null;
+      addStep(t[1]+' ('+n+' دائرة)','I = '+v+' ÷ 220 = '+R(i)+' A، ×1.25 = '+R(is)+' A، قاطع '+(cb||'؟')+' A، سلك ≥ '+(ic?R(ic):'؟')+' A (÷0.8) ← '+(c?c[0]+' مم² (BS 7671 طريقة C)':'أكبر من الجدول')+'. الجدول الاسترشادي للمحاضرة: قاطع '+t[2]+'، سلك '+t[3]+'، ماسورة '+t[4],cb?cb+' A':'—');
+      N+=n;Sc+=n*v;Sd+=n*v*d;P+=n*v*d*pf;for(var q=0;q<n;q++)list.push(v*d)});
+    if(!okf)return;if(!N)return bad('دخّل دوائر على الأقل.');
+    var spare=Math.ceil(N*sp/100),space=Math.ceil(N*sq/100),tot=N+spare+space,np=Math.ceil(tot/36),per=Math.ceil(tot/np),way=null;WAYS.forEach(function(w){if(way===null&&w>=per)way=w});
+    addStep('عدد الدوائر','الدوائر + Spare + Space = '+N+' + '+spare+' + '+space,tot+' موضع');
+    addStep('حجم اللوحة','أقرب Standard (6 12 18 24 30 36 42)، وحد 36 دائرة للوحة (المحاضرة 7)',np>1?np+' لوحات × '+way:way+' موضع');
+    var pfo=Sd>0?P/Sd:1;
+    addStep('الحمل','المتصل '+R(Sc/1000)+' kVA، بعد Demand Factor '+R(Sd/1000)+' kVA، PF مرجح '+R(pfo),R(Sd/1000)+' kVA');
+    var I=ph==='1'?Sd/220:Sd/(Math.sqrt(3)*380),Is=I*1.25,mc=nextCB(Is),mi=mc?mc/0.8:null,mcab=mi?cab(mi,ph):null;
+    addStep('تيار اللوحة',ph==='1'?'I = S ÷ 220':'I = S ÷ (√3 × 380)',R(I)+' A');
+    addStep('القاطع العمومي','I × 1.25 = '+R(Is)+' A ثم أقرب قاطع قياسي',mc?mc+' A':'أكبر من القائمة');
+    var cs='—',nz='—',ez='—';
+    if(mcab){cs=mcab[0];var STD=[1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240];function nx(x){for(var j=0;j<STD.length;j++)if(STD[j]>=x-1e-9)return STD[j];return x}
+      addStep('كابل التغذية (BS 7671 طريقة C، مش جداول السويدي)','تيار الكابل = قاطع ÷ 0.8 = '+R(mi)+' A',cs+' مم²');
+      nz=cs>=16?nx(cs/2):cs;ez=cs>=35?nx(cs/2):cs;addStep('النيوترال والأرضي','نيوترال نصف الفاز من 16 مم²، أرضي نصف الفاز من 35 مم² (المحاضرة 8)',nz+' / '+ez+' مم²')}
+    else addStep('كابل التغذية','التيار أكبر من جدول الكابل الأحادي في الأداة، استخدم كابلات متوازية (أداة كابلات الأحمال الكبيرة)','—');
+    var un=0;
+    if(ph==='3'){var L=list.sort(function(a,b){return b-a}),Q=[0,0,0];L.forEach(function(x){var k=Q[1]<Q[0]?1:0;if(Q[2]<Q[k])k=2;Q[k]+=x});var av=Sd/3;un=av>0?(Math.max.apply(null,Q)-av)/av*100:0;
+      addStep('الاتزان (المحاضرة 8: لا يتعدى 5%)','توزيع الدوائر من الأكبر للأصغر على الفاز الأقل: L1 '+f1(Math.round(Q[0]))+' / L2 '+f1(Math.round(Q[1]))+' / L3 '+f1(Math.round(Q[2]))+' VA. عدم الاتزان = (أكبر فرق عن المتوسط ÷ المتوسط) × 100',R(un)+'%')}
+    $('rN').textContent=String(tot);$('rW').textContent=np>1?np+' × '+way:String(way);$('rM').textContent=mc?mc+' A':'—';$('rU').textContent=ph==='3'?R(un)+'%':'—';
+    $('status').className='status-bar '+(un>5?'bad':'ok');$('statusTxt').textContent='لوحة '+(np>1?np+' × ':'')+way+' موضع، '+R(Sd/1000)+' kVA بعد الطلب، قاطع عمومي '+(mc||'—')+' A، كابل '+cs+' مم²، نيوترال/أرضي '+nz+'/'+ez+'.'+(un>5?' عدم الاتزان أكبر من 5%: أعد توزيع الدوائر.':'');
+  }
+  ['ph','nl','vl','dl','pl','ns','vs','ds','ps','na','va','da','pa','ne','ve','de','pe','sp','sq'].forEach(function(i){$(i).addEventListener('input',calc)});
+  calc();
+})();
+</script>
+</body>
+</html>

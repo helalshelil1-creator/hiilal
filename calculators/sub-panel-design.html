@@ -210,12 +210,12 @@ html body{font-weight:500}
         <input type="text" id="ls" value="2200, 1500, 1500, 1100, 1100, 800, 800, 600, 600, 3000, 3000, 2200" inputmode="decimal">
       </div>
       <div class="field" id="w_sp">
-        <label>نسبة الدوائر الاحتياطي (Spare) % <span class="hint">— المحاضرة ما حددتش نسبة: القيمة اختيارك</span></label>
-        <input type="number" id="sp" value="0" step="any" inputmode="decimal">
+        <label>Spare % من عدد الدوائر <span class="hint">— المحاضرة 7: 20%</span></label>
+        <input type="number" id="sp" value="20" step="any" inputmode="decimal">
       </div>
       <div class="field" id="w_sq">
-        <label>أماكن فاضية (Space Only) <span class="hint">— CBs مش مركبة لتركيب مستقبلي</span></label>
-        <input type="number" id="sq" value="0" step="1" inputmode="decimal">
+        <label>Space % من عدد الدوائر <span class="hint">— المحاضرة 7: 10%</span></label>
+        <input type="number" id="sq" value="10" step="any" inputmode="decimal">
       </div>
       <div class="field" id="w_ph">
         <label>التغذية</label>
@@ -236,7 +236,7 @@ html body{font-weight:500}
   </div>
 
   <footer>
-    المصدر: المحاضرة 7 (بند 5-1، قواعد عامة في تصميم اللوحات الفرعية): أقصى 36 دائرة في اللوحة الواحدة، تركيب CBs إضافية Spare ومساحة فاضية Space Only، اللوحة تغذى بكابل 3 فاز ما لم يكن الحمل أقل من 10 kVA، وتوزيع الأحمال على الفازات الثلاثة بتماثل. أحجام اللوحات القياسية (6 إلى 42 موضع) من ملخص MEP. نسبة الاحتياطي ما حددتها المحاضرة فهي اختيارك. معيار عدم الاتزان (أكبر فاز − المتوسط) ÷ المتوسط معيار الأداة مش من الكود. توزيع الأحمال بخوارزمية أكبر حمل أولا على الفاز الأقل حملا. قواعد الإنارة والتكييف والطوارئ والمباني الكبيرة الواردة في البند 5-1 مكتوبة كملاحظات: تقسيم لوحات الإنارة والقوى والتكييف، ولوحات الطوارئ منفصلة.
+    المصدر: المحاضرة 7 (بند 5-1، قواعد عامة في تصميم اللوحات الفرعية): أقصى 36 دائرة في اللوحة الواحدة، Spare 20% وSpace 10%، اللوحة تغذى بكابل 3 فاز ما لم يكن الحمل أقل من 10 kVA، وتوزيع الأحمال على الفازات الثلاثة بتماثل. أحجام اللوحات القياسية (6 إلى 42 موضع) من ملخص MEP. Spare 20% وSpace 10% من عدد الدوائر (المحاضرة 7، خطوة 7). معيار عدم الاتزان (أكبر فاز − المتوسط) ÷ المتوسط معيار الأداة مش من الكود. توزيع الأحمال بخوارزمية أكبر حمل أولا على الفاز الأقل حملا. قواعد الإنارة والتكييف والطوارئ والمباني الكبيرة الواردة في البند 5-1 مكتوبة كملاحظات: تقسيم لوحات الإنارة والقوى والتكييف، ولوحات الطوارئ منفصلة.
     <div class="credit">
       © 2026 <strong>هلال شليل</strong> — </div>
   </footer>
@@ -256,10 +256,10 @@ html body{font-weight:500}
   function calc(){
     $('steps').innerHTML='';['rN','rP','rU','rS'].forEach(function(k){$(k).textContent='—'});
     function bad(t){$('status').className='status-bar bad';$('statusTxt').textContent=t}
-    var L=($('ls').value.match(/[0-9]+(\.[0-9]+)?/g)||[]).map(Number).filter(function(x){return x>0}),sp=+$('sp').value||0,sq=Math.max(0,Math.round(+$('sq').value||0)),ph=$('ph').value;
+    var L=($('ls').value.match(/[0-9]+(\.[0-9]+)?/g)||[]).map(Number).filter(function(x){return x>0}),sp=+$('sp').value||0,sq=Math.max(0,+$('sq').value||0),ph=$('ph').value;
     if(!L.length)return bad('دخّل حمل دائرة واحدة على الأقل (VA).');
-    var n=L.length,spare=Math.ceil(n*sp/100),tot=n+spare+sq,tv=L.reduce(function(a,b){return a+b},0);
-    addStep('الدوائر','عدد الدوائر + الاحتياطي + الأماكن الفاضية = '+n+' + '+spare+' + '+sq,tot+' موضع');
+    var n=L.length,spare=Math.ceil(n*sp/100),space=Math.ceil(n*sq/100),tot=n+spare+space,tv=L.reduce(function(a,b){return a+b},0);
+    addStep('الدوائر','عدد الدوائر + الاحتياطي + الأماكن الفاضية = '+n+' + '+spare+' + '+space,tot+' موضع');
     addStep('الحمل الكلي','مجموع الأحمال',f1(Math.round(tv))+' VA = '+f1(Math.round(tv/10)/100)+' kVA');
     var np=Math.ceil(tot/36),per=Math.ceil(tot/np),way=null;WAYS.forEach(function(w){if(way===null&&w>=per)way=w});
     addStep('حد عدد الدوائر','لا يزيد عدد الدوائر الفرعية في اللوحة الواحدة عن 36 دائرة (المحاضرة 7)'+(np>1?'، فنقسم على '+np+' لوحات':''),np+' لوحة × '+per+' موضع');
