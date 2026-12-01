@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script>(function(){try{var k="hilal_visit_theme",n=performance.getEntriesByType("navigation")[0],ok=false;if(n&&n.type!=="reload"&&document.referrer&&new URL(document.referrer).origin===location.origin)ok=true;if(!ok)sessionStorage.removeItem(k);window.__hilalTheme=sessionStorage.getItem(k)||"dark"}catch(e){window.__hilalTheme="dark"}if(window.__hilalTheme==="dark")document.documentElement.setAttribute("data-theme","dark")})()</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة الحمل بالكود السعودي | Eng. Helal Shelil</title>
+<link rel="icon" type="image/png" href="../images/logo.png">
+
+
+
+<style>
+  :root{
+    --bg: #EDE7DA;
+    --bg-grid: #E3DCC9;
+    --panel: #FFFFFF;
+    --panel-2: #F6F1E6;
+    --panel-3: #EFE9DA;
+    --ink: #1B2430;
+    --ink-dim: #5B6472;
+    --line: #D8D0BC;
+    --line-strong:#C2B89E;
+    --amber: #B4720A;
+    --amber-strong:#8A5808;
+    --amber-soft:#F3E3C4;
+    --ok: #1B7A43;
+    --ok-bg:#E3F3E8;
+    --bad: #B23A2E;
+    --bad-bg:#FBE7E4;
+    --shadow: 0 1px 2px rgba(27,36,48,.06);
+    --shadow-lg: 0 6px 20px rgba(27,36,48,.10);
+    --body-plastic:#3A3F46;
+    --body-plastic-2:#4A5058;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0D1117; --bg-grid:#131B24; --panel:#161F2B; --panel-2:#1B2530; --panel-3:#202B38;
+      --ink:#EDEFF2; --ink-dim:#9AA5B1; --line:#2A3543; --line-strong:#3A4759;
+      --amber:#F0A93B; --amber-strong:#F7C066; --amber-soft:#3A2E14;
+      --ok:#3ECB78; --ok-bg:#123322; --bad:#FF6B5E; --bad-bg:#3A1A18;
+      --shadow: 0 1px 2px rgba(0,0,0,.4); --shadow-lg:0 10px 30px rgba(0,0,0,.45);
+      --body-plastic:#20242B; --body-plastic-2:#2C3239;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0D1117; --bg-grid:#131B24; --panel:#161F2B; --panel-2:#1B2530; --panel-3:#202B38;
+    --ink:#EDEFF2; --ink-dim:#9AA5B1; --line:#2A3543; --line-strong:#3A4759;
+    --amber:#F0A93B; --amber-strong:#F7C066; --amber-soft:#3A2E14;
+    --ok:#3ECB78; --ok-bg:#123322; --bad:#FF6B5E; --bad-bg:#3A1A18;
+    --shadow: 0 1px 2px rgba(0,0,0,.4); --shadow-lg:0 10px 30px rgba(0,0,0,.45);
+    --body-plastic:#20242B; --body-plastic-2:#2C3239;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      linear-gradient(var(--bg-grid) 1px, transparent 1px) 0 0/100% 28px,
+      linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px) 0 0/28px 100%,
+      var(--bg);
+    color:var(--ink);
+    font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;
+    min-height:100vh;
+    padding:18px 14px 60px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:640px;margin:0 auto;}
+
+  .back-link{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:9px 16px;margin-bottom:14px;
+    background:var(--panel);border:1px solid var(--line);
+    border-radius:9px;color:var(--ink);
+    text-decoration:none;font-weight:700;font-size:13px;
+    box-shadow:var(--shadow);
+  }
+  .back-link:hover{background:var(--panel-2);border-color:var(--amber);color:var(--amber-strong);}
+
+  header{margin-bottom:18px;}
+  .eyebrow{
+    display:flex;align-items:center;gap:8px;
+    font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;
+    font-size:12px;color:var(--amber);
+    letter-spacing:.02em;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px color-mix(in srgb, var(--amber) 25%, transparent);}
+  h1{ font-size:26px;font-weight:900;margin:6px 0 2px;line-height:1.25; }
+  .sub{color:var(--ink-dim);font-size:13.5px;line-height:1.6;max-width:52ch;}
+
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    box-shadow:var(--shadow); margin-bottom:14px; overflow:hidden;
+  }
+  .card-head{
+    padding:12px 16px;border-bottom:1px solid var(--line);
+    font-weight:700;font-size:14px;
+    display:flex;align-items:center;justify-content:space-between;
+    background:var(--panel-2);
+  }
+  .card-head span.tag{ font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;font-size:11px;color:var(--ink-dim);font-weight:500; }
+  .card-body{padding:14px 16px 16px;}
+
+  .field{margin-bottom:13px;}
+  .field:last-child{margin-bottom:0;}
+  label{ display:block;font-size:12.5px;color:var(--ink-dim);margin-bottom:5px;font-weight:500; }
+  label .hint{font-size:11px;opacity:.75;}
+  input[type=number], select{
+    width:100%; background:var(--bg); border:1px solid var(--line); color:var(--ink);
+    border-radius:7px; padding:10px 11px; font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;
+    font-size:14.5px; font-weight:500; -moz-appearance:textfield;
+  }
+  select{font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;font-weight:500;}
+  input:focus, select:focus{ outline:2px solid var(--amber);outline-offset:1px;border-color:var(--amber); }
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+
+  .hero{ display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 16px 6px; }
+  .stat{ background:var(--panel-2);border:1px solid var(--line);border-radius:9px; padding:12px 12px;text-align:center; }
+  .stat .k{font-size:11px;color:var(--ink-dim);margin-bottom:6px;font-weight:500;}
+  .stat .v{font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;font-weight:700;font-size:20px;color:var(--ink);}
+  .stat .v small{font-size:12px;font-weight:500;color:var(--ink-dim);}
+  .stat.accent .v{color:var(--amber-strong);}
+
+  .status-bar{
+    margin:12px 16px 0;padding:11px 13px;border-radius:8px;
+    font-size:13px;font-weight:700;display:flex;align-items:center;gap:9px;
+  }
+  .status-bar.ok{background:var(--ok-bg);color:var(--ok);}
+  .status-bar.bad{background:var(--bad-bg);color:var(--bad);}
+  .status-bar .ico{font-size:15px;}
+
+  .plates{ display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:16px; }
+  @media (max-width:400px){ .plates{grid-template-columns:1fr;} }
+  .plate{
+    background:var(--panel-3); border:1px solid var(--line-strong); border-radius:10px;
+    padding:10px 10px 12px; text-align:center;
+  }
+  .plate .plate-label{
+    font-size:11px; color:var(--ink-dim); font-weight:700; margin-bottom:8px;
+    font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;
+  }
+  .plate svg{ width:100%; height:auto; display:block; }
+  .plate .plate-caption{
+    margin-top:8px; font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif; font-size:12px;
+    color:var(--ink); font-weight:600; line-height:1.6;
+  }
+  .plate .plate-caption b{color:var(--amber-strong);}
+
+  table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  th,td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line);}
+  th{ font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;font-weight:500;font-size:10.5px; color:var(--ink-dim);background:var(--panel-2); }
+  td{font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;}
+  tr.recommended td{background:var(--ok-bg);color:var(--ok);font-weight:700;}
+  .badge{display:inline-block;padding:2px 7px;border-radius:20px;font-size:11px;font-weight:700;}
+  .badge.yes{background:var(--ok-bg);color:var(--ok);}
+  .badge.no{background:var(--bad-bg);color:var(--bad);}
+  .table-scroll{overflow-x:auto;}
+
+  footer{ text-align:center;color:var(--ink-dim);font-size:11px;line-height:1.7;margin-top:8px;padding:0 10px; }
+  footer .credit{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);}
+  footer .credit strong{color:var(--amber-strong);}
+  footer .credit a{color:var(--amber);text-decoration:none;font-weight:700;font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;}
+</style>
+<link rel="stylesheet" href="../css/motion.css">
+<script src="../js/motion.js" defer></script>
+<style id="hiilal-fonts">
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-0.woff2) format('woff2');unicode-range:U+1f1e6-1f1ff;}
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-1.woff2) format('woff2');unicode-range:U+200d, U+2620, U+26a7, U+fe0f, U+1f308, U+1f38c, U+1f3c1, U+1f3f3-1f3f4, U+1f6a9, U+e0062-e0063, U+e0065, U+e0067, U+e006c, U+e006e, U+e0073-e0074, U+e0077, U+e007f;}
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-2.woff2) format('woff2');unicode-range:U+23, U+2a, U+30-39, U+a9, U+ae, U+200d, U+203c, U+2049, U+20e3, U+2122, U+2139, U+2194-2199, U+21a9-21aa, U+23cf, U+23e9-23ef, U+23f8-23fa, U+24c2, U+25aa-25ab, U+25b6, U+25c0, U+25fb-25fe, U+2611, U+2622-2623, U+2626, U+262a, U+262e-262f, U+2638, U+2640, U+2642, U+2648-2653, U+2660, U+2663, U+2665-2666, U+2668, U+267b, U+267e-267f, U+2695, U+269b-269c, U+26a0, U+26a7, U+26aa-26ab, U+26ce, U+26d4, U+2705, U+2714, U+2716, U+271d, U+2721, U+2733-2734, U+2747, U+274c, U+274e, U+2753-2755, U+2757, U+2764, U+2795-2797, U+27a1, U+27b0, U+27bf, U+2934-2935, U+2b05-2b07, U+2b1b-2b1c, U+2b55, U+3030, U+303d, U+3297, U+3299, U+fe0f, U+1f170-1f171, U+1f17e-1f17f, U+1f18e, U+1f191-1f19a, U+1f201-1f202, U+1f21a, U+1f22f, U+1f232-1f23a, U+1f250-1f251, U+1f310, U+1f3a6, U+1f3b5-1f3b6, U+1f3bc, U+1f3e7, U+1f441, U+1f499-1f49c, U+1f49f-1f4a0, U+1f4ac-1f4ad, U+1f4b1-1f4b2, U+1f4b9, U+1f4db, U+1f4f2-1f4f6, U+1f500-1f507, U+1f515, U+1f518-1f524, U+1f52f-1f53d, U+1f549, U+1f54e, U+1f5a4, U+1f5e8, U+1f5ef, U+1f6ab, U+1f6ad-1f6b1, U+1f6b3, U+1f6b7-1f6bc, U+1f6be, U+1f6c2-1f6c5, U+1f6d0-1f6d1, U+1f6d7, U+1f6dc, U+1f7e0-1f7eb, U+1f7f0, U+1f90d-1f90e, U+1f9d1-1f9d2, U+1f9e1, U+1fa75-1fa77, U+1faaf;}
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-3.woff2) format('woff2');unicode-range:U+200d, U+231a-231b, U+2328, U+23f0-23f3, U+2602, U+260e, U+2692, U+2694, U+2696-2697, U+2699, U+26b0-26b1, U+26cf, U+26d1, U+26d3, U+2702, U+2709, U+270f, U+2712, U+fe0f, U+1f302, U+1f321, U+1f392-1f393, U+1f3a9, U+1f3bd, U+1f3ee, U+1f3f7, U+1f3fa, U+1f451-1f462, U+1f484, U+1f489-1f48a, U+1f48c-1f48e, U+1f4a1, U+1f4a3, U+1f4a5, U+1f4b0, U+1f4b3-1f4b8, U+1f4bb-1f4da, U+1f4dc-1f4f1, U+1f4ff, U+1f508-1f514, U+1f516-1f517, U+1f526-1f529, U+1f52c-1f52e, U+1f550-1f567, U+1f56f-1f570, U+1f576, U+1f587, U+1f58a-1f58d, U+1f5a5, U+1f5a8, U+1f5b1-1f5b2, U+1f5c2-1f5c4, U+1f5d1-1f5d3, U+1f5dc-1f5de, U+1f5e1, U+1f5f3, U+1f6aa, U+1f6ac, U+1f6bd, U+1f6bf, U+1f6c1, U+1f6cb, U+1f6cd-1f6cf, U+1f6d2, U+1f6e0-1f6e1, U+1f6f0, U+1f97b-1f97f, U+1f9af, U+1f9ba, U+1f9e2-1f9e6, U+1f9ea-1f9ec, U+1f9ee-1f9f4, U+1f9f7-1f9ff, U+1fa71-1fa74, U+1fa79-1fa7b, U+1fa86, U+1fa8e-1fa8f, U+1fa91-1fa93, U+1fa96, U+1fa99-1faa0, U+1faa2-1faa7, U+1faaa-1faae;}
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-4.woff2) format('woff2');unicode-range:U+265f, U+26bd-26be, U+26f3, U+26f8, U+fe0f, U+1f004, U+1f0cf, U+1f380-1f384, U+1f386-1f38b, U+1f38d-1f391, U+1f396-1f397, U+1f399-1f39b, U+1f39e-1f39f, U+1f3a3-1f3a5, U+1f3a7-1f3a9, U+1f3ab-1f3b4, U+1f3b7-1f3bb, U+1f3bd-1f3c0, U+1f3c5-1f3c6, U+1f3c8-1f3c9, U+1f3cf-1f3d3, U+1f3f8-1f3f9, U+1f47e, U+1f4e2, U+1f4f7-1f4fd, U+1f52b, U+1f579, U+1f58c-1f58d, U+1f5bc, U+1f6f7, U+1f6f9, U+1f6fc, U+1f93f, U+1f941, U+1f945, U+1f947-1f94f, U+1f9e7-1f9e9, U+1f9f5-1f9f6, U+1fa70-1fa71, U+1fa80-1fa81, U+1fa83-1fa85, U+1fa87-1fa8a, U+1fa94-1fa95, U+1fa97-1fa98, U+1faa1, U+1faa9, U+1fadf;}
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-5.woff2) format('woff2');unicode-range:U+2693, U+26e9-26ea, U+26f1-26f2, U+26f4-26f5, U+26fa, U+26fd, U+2708, U+fe0f, U+1f301, U+1f303, U+1f306-1f307, U+1f309, U+1f310, U+1f3a0-1f3a2, U+1f3aa, U+1f3cd-1f3ce, U+1f3d5, U+1f3d7-1f3db, U+1f3df-1f3e6, U+1f3e8-1f3ed, U+1f3ef-1f3f0, U+1f488, U+1f492, U+1f4ba, U+1f54b-1f54d, U+1f5fa-1f5ff, U+1f680-1f6a2, U+1f6a4-1f6a8, U+1f6b2, U+1f6d1, U+1f6d5-1f6d6, U+1f6dd-1f6df, U+1f6e2-1f6e5, U+1f6e9, U+1f6eb-1f6ec, U+1f6f3-1f6f6, U+1f6f8, U+1f6fa-1f6fb, U+1f9bc-1f9bd, U+1f9ed, U+1f9f3, U+1fa7c;}
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-6.woff2) format('woff2');unicode-range:U+200d, U+2615, U+fe0f, U+1f32d-1f330, U+1f336, U+1f33d, U+1f344-1f37f, U+1f382, U+1f52a, U+1f7e9, U+1f7eb, U+1f942-1f944, U+1f950-1f96f, U+1f99e, U+1f9aa, U+1f9c0-1f9cb, U+1fad0-1fadc;}
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-7.woff2) format('woff2');unicode-range:U+200d, U+2600-2601, U+2603-2604, U+2614, U+2618, U+26a1, U+26c4-26c5, U+26c8, U+26f0, U+2728, U+2744, U+2b1b, U+2b50, U+fe0f, U+1f300, U+1f304-1f305, U+1f308, U+1f30a-1f30f, U+1f311-1f321, U+1f324-1f32c, U+1f331-1f335, U+1f337-1f33c, U+1f33e-1f344, U+1f3d4, U+1f3d6, U+1f3dc-1f3de, U+1f3f5, U+1f400-1f43f, U+1f490, U+1f4a7, U+1f4ae, U+1f525, U+1f54a, U+1f573, U+1f577-1f578, U+1f648-1f64a, U+1f6d8, U+1f940, U+1f980-1f9ae, U+1f9ba, U+1fa90, U+1faa8, U+1fab0-1fabf, U+1facd-1facf, U+1fae7;}
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-8.woff2) format('woff2');unicode-range:U+200d, U+2640, U+2642, U+2695-2696, U+26f7, U+26f9, U+2708, U+2764, U+27a1, U+fe0f, U+1f33e, U+1f373, U+1f37c, U+1f384-1f385, U+1f393, U+1f3a4, U+1f3a8, U+1f3c2-1f3c4, U+1f3c7, U+1f3ca-1f3cc, U+1f3eb, U+1f3ed, U+1f3fb-1f3ff, U+1f430, U+1f466-1f469, U+1f46b-1f478, U+1f47c, U+1f481-1f483, U+1f486-1f487, U+1f48b, U+1f48f, U+1f491, U+1f4bb-1f4bc, U+1f527, U+1f52c, U+1f574-1f575, U+1f57a, U+1f645-1f647, U+1f64b, U+1f64d-1f64e, U+1f680, U+1f692, U+1f6a3, U+1f6b4-1f6b6, U+1f6c0, U+1f6cc, U+1f91d, U+1f926, U+1f930-1f931, U+1f934-1f93a, U+1f93c-1f93e, U+1f977, U+1f9af-1f9b3, U+1f9b8-1f9b9, U+1f9bc-1f9bd, U+1f9cc-1f9cf, U+1f9d1-1f9df, U+1fa70, U+1fa82, U+1fac3-1fac5, U+1fac8, U+1faef;}
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-9.woff2) format('woff2');unicode-range:U+200d, U+2194-2195, U+2603, U+261d, U+2620, U+2639-263a, U+2665, U+26a1, U+26c4, U+270a-270d, U+2728, U+2763-2764, U+2b50, U+fe0f, U+1f31a-1f31f, U+1f32b, U+1f389-1f38a, U+1f3fb-1f3ff, U+1f440-1f450, U+1f463-1f465, U+1f479-1f47b, U+1f47d-1f480, U+1f485, U+1f48b-1f48c, U+1f493-1f49f, U+1f4a2, U+1f4a4-1f4a6, U+1f4a8-1f4ab, U+1f4af, U+1f525, U+1f573, U+1f590, U+1f595-1f596, U+1f5a4, U+1f5e3, U+1f600-1f644, U+1f648-1f64a, U+1f64c, U+1f64f, U+1f90c-1f925, U+1f927-1f92f, U+1f932-1f933, U+1f970-1f976, U+1f978-1f97a, U+1f9a0, U+1f9b4-1f9b7, U+1f9bb, U+1f9be-1f9bf, U+1f9d0, U+1f9e0-1f9e1, U+1fa75-1fa79, U+1fac0-1fac2, U+1fac6, U+1fae0-1fae6, U+1fae8-1faea, U+1faef-1fafa;}
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-10.woff2) format('woff2');unicode-range:U+1f6d9, U+1fa8b-1fa8d, U+1facc, U+1fadd, U+1faeb;}
+@font-face{font-family:'Amiri';font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/amiri-400.woff2) format('woff2')}
+@font-face{font-family:'Amiri';font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/amiri-700.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-weight:400 700;font-style:normal;font-display:swap;src:url(../fonts/lora.woff2) format('woff2')}
+:root{--font-display:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;--font-body:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif}
+html body,html body *{font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif !important}
+html body{font-weight:500}
+</style>
+<style>
+  .crow{border:1px solid var(--line);border-radius:9px;padding:10px 10px 2px;margin-bottom:10px;background:var(--panel-2)}
+  .crow .cn{font-size:12px;font-weight:700;color:var(--amber-strong);margin-bottom:6px}
+  .hint-box{font-size:12px;color:var(--ink-dim);line-height:1.7;margin-top:8px}
+  .steps-title{font-weight:700;font-size:13px;margin-bottom:8px}
+  .sumline{background:var(--panel-3);border:1px solid var(--line-strong);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.9;word-break:break-word}
+  .note{font-size:12px;color:var(--ink-dim);line-height:1.7;margin-top:10px}
+  td:first-child{text-align:right}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a href="../tools/distribution.html" class="back-link">← أدوات التوزيع</a>
+
+  <header>
+    <div class="eyebrow"><span class="dot"></span>MEP · SEC DPS-01</div>
+    <h1>حاسبة الحمل بالكود السعودي</h1>
+    <p class="sub">الحمل المتزامن لعدة وحدات بمعاملات الطلب DF ومعامل التزامن CF(N) من دليل SEC.</p>
+  </header>
+
+  <div class="card">
+    <div class="card-head">المدخلات<span class="tag">INPUT</span></div>
+    <div class="card-body">
+      <div class="field"><label>طريقة الحساب</label><select id="mode"><option value="A">من المساحة: حمل متصل بالـ kVA (كثافة VA/م²)</option><option value="B">من تصنيف قاطع العداد بالأمبير (CBR)</option></select></div>
+      <div class="field" id="coolF"><label>التكييف</label><select id="cool"><option value="8">مشمول (جدول 7 / 8)</option><option value="9">بدون تكييف: تبريد مناطق (جدول 9)</option></select></div>
+      <div class="field"><label>عدد البنود (أنواع/وحدات) <span class="hint">— من 1 إلى 20</span></label><input type="number" id="n" value="2" min="1" max="20" step="1" inputmode="numeric"></div>
+      <div id="rows"></div>
+
+    </div>
+  </div>
+
+  <div class="card" id="resCard">
+    <div class="card-head">النتيجة<span class="tag">RESULT</span></div>
+    <div class="hero" style="flex-wrap:wrap"><div class="stat"><div class="k">Σ (الحمل × DF)</div><div class="v" id="sA">—</div></div><div class="stat accent"><div class="k">عدد العدادات N</div><div class="v" id="sN">—</div></div><div class="stat"><div class="k">CF(N)</div><div class="v" id="sCF">—</div></div><div class="stat accent"><div class="k">الحمل المتزامن CDL</div><div class="v" id="sC">—</div></div></div>
+    <div class="status-bar ok" id="status"><span class="ico">✔</span><span id="statusTxt"></span></div>
+    <div class="card-body">
+      <div class="table-scroll"><table><thead><tr><th>البند</th><th>الحساب</th><th>القيمة</th></tr></thead><tbody id="steps"></tbody></table></div>
+      <div class="note" id="stdNote"></div>
+    </div>
+  </div>
+
+  <footer>
+    المصدر: المصدر: الشركة السعودية للكهرباء SEC، Estimation of Customer Load Guideline DPS-01 Rev 02 (سبتمبر 2015): معادلة الحمل المتزامن ص 34 (CDL = (Σ CBR × DF) × CF(N))، جدول 11 معاملات الطلب DF ص 32، جدول 12 معاملات التزامن CF(N) ص 33، كثافات الحمل VA/م² جداول 7 و8 (ص 26-28) و9 للتبريد المركزي (ص 29)، وملحقاتها في مرفقات المحاضرة 17. معادلة حساب CF في ص 35 لم تُستخدم (لا تطابق الجدول). C1 وC2 (سكني/محلات) محسوبين بجداول المساحة والقاطع 3 إلى 6 في المصدر؛ مش متضمنين هنا لأن حدود كتل القواطع فيهم تحتاج مراجعة بصرية، فادخل تصنيف القاطع بالأمبير مباشرة لو عايزهم.
+    <div class="credit">
+      © 2026 <strong>هلال شليل</strong> — </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id)};
+  function f1(x){return (Math.round(x*10)/10).toString().replace(/\.0$/,'')}
+  // lengths: show cm first with mm small beside it, e.g. cm(176.2) -> "17.6 سم <small>(176.2 مم)</small>"
+  function cm(mm){return f1(mm/10)+' سم <small>('+f1(mm)+' مم)</small>'}
+  // only verified values from the cited source go in tables here; never fill a gap with an estimate
+  var TBL={};
+  function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td>'+calc+'</td><td>'+val+'</td>';$('steps').appendChild(tr)}
+  var DT={"cf": {"1": 1.0, "2": 0.723, "3": 0.688, "4": 0.668, "5": 0.654, "6": 0.644, "7": 0.636, "8": 0.629, "9": 0.624, "10": 0.619, "11": 0.616, "12": 0.612, "13": 0.609, "14": 0.607, "15": 0.604, "16": 0.602, "17": 0.6, "18": 0.598, "19": 0.597, "20": 0.595, "21": 0.594, "22": 0.592, "23": 0.591, "24": 0.59, "25": 0.589, "26": 0.588, "27": 0.587, "28": 0.586, "29": 0.585, "30": 0.584, "31": 0.583, "32": 0.583, "33": 0.582, "34": 0.581, "35": 0.581, "36": 0.58, "37": 0.579, "38": 0.579, "39": 0.578, "40": 0.578, "41": 0.577, "42": 0.577, "43": 0.576, "44": 0.576, "45": 0.575, "46": 0.575, "47": 0.575, "48": 0.574, "49": 0.574, "50": 0.573, "51": 0.573, "52": 0.573, "53": 0.572, "54": 0.572, "55": 0.572, "56": 0.571, "57": 0.571, "58": 0.571, "59": 0.57, "60": 0.57, "61": 0.57, "62": 0.57, "63": 0.569, "64": 0.569, "65": 0.569, "66": 0.568, "67": 0.568, "68": 0.568, "69": 0.568, "70": 0.568, "71": 0.567, "72": 0.567, "73": 0.567, "74": 0.567, "75": 0.566, "76": 0.566, "77": 0.566, "78": 0.566, "79": 0.566, "80": 0.566, "81": 0.565, "82": 0.565, "83": 0.565, "84": 0.565, "85": 0.565, "86": 0.564, "87": 0.564, "88": 0.564, "89": 0.564, "90": 0.564, "91": 0.564, "92": 0.564, "93": 0.563, "94": 0.563, "95": 0.563, "96": 0.563, "97": 0.563, "98": 0.563, "99": 0.563}, "df": {"C1": 0.6, "C2": 0.7, "C3": 0.7, "C4": 0.75, "C5": 0.7, "C6": 0.7, "C7": 0.7, "C8": 0.8, "C9": 0.9, "C10": 0.75, "C11": 0.8, "C12": 0.75, "C13": 0.8, "C14": 0.9, "C15": 0.9, "C16": 0.8, "C17": 0.9, "C18": 0.8, "C19": 0.7, "C20": 0.8, "C21": 0.9, "C22": 0.9, "C23": 0.9, "C24": 0.7, "C25": 0.8, "C26": 0.8, "C27": 0.9, "C28": 0.7, "C29": 0.9}, "names": {"C1": "سكني عادي", "C2": "محلات تجارية", "C3": "شقق مفروشة", "C4": "فنادق", "C5": "مولات", "C6": "مطاعم", "C7": "مكاتب", "C8": "مدارس", "C9": "مساجد", "C10": "ميزانين فندق", "C11": "مناطق/خدمات مشتركة بالمباني", "C12": "مرافق خدمات عامة", "C13": "جراج داخلي", "C14": "جراج خارجي", "C15": "إنارة شوارع", "C16": "حدائق ومتنزهات", "C17": "مساحات مفتوحة", "C18": "مستشفيات/مرافق طبية", "C19": "عيادات طبية", "C20": "جامعات/تعليم عالي", "C21": "صناعات خفيفة", "C22": "ورش", "C23": "مخازن تبريد", "C24": "مخازن", "C25": "قاعات مجتمع", "C26": "مرافق ترفيهية", "C27": "مزارع/زراعي", "C28": "محطات وقود", "C29": "مصانع ضخمة"}, "d8": {"C3": 175, "C4": 240, "C5": 255, "C6": 235, "C7": 220, "C8": 180, "C9": 185, "C10": 100, "C11": 60, "C12": 50, "C13": 30, "C14": 5, "C15": 5, "C16": 4, "C17": 3, "C18": 250, "C19": 225, "C20": 245, "C21": 280, "C22": 80, "C23": 260, "C24": 70, "C25": 230, "C26": 200, "C27": 130, "C28": 90, "C29": 295}, "d9": {"C3": 80, "C4": 95, "C5": 75, "C6": 95, "C7": 90, "C8": 80, "C9": 65, "C10": 40, "C11": 60, "C12": 50, "C13": 30, "C14": 5, "C15": 5, "C16": 4, "C17": 3, "C18": 115, "C19": 100, "C20": 125, "C21": 240, "C22": 80, "C23": 25, "C24": 70, "C25": 115, "C26": 90, "C27": 115, "C28": 70, "C29": 250}};
+  var DEF=[['C7','1000','1','100'],['C4','2000','1','200']];
+  function drawRows(){
+    var n=Math.max(1,Math.min(20,parseInt($('n').value,10)||1)),box=$('rows'),old=[];
+    box.querySelectorAll('.crow').forEach(function(r){old.push([r.querySelector('.ty').value,r.querySelector('.ar').value,r.querySelector('.q').value,r.querySelector('.cb').value])});
+    box.innerHTML='';
+    for(var i=0;i<n;i++){
+      var v=old[i]||DEF[i]||['C7','500','1','100'],o='';
+      Object.keys(DT.df).forEach(function(c){o+='<option value="'+c+'"'+(c===v[0]?' selected':'')+'>'+c+' '+DT.names[c]+'</option>'});
+      var d=document.createElement('div');d.className='crow';
+      d.innerHTML='<div class="cn">بند '+(i+1)+'</div><div class="field"><label>نوع الاستخدام</label><select class="ty">'+o+'</select></div><div class="row2"><div class="field a"><label>المساحة المبنية (م²)</label><input type="number" class="ar" value="'+v[1]+'" step="any" inputmode="decimal"></div><div class="field b"><label>تصنيف القاطع (A)</label><input type="number" class="cb" value="'+v[3]+'" step="any" inputmode="decimal"></div></div><div class="field"><label>عدد العدادات المتماثلة</label><input type="number" class="q" value="'+v[2]+'" min="1" step="1" inputmode="numeric"></div>';
+      box.appendChild(d);
+    }
+    box.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc)});
+    calc();
+  }
+  function calc(){
+    $('steps').innerHTML='';var mode=$('mode').value,tbl=$('cool').value==='9'?DT.d9:DT.d8,rows=[].slice.call(document.querySelectorAll('.crow'));
+    $('coolF').style.display=mode==='A'?'':'none';
+    rows.forEach(function(r){r.querySelector('.a').style.display=mode==='A'?'':'none';r.querySelector('.b').style.display=mode==='B'?'':'none'});
+    var sum=0,N=0,ok=true,unit=mode==='A'?'kVA':'A';
+    rows.forEach(function(r,i){var c=r.querySelector('.ty').value,q=Math.max(1,Math.round(parseFloat(r.querySelector('.q').value)||1)),dfv=DT.df[c],cl;
+      if(mode==='A'){var a=parseFloat(r.querySelector('.ar').value),dn=tbl[c];if(!(a>0)){ok=false;return}if(dn===undefined){ok=false;addStep('بند '+(i+1)+' '+c,'مفيش كثافة لهذا النوع في الجدول','—');return}cl=a*dn/1000;addStep('بند '+(i+1)+' '+c+' '+DT.names[c],f1(a)+' م² × '+dn+' VA/م² ÷ 1000 = '+f1(cl)+' kVA × '+q+' عداد × DF '+dfv,f1(cl*q*dfv))}
+      else{cl=parseFloat(r.querySelector('.cb').value);if(!(cl>0)){ok=false;return}addStep('بند '+(i+1)+' '+c+' '+DT.names[c],'CBR '+f1(cl)+' A × '+q+' عداد × DF '+dfv,f1(cl*q*dfv))}
+      sum+=cl*q*dfv;N+=q});
+    if(!ok||N<1){['sA','sN','sCF','sC'].forEach(function(i){$(i).textContent='—'});$('status').className='status-bar bad';$('statusTxt').textContent='دخّل مساحة (أو قاطع) أكبر من صفر لكل بند.';return}
+    var cf=DT.cf[String(N)];
+    if(cf===undefined){$('sA').textContent=f1(sum);$('sN').textContent=N;$('sCF').textContent='—';$('sC').textContent='—';$('status').className='status-bar bad';$('statusTxt').textContent='جدول CF في المصدر مغطي N من 1 لـ 99 بس.';return}
+    var cdl=sum*cf;addStep('الحمل المتزامن CDL','(Σ × DF) × CF(N) = '+f1(sum)+' × '+cf,f1(cdl)+' '+unit);
+    $('sA').textContent=f1(sum)+' '+unit;$('sN').textContent=N;$('sCF').textContent=cf;$('sC').textContent=f1(cdl)+' '+unit;
+    $('status').className='status-bar ok';$('statusTxt').textContent='الحمل المتزامن '+f1(cdl)+' '+unit+' لعدد '+N+' عداد (CF = '+cf+').';
+    $('stdNote').textContent=mode==='A'?'بالـ kVA من الحمل المتصل (بدون تقريب قاطع العداد لأقرب تصنيف قياسي، لأن قايمة SEC القياسية مش متضمنة).':'';
+  }
+  $('n').addEventListener('input',drawRows);
+  drawRows();
+  
+  ['mode','cool'].forEach(function(i){$(i).addEventListener('input',calc)});
+  calc();
+})();
+</script>
+</body>
+</html>
