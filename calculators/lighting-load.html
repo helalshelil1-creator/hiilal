@@ -224,8 +224,22 @@ html body{font-weight:500}
     </div>
   </div>
 
+  <div class="card" id="fxCard">
+    <div class="card-head">اختيار الكشاف والمصباح<span class="tag">FIXTURES</span></div>
+    <div class="card-body">
+      <div class="field"><label>الكشاف / المصباح <span class="hint">— قيم الشرائح من المحاضرتين 1 و2، مش كود</span></label><select id="fx"></select></div>
+      <div class="field"><label>الإضاءة المطلوبة E (لوكس) <span class="hint">— مُدخل منك، من الكود أو متطلبات المشروع</span></label><input type="number" id="lx" value="300" step="any" inputmode="decimal"></div>
+      <div class="field"><label>معامل الاستخدام × معامل الصيانة <span class="hint">— مُدخل منك، 1 معناه بدون فقد</span></label><input type="number" id="uf" value="1" step="any" inputmode="decimal"></div>
+      <div class="field"><label>عدد المصابيح في الكشاف الواحد</label><input type="number" id="pk" value="1" step="1" inputmode="numeric"></div>
+      <div class="field"><label>الكتلة (البالاست)</label><select id="bl"><option value="0">إلكتروني / LED (بدون زيادة)</option><option value="1">مغناطيسي (فقد 6 إلى 12%، PF من 0.4 إلى 0.6)</option></select></div>
+      <div class="hint-box">المعادلة: E = Φ ÷ A (لوكس = لومن ÷ م²). مستوى العمل 70 إلى 80 سم في المكاتب وحوالي 10 سم في الممرات والجراج. الكفاءة الضوئية = لومن ÷ وات. المساحة هي نفس مساحة الحاسبة اللي فوق.</div>
+      <div class="hero" style="flex-wrap:wrap"><div class="stat"><div class="k">اللومن المطلوب</div><div class="v mo-counted" id="fL">—</div></div><div class="stat accent"><div class="k">عدد الكشافات</div><div class="v mo-counted" id="fN">—</div></div><div class="stat"><div class="k">القدرة (kW)</div><div class="v mo-counted" id="fW">—</div></div><div class="stat accent"><div class="k">الكفاءة (lm/W)</div><div class="v mo-counted" id="fE">—</div></div></div>
+      <div class="note" id="fNote"></div>
+    </div>
+  </div>
+
   <footer>
-    المصدر: المحاضرة 17 من دبلومة التوزيع 2022 (م. محمد إمام)، جدول NEC 3-1 لقيم الإنارة (واط/م²) حسب نوع المبنى. المحاضرة بتقول إن القيم بتتبع كود كل دولة، فراجع الكود المصري المعتمد قبل التنفيذ.
+    المصدر: المحاضرة 17 من دبلومة التوزيع 2022 (م. محمد إمام)، جدول NEC 3-1 لقيم الإنارة (واط/م²) حسب نوع المبنى. المحاضرة بتقول إن القيم بتتبع كود كل دولة، فراجع الكود المصري المعتمد قبل التنفيذ. اختيار الكشاف: قيم المصابيح (Philips TL-D وTL5 وSON وميتال هاليد) وإرشادات الكشافات LED من شرائح المحاضرتين 1 و2، وهي قيم كتالوج مش كود: TL-D CRI 85 و20000 ساعة، TL5 و24000 ساعة، SON CRI 25 و38000 ساعة، ميتال هاليد 10000 ساعة. E = Φ ÷ A. مستوى العمل 70 إلى 80 سم للمكاتب وحوالي 10 سم للممرات والجراج. فقد الكتلة المغناطيسية 6 إلى 12% وPF من 0.4 إلى 0.6، والإلكترونية PF لحد 0.95. معامل الاستخدام والصيانة وقيمة اللوكس المطلوبة مُدخلة منك.
     <div class="credit">
       © 2026 <strong>هلال شليل</strong> — </div>
   </footer>
@@ -249,6 +263,27 @@ html body{font-weight:500}
   }
   ['a','oc'].forEach(function(i){$(i).addEventListener('input',calc)});
   calc();
+  var LP=[["Philips TL-D 18W", 1300, 1300, 18, 18, "G13، CRI 85، 20000 ساعة"], ["Philips TL-D 36W", 3200, 3200, 36, 36, "G13، CRI 85، 20000 ساعة"], ["Philips TL-D 58W", 5000, 5000, 58, 58, "G13، CRI 85، 20000 ساعة"], ["TL5 14W", 1350, 1350, 14, 14, "99 إلى 105 lm/W، 24000 ساعة"], ["TL5 28W", 2900, 2900, 28, 28, "99 إلى 105 lm/W، 24000 ساعة"], ["TL5 35W", 3650, 3650, 35, 35, "99 إلى 105 lm/W، 24000 ساعة"], ["SON 150W", 17500, 17500, 150, 150, "CRI 25، 38000 ساعة"], ["SON 250W", 33200, 33200, 250, 250, "CRI 25، 38000 ساعة"], ["SON 400W", 56500, 56500, 400, 400, "CRI 25، 38000 ساعة"], ["ميتال هاليد 35W", 3100, 3100, 35, 35, "10000 ساعة"], ["ميتال هاليد 70W", 5600, 5600, 70, 70, "10000 ساعة"], ["ميتال هاليد 150W", 12500, 12500, 150, 150, "10000 ساعة"], ["ميتال هاليد 250W", 19000, 19000, 250, 250, "10000 ساعة"], ["ميتال هاليد 400W", 32500, 32500, 400, 400, "10000 ساعة"], ["ميتال هاليد 1000W", 100000, 100000, 1000, 1000, "10000 ساعة"], ["ميتال هاليد 2000W", 200000, 200000, 2000, 2000, "10000 ساعة"], ["LED بانيل 60×60 (25 إلى 40W)", 3500, 4200, 25, 40, "للمكاتب، LED"], ["LED 120 سم (25 إلى 40W)", 3500, 4200, 25, 40, "جراجات وغرف كهرباء وميكانيكا، LED"], ["LED سبوت دائري (10 إلى 15W)", 1000, 1600, 10, 15, "حمامات، LED"], ["LED هاي باي (100 إلى 300W)", null, null, 100, 300, "مصانع، LED، الفلوكس مش في المصدر"]];
+  var fx=$('fx');LP.forEach(function(l,i){var o=document.createElement('option');o.value=i;o.textContent=l[0]+(l[1]?' ('+(l[1]===l[2]?l[1]:l[1]+' إلى '+l[2])+' لومن)':'');fx.appendChild(o)});
+  function rng(a,b){return a===b?f1(a):f1(a)+' إلى '+f1(b)}
+  function calcFx(){
+    var l=LP[+fx.value],lx=+$('lx').value,uf=+$('uf').value,pk=Math.max(1,Math.round(+$('pk').value||1)),a=parseFloat($('a').value),bl=$('bl').value==='1',note=$('fNote');
+    if(!(a>0&&lx>0&&uf>0&&uf<=1)){['fL','fN','fW','fE'].forEach(function(k){$(k).textContent='—'});note.textContent='دخّل المساحة والإضاءة المطلوبة، ومعامل الاستخدام بين 0 و1.';return}
+    var need=lx*a/uf;$('fL').textContent=f1(Math.round(need));
+    var txt='';
+    if(!l[1]){$('fN').textContent='—';$('fW').textContent='—';$('fE').textContent='—';note.textContent='الفلوكس غير مذكور لهذا النوع في المصدر (100 إلى 300 واط للمصانع)، فمفيش حساب عدد. '+l[5];return}
+    var nLo=Math.ceil(need/(l[2]*pk)),nHi=Math.ceil(need/(l[1]*pk));
+    var wLo=nLo*pk*l[3]/1000,wHi=nHi*pk*l[4]/1000;if(bl){wLo*=1.06;wHi*=1.12}
+    $('fN').textContent=nLo===nHi?nLo:nLo+' إلى '+nHi;$('fW').textContent=rng(Math.round(wLo*100)/100,Math.round(wHi*100)/100);
+    var e1=l[1]/l[3],e2=l[2]/l[4];$('fE').textContent=Math.abs(e1-e2)<0.05?f1(e1):f1(Math.min(e1,e2))+' إلى '+f1(Math.max(e1,e2));
+    txt='اللومن المطلوب = '+f1(lx)+' × '+f1(a)+' ÷ '+uf+' = '+f1(Math.round(need))+' لومن. '+l[5]+'.';
+    if(l[0].indexOf('LED')>-1)txt+=' تيار الدخول للـ LED ممكن يوصل لحوالي 250 ضعف لمدة حوالي 250 ميكروثانية، فالقاطع الصغير (MCB) ما يقلش عن 16 أمبير لكشافات LED.';
+    if(bl)txt+=' الكتلة المغناطيسية: القدرة مضاف لها 6 إلى 12%.';else txt+=' الكتلة الإلكترونية: PF لحد 0.95 (مع هارمونيك).';
+    txt+=' عدد الكشافات بحد أدنى لومن الكشاف وحد أقصى، لو الكشاف له مدى.';
+    note.textContent=txt;
+  }
+  ['fx','lx','uf','pk','bl'].forEach(function(i){$(i).addEventListener('input',calcFx);$(i).addEventListener('change',calcFx)});$('a').addEventListener('input',calcFx);
+  calcFx();
 })();
 </script>
 </body>
