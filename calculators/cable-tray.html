@@ -224,6 +224,8 @@ html body{font-weight:500}
       <div class="stat"><div class="k">العرض المحسوب</div><div class="v" id="wMm">—</div></div>
       <div class="stat accent"><div class="k">المقاس القياسي التالي</div><div class="v" id="wStd">—</div></div>
     </div>
+    <div class="hero"><div class="stat"><div class="k">ارتفاع التري</div><div class="v" id="hMm">—</div></div>
+      <div class="stat accent"><div class="k">المقاس النهائي (عرض × ارتفاع)</div><div class="v" id="finalSz" dir="ltr">—</div></div></div>
     <div class="status-bar ok" id="status"><span class="ico">✔</span><span id="statusTxt"></span></div>
     <div class="card-body">
       <div class="steps-title">خطوات الحساب</div>
@@ -242,6 +244,7 @@ html body{font-weight:500}
 
 <script>
 (function(){
+  var HSTD=[50,75,100,150],CLR=10;
   var STD=[50,100,150,200,250,300,400,500,600];
   var DEF=[[70,32],[95,36],[16,20]];
   var $=function(id){return document.getElementById(id)};
@@ -264,7 +267,7 @@ html body{font-weight:500}
     var rows=[].slice.call(document.querySelectorAll('.crow')),C=[],ok=true;
     rows.forEach(function(r,i){var s=parseFloat(r.querySelector('.cs').value),d=parseFloat(r.querySelector('.cd').value);if(!(d>0))ok=false;C.push({s:s,d:d})});
     var tb=$('steps');tb.innerHTML='';
-    if(!ok||!C.length){$('wMm').textContent='—';$('wStd').textContent='—';$('status').className='status-bar bad';$('statusTxt').textContent='دخّل القطر الخارجي لكل كابل (أكبر من صفر).';$('sumLine').textContent='';$('stdNote').textContent='';return}
+    if(!ok||!C.length){$('wMm').textContent='—';$('hMm').textContent='—';$('finalSz').textContent='—';$('wStd').textContent='—';$('status').className='status-bar bad';$('statusTxt').textContent='دخّل القطر الخارجي لكل كابل (أكبر من صفر).';$('sumLine').textContent='';$('stdNote').textContent='';return}
     var tot=0,lines=[];
     function add(name,calc,v){tot+=v;lines.push(f1(v));var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td>'+calc+'</td><td>'+f1(v)+'</td>';tb.appendChild(tr)}
     var first=C[0],last=C[C.length-1];
@@ -278,15 +281,21 @@ html body{font-weight:500}
     var extra=base*pr/100,W=base+extra,std=null,nxt=null;
     if(pr>0){var tr2=document.createElement('tr');tr2.innerHTML='<td>احتياطي للتوسع</td><td>'+pr+'% × '+f1(base)+'</td><td>'+f1(extra)+'</td>';tb.appendChild(tr2)}
     for(var k=0;k<STD.length;k++){if(STD[k]>=W-1e-9){std=STD[k];nxt=STD[k+1]||null;break}}
+    var dmax=0;C.forEach(function(c){if(c.d>dmax)dmax=c.d});
+    var need=dmax+CLR,hMin=null,hRec=null,i2;
+    for(i2=0;i2<HSTD.length;i2++){if(HSTD[i2]>=need-1e-9){hMin=HSTD[i2];break}}
+    if(hMin!==null){hRec=(dmax>30&&hMin<100)?100:hMin}
+    var tr3=document.createElement('tr');tr3.innerHTML='<td>ارتفاع التري (طبقة واحدة)</td><td>أكبر قطر '+f1(dmax)+' + خلوص '+CLR+' = '+f1(need)+' ← أقل ارتفاع قياسي '+(hMin||'—')+(hRec&&hRec!==hMin?' ، موصى به '+hRec+' (قطر أكبر من 30 مم: مكان للثني والسحب)':'')+'</td><td>'+(hRec||'—')+'</td>';tb.appendChild(tr3);
+    $('hMm').innerHTML=hRec?hRec+' <small>مم</small>':'> 150 مم';
     $('wMm').innerHTML=f1(W)+' <small>مم</small>';
-    $('sumLine').innerHTML='<span dir="ltr" style="display:block;text-align:center"><b>W</b> = '+lines.join(' + ')+' = '+f1(base)+(pr>0?' ، + احتياطي '+pr+'% = <b>'+f1(W)+'</b>':' = <b>'+f1(W)+'</b>')+' mm = '+f1(W/10)+' cm</span>';
+    $('sumLine').innerHTML='<span dir="ltr" style="display:block;text-align:center"><b>W</b> = '+lines.join(' + ')+' = '+f1(base)+(pr>0?' + reserve '+pr+'% = <b>'+f1(W)+'</b>':' = <b>'+f1(W)+'</b>')+' mm = '+f1(W/10)+' cm</span>';
     if(std){
-      $('wStd').innerHTML=std+' <small>مم</small>';
+      $('wStd').innerHTML=std+' <small>مم</small>';$('finalSz').textContent=hRec?std+' × '+hRec+' مم':std+' × ؟';
       $('status').className='status-bar ok';$('statusTxt').textContent='عرض التري المطلوب '+f1(W)+' مم، فخد أقرب مقاس قياسي أكبر منه: '+std+' مم ('+(std/10)+' سم).';
       $('stdNote').textContent=nxt?'المقاس اللي بعده: '+nxt+' مم ('+(nxt/10)+' سم) لو عايز هامش للتوسع.':'';
       if(!nxt)$('stdNote').textContent='';
     }else{
-      $('wStd').textContent='> 600 مم';$('status').className='status-bar bad';$('statusTxt').textContent='العرض المحسوب '+f1(W)+' مم أكبر من أكبر مقاس في القائمة (600 مم): وزّع الكابلات على أكتر من تري أو صفين.';$('stdNote').textContent='';
+      $('wStd').textContent='> 600 مم';$('finalSz').textContent='—';$('status').className='status-bar bad';$('statusTxt').textContent='العرض المحسوب '+f1(W)+' مم أكبر من أكبر مقاس في القائمة (600 مم): وزّع الكابلات على أكتر من تري أو صفين.';$('stdNote').textContent='';
     }
   }
   $('n').addEventListener('input',drawRows);$('rsv').addEventListener('input',calc);
