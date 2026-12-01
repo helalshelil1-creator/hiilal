@@ -219,27 +219,27 @@ html body{font-weight:500}
       </div>
       <div class="field" id="w_c1">
         <label>C1 الموقع</label>
-        <select id="c1"><option value="0.25">0.25: محاطة بمباني أعلى خلال 3H</option><option value="0.5" selected>0.5: نفس الارتفاع أو أقل</option><option value="1">1: معزولة</option><option value="2">2: معزولة على قمة تل</option></select>
+        <select id="c1"><option value="0.25">0.25: محاطة بمباني أعلى خلال 3H</option><option value="0.5" selected>0.5: محاطة بمباني بنفس الارتفاع أو أقل خلال 3H</option><option value="1">1: معزولة تماما خلال 3H</option><option value="2">2: معزولة على قمة تل</option></select>
       </div>
       <div class="field" id="w_ng">
         <label>Ng (ضربة/كم²/سنة) <span class="hint">— مثال المحاضرة لمصر 10 (مرجع NASA)</span></label>
         <input type="number" id="ng" value="10" step="any" inputmode="decimal">
       </div>
       <div class="field" id="w_c2">
-        <label>C2 الإنشاء (التوزيع حسب ترتيب مفترض)</label>
+        <label>C2 الإنشاء (هيكل وسقف)</label>
         <select id="c2"><option value="0.5">هيكل معدني، سقف معدني: 0.5</option><option value="1">هيكل معدني، سقف غير معدني: 1</option><option value="2">هيكل معدني، سقف قابل للاشتعال: 2</option><option value="1b">هيكل غير معدني، سقف معدني: 1</option><option value="1c" selected>هيكل غير معدني، سقف غير معدني: 1</option><option value="2.5">هيكل غير معدني، سقف قابل للاشتعال: 2.5</option><option value="2b">هيكل قابل للاشتعال، سقف معدني: 2</option><option value="2.5b">هيكل قابل للاشتعال، سقف غير معدني: 2.5</option><option value="3">هيكل قابل للاشتعال، سقف قابل للاشتعال: 3</option></select>
       </div>
       <div class="field" id="w_c3">
         <label>C3 المحتويات</label>
-        <select id="c3"><option value="0.5">0.5</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select>
+        <select id="c3"><option value="0.5">0.5: قيمة منخفضة وغير قابل للاشتعال</option><option value="1">1: قيمة عادية وغير قابل للاشتعال</option><option value="2" selected>2: قيمة عالية وقابلية اشتعال متوسطة</option><option value="3">3: قيمة استثنائية، سوائل قابلة للاشتعال أو حاسبات وإلكترونيات</option><option value="4">4: قيمة استثنائية، مقتنيات ثقافية لا تعوض</option></select>
       </div>
       <div class="field" id="w_c4">
         <label>C4 الإشغال</label>
-        <select id="c4"><option value="0.5">0.5</option><option value="1">1</option><option value="3" selected>3</option></select>
+        <select id="c4"><option value="0.5">0.5: غير مشغول</option><option value="1">1: مشغول عادة</option><option value="3" selected>3: صعب الإخلاء أو خطر ذعر</option></select>
       </div>
       <div class="field" id="w_c5">
         <label>C5 النتيجة المترتبة</label>
-        <select id="c5"><option value="1" selected>1</option><option value="5">5</option><option value="10">10</option></select>
+        <select id="c5"><option value="1" selected>1: استمرارية الخدمة مش مطلوبة ولا تأثير بيئي</option><option value="5">5: استمرارية الخدمة مطلوبة ولا تأثير بيئي</option><option value="10">10: عواقب على البيئة</option></select>
       </div>
 
     </div>
@@ -256,7 +256,7 @@ html body{font-weight:500}
   </div>
 
   <footer>
-    المصدر: المحاضرة 15 (إكسل المحاضرة، أسلوب NFPA 780): Ae = L×W + 6H(L+W) + 9πH²، وNd = Ng × Ae × C1 × 10⁻⁶، وNc = 1.5×10⁻³ ÷ (C2×C3×C4×C5). C1: محاطة بمباني أعلى 0.25، نفس الارتفاع أو أقل 0.5، معزولة 1، معزولة على تل 2. C2 (إنشاء): معدني 0.5/1/2، غير معدني 1/1/2.5، قابل للاشتعال 2/2.5/3. C3 (المحتويات): 0.5/1/2/3/4. C4 (الإشغال): 0.5/1/3. C5 (النتيجة): 1/5/10. القاعدة: Nd ≤ Nc الحماية اختيارية، وNd > Nc لازم LPS. Ng = 10 لمصر مثال من المحاضرة (مرجع NASA). مثال 30×40×6 م: Ae = 4737.36 م². ترتيب اعمدة C2 (هيكل × سقف) مفترض من تجميع قيم المحاضرة وأوصاف C3 وC4 وC5 مش مكتوبة في المصدر فالقيم رقمية بس. طريقة IEC (E = 1 − Nc÷Nd) معروضة كمقارنة.
+    المصدر: المحاضرة 15 (إكسل المحاضرة، أسلوب NFPA 780): Ae = L×W + 6H(L+W) + 9πH²، وNd = Ng × Ae × C1 × 10⁻⁶، وNc = 1.5×10⁻³ ÷ (C2×C3×C4×C5). C1: محاطة بمباني أعلى 0.25، نفس الارتفاع أو أقل 0.5، معزولة 1، معزولة على تل 2. C2 (إنشاء): معدني 0.5/1/2، غير معدني 1/1/2.5، قابل للاشتعال 2/2.5/3. C3 (المحتويات): 0.5/1/2/3/4. C4 (الإشغال): 0.5/1/3. C5 (النتيجة): 1/5/10. القاعدة: Nd ≤ Nc الحماية اختيارية، وNd > Nc لازم LPS. Ng = 10 لمصر مثال من المحاضرة (مرجع NASA). مثال 30×40×6 م: Ae = 4737.36 م². C2: صفوف مادة الهيكل (معدني، غير معدني، قابل للاشتعال) وأعمدة مادة السقف (معدني، غير معدني، قابل للاشتعال)، والأوصاف كلها من إكسل المحاضرة. طريقة IEC (E = 1 − Nc÷Nd) معروضة كمقارنة.
     <div class="credit">
       © 2026 <strong>هلال شليل</strong> — </div>
   </footer>
