@@ -215,7 +215,7 @@ html body{font-weight:500}
 
   <div class="card" id="resCard">
     <div class="card-head">النتيجة<span class="tag">RESULT</span></div>
-    <div class="hero" style="flex-wrap:wrap"><div class="stat"><div class="k">Σ (الحمل × DF)</div><div class="v" id="sA">—</div></div><div class="stat accent"><div class="k">عدد العدادات N</div><div class="v" id="sN">—</div></div><div class="stat"><div class="k">CF(N)</div><div class="v" id="sCF">—</div></div><div class="stat accent"><div class="k">الحمل المتزامن CDL</div><div class="v" id="sC">—</div></div></div>
+    <div class="hero" style="flex-wrap:wrap"><div class="stat"><div class="k">Σ (الحمل × DF)</div><div class="v mo-counted" id="sA">—</div></div><div class="stat accent"><div class="k">عدد العدادات N</div><div class="v mo-counted" id="sN">—</div></div><div class="stat"><div class="k">CF(N)</div><div class="v mo-counted" id="sCF">—</div></div><div class="stat accent"><div class="k">الحمل المتزامن CDL</div><div class="v mo-counted" id="sC">—</div></div></div>
     <div class="status-bar ok" id="status"><span class="ico">✔</span><span id="statusTxt"></span></div>
     <div class="card-body">
       <div class="table-scroll"><table><thead><tr><th>البند</th><th>الحساب</th><th>القيمة</th></tr></thead><tbody id="steps"></tbody></table></div>
@@ -224,7 +224,7 @@ html body{font-weight:500}
   </div>
 
   <footer>
-    المصدر: المصدر: الشركة السعودية للكهرباء SEC، Estimation of Customer Load Guideline DPS-01 Rev 02 (سبتمبر 2015): معادلة الحمل المتزامن ص 34 (CDL = (Σ CBR × DF) × CF(N))، جدول 11 معاملات الطلب DF ص 32، جدول 12 معاملات التزامن CF(N) ص 33، كثافات الحمل VA/م² جداول 7 و8 (ص 26-28) و9 للتبريد المركزي (ص 29)، وملحقاتها في مرفقات المحاضرة 17. معادلة حساب CF في ص 35 لم تُستخدم (لا تطابق الجدول). C1 وC2 (سكني/محلات) محسوبين بجداول المساحة والقاطع 3 إلى 6 في المصدر؛ مش متضمنين هنا لأن حدود كتل القواطع فيهم تحتاج مراجعة بصرية، فادخل تصنيف القاطع بالأمبير مباشرة لو عايزهم.
+    المصدر: الشركة السعودية للكهرباء SEC، Estimation of Customer Load Guideline DPS-01 Rev 02 (سبتمبر 2015): معادلة الحمل المتزامن ص 34 (CDL = (Σ CBR × DF) × CF(N))، جدول 11 معاملات الطلب DF ص 32، جدول 12 معاملات التزامن CF(N) ص 33، كثافات الحمل VA/م² جداول 7 و8 (ص 26-28) و9 للتبريد المركزي (ص 29)، وملحقاتها في مرفقات المحاضرة 17. معادلة حساب CF في ص 35 لم تُستخدم (لا تطابق الجدول). C1 وC2 (سكني/محلات) محسوبين بجداول المساحة والقاطع 3 إلى 6 في المصدر؛ مش متضمنين هنا لأن حدود كتل القواطع فيهم تحتاج مراجعة بصرية، فادخل تصنيف القاطع بالأمبير مباشرة لو عايزهم.
     <div class="credit">
       © 2026 <strong>هلال شليل</strong> — </div>
   </footer>

@@ -129,6 +129,30 @@
     </url>
 
     <url>
+        <loc>https://hiilal.vercel.app/calculators/egypt-load-demand.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://hiilal.vercel.app/calculators/split-ac-load.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://hiilal.vercel.app/calculators/sockets-appliances-load.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://hiilal.vercel.app/calculators/lighting-load.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
         <loc>https://hiilal.vercel.app/calculators/saudi-load-estimation.html</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
