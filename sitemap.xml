@@ -129,6 +129,12 @@
     </url>
 
     <url>
+        <loc>https://hiilal.vercel.app/calculators/sub-panel-design.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
         <loc>https://hiilal.vercel.app/calculators/generator-sizing-steps.html</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
