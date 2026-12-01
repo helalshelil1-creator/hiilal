@@ -209,6 +209,10 @@ html body{font-weight:500}
         <label>عدد الكابلات <span class="hint">— من 1 إلى 30، في صف واحد داخل التري</span></label>
         <input type="number" id="n" value="3" min="1" max="30" step="1" inputmode="numeric">
       </div>
+      <div class="field">
+        <label>نسبة احتياطي للتوسع % <span class="hint">— من 0 إلى 50، تتضاف على العرض المحسوب قبل التقريب</span></label>
+        <input type="number" id="rsv" value="20" min="0" max="50" step="1" inputmode="numeric">
+      </div>
       <div id="rows"></div>
       <div class="hint-box">ترتيب الكابلات هو ترتيب الصفوف من فوق لتحت (من اليمين لليسار في التري). المسافة بين كل كابلين = القطر الأكبر منهما (Ds)، وعند الحافتين نص قطر الكابل الطرفي.</div>
     </div>
@@ -230,7 +234,7 @@ html body{font-weight:500}
   </div>
 
   <footer>
-    الطريقة مبنية على كود NEC (مع اعتبار المسافة بين الكابلات): كابلات في صف واحد، مسافة بين كل كابلين تساوي القطر الأكبر (Ds)، ونص قطر عند الحافتين، ثم التقريب لأقرب مقاس قياسي. المقاسات القياسية المعروضة (50 / 100 / 150 / 200 / 250 / 300 / 400 / 500 / 600 مم) مقاسات شائعة؛ راجع المتاح عند المورد والكود المعتمد قبل التنفيذ.
+    الطريقة مبنية على كود NEC (مع اعتبار المسافة بين الكابلات)، وحدود ملء التري في NEC 392.22 (قاعدة المسافة نفسها من الطريقة المبنية على NEC مش نص حرفي في 392.22): كابلات في صف واحد، مسافة بين كل كابلين تساوي القطر الأكبر (Ds)، ونص قطر عند الحافتين، ثم التقريب لأقرب مقاس قياسي. المقاسات القياسية المعروضة (50 / 100 / 150 / 200 / 250 / 300 / 400 / 500 / 600 مم) مقاسات شائعة؛ راجع المتاح عند المورد والكود المعتمد قبل التنفيذ.
     <div class="credit">
       © 2026 <strong>هلال شليل</strong> — </footer>
 
@@ -270,10 +274,12 @@ html body{font-weight:500}
       if(i<C.length-1){var g=Math.max(C[i].d,C[i+1].d);add('مسافة بين '+(i+1)+' و'+(i+2)+' (Ds)','أكبر من '+f1(C[i].d)+' و'+f1(C[i+1].d),g)}
     }
     add('حافة أخيرة','½ × '+f1(last.d),last.d/2);
-    var W=tot,std=null,nxt=null;
+    var base=tot,pr=parseFloat($('rsv').value);if(!(pr>=0))pr=0;if(pr>50)pr=50;
+    var extra=base*pr/100,W=base+extra,std=null,nxt=null;
+    if(pr>0){var tr2=document.createElement('tr');tr2.innerHTML='<td>احتياطي للتوسع</td><td>'+pr+'% × '+f1(base)+'</td><td>'+f1(extra)+'</td>';tb.appendChild(tr2)}
     for(var k=0;k<STD.length;k++){if(STD[k]>=W-1e-9){std=STD[k];nxt=STD[k+1]||null;break}}
     $('wMm').innerHTML=f1(W)+' <small>مم</small>';
-    $('sumLine').innerHTML='<span dir="ltr" style="display:block;text-align:center"><b>W</b> = '+lines.join(' + ')+' = <b>'+f1(W)+'</b> mm = '+f1(W/10)+' cm</span>';
+    $('sumLine').innerHTML='<span dir="ltr" style="display:block;text-align:center"><b>W</b> = '+lines.join(' + ')+' = '+f1(base)+(pr>0?' ، + احتياطي '+pr+'% = <b>'+f1(W)+'</b>':' = <b>'+f1(W)+'</b>')+' mm = '+f1(W/10)+' cm</span>';
     if(std){
       $('wStd').innerHTML=std+' <small>مم</small>';
       $('status').className='status-bar ok';$('statusTxt').textContent='عرض التري المطلوب '+f1(W)+' مم، فخد أقرب مقاس قياسي أكبر منه: '+std+' مم ('+(std/10)+' سم).';
@@ -283,7 +289,7 @@ html body{font-weight:500}
       $('wStd').textContent='> 600 مم';$('status').className='status-bar bad';$('statusTxt').textContent='العرض المحسوب '+f1(W)+' مم أكبر من أكبر مقاس في القائمة (600 مم): وزّع الكابلات على أكتر من تري أو صفين.';$('stdNote').textContent='';
     }
   }
-  $('n').addEventListener('input',drawRows);
+  $('n').addEventListener('input',drawRows);$('rsv').addEventListener('input',calc);
   drawRows();
 })();
 </script>

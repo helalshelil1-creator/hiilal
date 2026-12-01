@@ -11,7 +11,7 @@ const I18N = {
             // Navbar
             "nav.home": "الرئيسية",
             "nav.tools": "الأدوات",
-            "nav.calculators": "الحاسبات",
+            "nav.calculators": "أدوات التوزيع",
             "nav.encyclopedia": "الموسوعة",
             "nav.content": "المحتوى",
             "nav.projects": "المشاريع",
@@ -161,7 +161,7 @@ const I18N = {
             // Navbar
             "nav.home": "Home",
             "nav.tools": "Tools",
-            "nav.calculators": "Calculators",
+            "nav.calculators": "Distribution Tools",
             "nav.encyclopedia": "Encyclopedia",
             "nav.content": "Content",
             "nav.projects": "Projects",
