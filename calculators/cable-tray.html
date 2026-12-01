@@ -199,7 +199,7 @@ html body{font-weight:500}
   <header>
     <div class="eyebrow"><span class="dot"></span>MEP · Cable Tray</div>
     <h1>حاسبة الكابل تري</h1>
-    <p class="sub">دخّل عدد الكابلات، ومقطع كل كابل وقطره الخارجي، وهتطلعلك عرض التري بطريقة مبنية على كود NEC (مع اعتبار المسافة بين الكابلات) مع خطوات الحساب.</p>
+    <p class="sub">اختار عدد الكابلات ونوع ومقطع كل كابل، والقطر الخارجي بيتجاب تلقائي من كتالوج كابلات السويدي، وهتطلعلك عرض التري بطريقة مبنية على كود NEC (مع اعتبار المسافة بين الكابلات) مع خطوات الحساب.</p>
   </header>
 
   <div class="card">
@@ -236,6 +236,7 @@ html body{font-weight:500}
   </div>
 
   <footer>
+    الأقطار الخارجية من كتالوج السويدي إلكتريك (Elsewedy Electric) Power Cables، قسم Low Voltage Cables، كابلات 0.6/1 kV نحاس Cu/XLPE/PVC غير مسلحة (جداول 1 و2 و3 و4 كور، صفحتي 82 و88)، وهي قيم تقريبية حسب الكتالوج وتتغير بحدود التصنيع؛ راجع داتا شيت المنتج الفعلي. المقاطع الغير موجودة في الجدول مش متاحة.<br>
     الطريقة مبنية على كود NEC (مع اعتبار المسافة بين الكابلات)، وحدود ملء التري في NEC 392.22 (قاعدة المسافة نفسها من الطريقة المبنية على NEC مش نص حرفي في 392.22): كابلات في صف واحد، مسافة بين كل كابلين تساوي القطر الأكبر (Ds)، ونص قطر عند الحافتين، ثم التقريب لأقرب مقاس قياسي. المقاسات القياسية المعروضة (50 / 100 / 150 / 200 / 250 / 300 / 400 / 500 / 600 مم) مقاسات شائعة؛ راجع المتاح عند المورد والكود المعتمد قبل التنفيذ.
     <div class="credit">
       © 2026 <strong>هلال شليل</strong> — </footer>
@@ -246,34 +247,43 @@ html body{font-weight:500}
 (function(){
   var HSTD=[50,75,100,150],CLR=10;
   var STD=[50,100,150,200,250,300,400,500,600];
-  var DEF=[[70,32],[95,36],[16,20]];
+  var TBL={"1": {"4": 6.5, "6": 7.0, "10": 7.7, "16": 8.7, "25": 10.0, "35": 11.1, "50": 12.6, "70": 14.4, "95": 16.1, "120": 17.7, "150": 19.7, "185": 21.8, "240": 24.6, "300": 27.4, "400": 30.6, "500": 34.6, "630": 38.9, "800": 43.8, "1000": 51.1}, "2": {"1.5": 9.1, "2.5": 10.0, "4": 11.0, "6": 12.2, "10": 13.4, "16": 15.4, "25": 18.9, "35": 21.1, "50": 20.9, "70": 22.9, "95": 26.6, "120": 30.1, "150": 32.9, "185": 37.5, "240": 41.6, "300": 45.0, "400": 50.7}, "3": {"1.5": 9.5, "2.5": 10.6, "4": 11.6, "6": 12.9, "10": 14.2, "16": 16.4, "25": 20.1, "35": 22.5, "50": 22.6, "70": 26.1, "95": 29.4, "120": 32.8, "150": 35.9, "185": 39.9, "240": 45.0, "300": 49.9, "400": 57.3, "500": 63.8}, "4": {"1.5": 10.3, "2.5": 11.4, "4": 12.6, "6": 14.0, "10": 15.5, "16": 17.9, "25": 22.1, "35": 24.8, "50": 26.3, "70": 30.4, "95": 33.1, "120": 37.2, "150": 41.7, "185": 46.7, "240": 52.5, "300": 58.1, "400": 66.7, "500": 74.2}, "4r": {"25/16": 21.2, "35/16": 23.2, "50/25": 26.1, "70/35": 30.2, "95/50": 32.6, "120/70": 35.5, "150/70": 39.3, "185/95": 44.2, "240/120": 49.7, "300/150": 55.0, "400/185": 62.7, "500/240": 70.1}};
+  var TNAME={"1":"1 كور","2":"2 كور","3":"3 كور","4":"4 كور","4r":"4 كور (نيوترال مخفض)"};
+  var DEF=[['1','120'],['1','95'],['1','70']];
   var $=function(id){return document.getElementById(id)};
   function f1(x){return (Math.round(x*10)/10).toString().replace(/\.0$/,'')}
+  function fillSizes(row,want){
+    var t=row.querySelector('.ct').value,sel=row.querySelector('.cs'),cur=want||sel.value,ks=Object.keys(TBL[t]);
+    sel.innerHTML=ks.map(function(k){return '<option value="'+k+'">'+k+'</option>'}).join('');
+    sel.value=ks.indexOf(cur)>=0?cur:ks[Math.min(ks.length-1,ks.indexOf('95')>=0?ks.indexOf('95'):0)];
+  }
   function drawRows(){
     var n=Math.max(1,Math.min(30,parseInt($('n').value,10)||1));
     var box=$('rows'),old=[];
-    box.querySelectorAll('.crow').forEach(function(r){old.push([r.querySelector('.cs').value,r.querySelector('.cd').value])});
+    box.querySelectorAll('.crow').forEach(function(r){old.push([r.querySelector('.ct').value,r.querySelector('.cs').value])});
     box.innerHTML='';
     for(var i=0;i<n;i++){
-      var v=old[i]||(DEF[i]?[DEF[i][0],DEF[i][1]]:['','']);
+      var v=old[i]||(DEF[i]?DEF[i]:['1','95']);
       var d=document.createElement('div');d.className='crow';
-      d.innerHTML='<div class="cn">كابل '+(i+1)+'</div><div class="row2"><div class="field"><label>المقطع (مم²)</label><input type="number" class="cs" step="any" inputmode="decimal" value="'+v[0]+'"></div><div class="field"><label>القطر الخارجي (مم)</label><input type="number" class="cd" step="any" inputmode="decimal" value="'+v[1]+'"></div></div>';
+      var to='';for(var t in TNAME)to+='<option value="'+t+'"'+(t===v[0]?' selected':'')+'>'+TNAME[t]+'</option>';
+      d.innerHTML='<div class="cn">كابل '+(i+1)+'</div><div class="row2"><div class="field"><label>النوع (Cu/XLPE/PVC)</label><select class="ct">'+to+'</select></div><div class="field"><label>المقطع (مم²)</label><select class="cs"></select></div></div><div class="hint-box cdn"></div>';
       box.appendChild(d);
+      fillSizes(d,v[1]);
     }
-    box.querySelectorAll('input').forEach(function(e){e.addEventListener('input',calc)});
+    box.querySelectorAll('select').forEach(function(e){e.addEventListener('change',function(){if(e.classList.contains('ct'))fillSizes(e.closest('.crow'));calc()})});
     calc();
   }
   function calc(){
     var rows=[].slice.call(document.querySelectorAll('.crow')),C=[],ok=true;
-    rows.forEach(function(r,i){var s=parseFloat(r.querySelector('.cs').value),d=parseFloat(r.querySelector('.cd').value);if(!(d>0))ok=false;C.push({s:s,d:d})});
+    rows.forEach(function(r,i){var t=r.querySelector('.ct').value,k=r.querySelector('.cs').value,d=TBL[t][k];if(!(d>0))ok=false;C.push({s:k,t:t,d:d});r.querySelector('.cdn').textContent='القطر الخارجي من كتالوج السويدي: '+d+' مم'});
     var tb=$('steps');tb.innerHTML='';
-    if(!ok||!C.length){$('wMm').textContent='—';$('hMm').textContent='—';$('finalSz').textContent='—';$('wStd').textContent='—';$('status').className='status-bar bad';$('statusTxt').textContent='دخّل القطر الخارجي لكل كابل (أكبر من صفر).';$('sumLine').textContent='';$('stdNote').textContent='';return}
+    if(!ok||!C.length){$('wMm').textContent='—';$('hMm').textContent='—';$('finalSz').textContent='—';$('wStd').textContent='—';$('status').className='status-bar bad';$('statusTxt').textContent='اختار نوع ومقطع كل كابل.';$('sumLine').textContent='';$('stdNote').textContent='';return}
     var tot=0,lines=[];
     function add(name,calc,v){tot+=v;lines.push(f1(v));var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td>'+calc+'</td><td>'+f1(v)+'</td>';tb.appendChild(tr)}
     var first=C[0],last=C[C.length-1];
     add('حافة أولى','½ × '+f1(first.d),first.d/2);
     for(var i=0;i<C.length;i++){
-      add('كابل '+(i+1)+(isNaN(C[i].s)?'':' ('+f1(C[i].s)+' مم²)'),'القطر '+f1(C[i].d),C[i].d);
+      add('كابل '+(i+1)+' ('+TNAME[C[i].t]+' '+C[i].s+' مم²)','القطر (كتالوج) '+f1(C[i].d),C[i].d);
       if(i<C.length-1){var g=Math.max(C[i].d,C[i+1].d);add('مسافة بين '+(i+1)+' و'+(i+2)+' (Ds)','أكبر من '+f1(C[i].d)+' و'+f1(C[i+1].d),g)}
     }
     add('حافة أخيرة','½ × '+f1(last.d),last.d/2);
