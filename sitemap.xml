@@ -129,6 +129,18 @@
     </url>
 
     <url>
+        <loc>https://hiilal.vercel.app/calculators/saudi-development-project-load.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://hiilal.vercel.app/calculators/max-circuit-length.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
         <loc>https://hiilal.vercel.app/calculators/generator-sizing.html</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>

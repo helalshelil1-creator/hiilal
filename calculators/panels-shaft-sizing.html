@@ -226,6 +226,10 @@ html body{font-weight:500}
         <input type="number" id="rs" value="12" step="1" inputmode="decimal">
       </div>
       <div class="field">
+        <label>معامل إضافي لعرض التري <span class="hint">— اختياري، افتراضي 1: الجملة في المحاضرة مقطوعة عند "في 2"</span></label>
+        <input type="number" id="tf" value="1" step="any" inputmode="decimal">
+      </div>
+      <div class="field">
         <label>طول الكابل من الرسومات (م) <span class="hint">— </span></label>
         <input type="number" id="len" value="100" step="any" inputmode="decimal">
       </div>
@@ -244,7 +248,7 @@ html body{font-weight:500}
   </div>
 
   <footer>
-    المصدر: المحاضرة 18 من دبلومة التوزيع 2022: اللوحات الفرعية حوالي 100 سم عرض و30 عمق، لوحات SMDB حوالي 150 و40، لوحات MDB لحد 300 سم عرض و60 عمق حسب عدد المفاتيح. عرض التري المبدئي = عدد الكابلات الصاعدة × متوسط 4 سم للكابل. زيادة حوالي 10% على أطوال الكابلات من الرسومات. الأرقام تقريبية من المحاضرة ومش بتشمل مسافات الخدمة والتهوية، ولازم تراجع كتالوج اللوحة والتري الفعلي.
+    المصدر: المحاضرة 18 من دبلومة التوزيع 2022: اللوحات الفرعية حوالي 100 سم عرض و30 عمق، لوحات SMDB حوالي 150 و40، لوحات MDB لحد 300 سم عرض و60 عمق حسب عدد المفاتيح. عرض التري المبدئي = عدد الكابلات الصاعدة × متوسط 4 سم للكابل (الجملة في المحاضرة مقطوعة عند "في 2"، ولذلك المعامل الإضافي اختياري وافتراضيه 1). زيادة حوالي 10% على أطوال الكابلات من الرسومات. الأرقام تقريبية من المحاضرة ومش بتشمل مسافات الخدمة والتهوية، ولازم تراجع كتالوج اللوحة والتري الفعلي.
     <div class="credit">
       © 2026 <strong>هلال شليل</strong> — </div>
   </footer>
@@ -261,16 +265,16 @@ html body{font-weight:500}
   var TBL={};
   function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td>'+calc+'</td><td>'+val+'</td>';$('steps').appendChild(tr)}
   function calc(){
-    $('steps').innerHTML='';var ns=Math.max(0,Math.round(+$('ns').value||0)),nm=Math.max(0,Math.round(+$('nm').value||0)),nd=Math.max(0,Math.round(+$('nd').value||0)),wd=+$('wd').value||0,rs=Math.max(0,Math.round(+$('rs').value||0)),len=+$('len').value||0;
+    $('steps').innerHTML='';var ns=Math.max(0,Math.round(+$('ns').value||0)),nm=Math.max(0,Math.round(+$('nm').value||0)),nd=Math.max(0,Math.round(+$('nd').value||0)),wd=+$('wd').value||0,rs=Math.max(0,Math.round(+$('rs').value||0)),tf=+$('tf').value>0?+$('tf').value:1,len=+$('len').value||0;
     if(wd<0||wd>300){$('status').className='status-bar bad';$('statusTxt').textContent='عرض لوحة MDB في المحاضرة لحد 300 سم.';return}
-    var front=ns*100+nm*150+nd*wd,depth=nd>0?60:nm>0?40:ns>0?30:0,tray=rs*4,ln=len*1.1;
+    var front=ns*100+nm*150+nd*wd,depth=nd>0?60:nm>0?40:ns>0?30:0,tray=rs*4*tf,ln=len*1.1;
     addStep('لوحات فرعية',ns+' × 100 سم',f1(ns*100)+' سم');addStep('لوحات SMDB',nm+' × 150 سم',f1(nm*150)+' سم');addStep('لوحات MDB',nd+' × '+f1(wd)+' سم',f1(nd*wd)+' سم');
-    addStep('عرض التري المبدئي في الشافت',rs+' كابل × 4 سم (متوسط من المحاضرة)',f1(tray)+' سم');
+    addStep('عرض التري المبدئي في الشافت',rs+' كابل × 4 سم (متوسط من المحاضرة)'+(tf!==1?' × '+f1(tf)+' (معامل مُدخل)':''),f1(tray)+' سم');
     addStep('طول الكابل بعد الزيادة','+10% من الطول (للثني والتوصيل)',f1(Math.round(ln*10)/10)+' م');
 $('rF').textContent=f1(front);$('rD').textContent=f1(depth);$('rT').textContent=f1(tray);$('rL').textContent=f1(Math.round(ln*10)/10);
     $('status').className='status-bar ok';$('statusTxt').textContent='مجموع عروض اللوحات '+f1(front)+' سم (بدون مسافات الخدمة)، أكبر عمق '+f1(depth)+' سم، تري الشافت '+f1(tray)+' سم.';
   }
-  ['ns','nm','nd','wd','rs','len'].forEach(function(i){$(i).addEventListener('input',calc)});
+  ['ns','nm','nd','wd','rs','tf','len'].forEach(function(i){$(i).addEventListener('input',calc)});
   calc();
 })();
 </script>
