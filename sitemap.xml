@@ -129,6 +129,42 @@
     </url>
 
     <url>
+        <loc>https://hiilal.vercel.app/calculators/nec-demand-load.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://hiilal.vercel.app/calculators/motor-sizing.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://hiilal.vercel.app/calculators/elcb-leakage.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://hiilal.vercel.app/calculators/diversity-factor-iec61439.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://hiilal.vercel.app/calculators/voltage-unbalance.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://hiilal.vercel.app/calculators/circuit-breaker-cable-conduit.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
         <loc>https://hiilal.vercel.app/calculators/sockets-circuits.html</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>

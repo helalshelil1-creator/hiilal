@@ -12,7 +12,7 @@
    
 ======================================== */
 
-const CACHE_VERSION = 'v3.5.149';
+const CACHE_VERSION = 'v3.5.155';
 const STATIC_CACHE = `eng-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `eng-runtime-${CACHE_VERSION}`;
 
@@ -97,6 +97,12 @@ const CORE_ASSETS = [
     // Calculators
     "./calculators/cable-breaker.html",
     "./calculators/cable-tray.html",
+    "./calculators/nec-demand-load.html",
+    "./calculators/motor-sizing.html",
+    "./calculators/elcb-leakage.html",
+    "./calculators/diversity-factor-iec61439.html",
+    "./calculators/voltage-unbalance.html",
+    "./calculators/circuit-breaker-cable-conduit.html",
     "./calculators/sockets-circuits.html",
     "./calculators/lighting-circuits.html",
     "./calculators/saudi-development-project-load.html",
