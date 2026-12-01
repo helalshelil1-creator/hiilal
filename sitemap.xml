@@ -129,6 +129,30 @@
     </url>
 
     <url>
+        <loc>https://hiilal.vercel.app/calculators/mcc-starting-current.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://hiilal.vercel.app/calculators/busbar-ats.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://hiilal.vercel.app/calculators/transformer-sizing.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://hiilal.vercel.app/calculators/power-factor-correction.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
         <loc>https://hiilal.vercel.app/mep-hub/index.html</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
