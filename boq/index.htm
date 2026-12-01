@@ -326,6 +326,12 @@ tbody td{padding:12px 9px;border-bottom:1px solid #eaeef3;text-align:center;vert
 tbody tr:nth-child(even){background:#fafcfe}
 tbody tr:hover{background:#f0f6ff}
 tbody td.desc{text-align:right;font-weight:600;color:var(--navy)}
+    /* صور البنود (بند ٣ — صور مرخصة حقيقية بمصدرها) */
+    .boq-item-photo{display:flex;gap:8px;align-items:flex-start;margin-bottom:6px}
+    .boq-item-photo img{width:84px;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff;flex:none}
+    .boq-item-photo .credit{font-size:10px;font-weight:400;color:#8a94a3;line-height:1.5}
+    .boq-item-photo .credit a{color:inherit;text-decoration:underline dotted}
+
 tbody td.spec{text-align:right;font-size:12.6px;color:var(--muted);font-weight:400}
 tbody td.money{font-weight:700;font-variant-numeric:tabular-nums;direction:ltr}
 tbody td.total{font-weight:900;color:var(--green);background:#f2fbf6;font-size:14.5px}
@@ -1912,7 +1918,7 @@ document.addEventListener('blur',function(e){var c=e.target.classList&&e.target.
 // ===== مسودة تلقائية محلية (حفظ واسترجاع اختيارات المقاس/الماركة/الكمية/السعر) =====
 (function(){
   var DRAFT_KEY='boq_draft';
-  var BOQ_DRAFT_VERSION='v3.5.113'; // يتغير مع أي تحديث أسعار/بنود حتى لا تُطبق مسودة قديمة على أسعار متغيرة
+  var BOQ_DRAFT_VERSION='v3.5.114'; // يتغير مع أي تحديث أسعار/بنود حتى لا تُطبق مسودة قديمة على أسعار متغيرة
   var restoring=false;
   function rows(){ return [].slice.call(document.querySelectorAll('tr[data-price]')); }
   function save(){
@@ -2097,5 +2103,42 @@ document.addEventListener('blur',function(e){var c=e.target.classList&&e.target.
 
 </script>
 
+
+<script>
+/* صور بنود BOQ — دفعة ١ (بنود القسم ١): صور حقيقية مرخصة من Wikimedia Commons/Openverse بالمصدر والرخصة.
+   الربط بنص البند وليس برقمه حتى لا يتأثر أي ترتيب. البنود بدون صورة لا يتغير فيها شيء. */
+var BOQ_IMAGES={
+"لوحة إنذار حريق معنونة 2 لوب":{f:"boq-01-fire-alarm-panel.jpg",a:"Masanalv",l:"CC BY-SA 3.0",s:"https://commons.wikimedia.org/wiki/File%3AAddressablePanelOfFireDetectionSystem.JPG",n:"لوحة معنونة COFEM — صورة توضيحية للنوع"},
+"لوحة بيان / مكرر (Repeater Panel)":{f:"boq-13-repeater-panel.jpg",a:"OX67DB",l:"ملكية عامة",s:"https://commons.wikimedia.org/wiki/File%3AOmniflex_Fire_Alarm_Annunciator_Panel.JPG",n:"لوحة مكرر Omniflex بمؤشرات zones"},
+"كاشف شعاع (Beam Detector) للمساحات الكبيرة":{f:"boq-11-beam-detector.jpg",a:"Georg Pik",l:"CC0",s:"https://commons.wikimedia.org/wiki/File%3ABeam_smoke_detector_%2801%29.JPG",n:"كاشف شعاع مثبت عند السقف"},
+"كاشف حرارة معنون":{f:"boq-03-heat-detector.jpg",a:"Ps14159",l:"CC BY-SA 4.0",s:"https://commons.wikimedia.org/wiki/File%3ACollection_of_Gent_System_3400_Products.jpg",n:"كاشف حرارة GENT — قصّ من صورة مجموعة (مشتق موثق)"},
+"كاشف دخان ضوئي معنون":{f:"boq-02-smoke-detector.jpg",a:"Andy Mabbett",l:"CC BY-SA 4.0",s:"https://commons.wikimedia.org/wiki/File%3AFireAngel_smoke_detector_system_-_2021-07-07_-_Andy_Mabbett_-_03.jpg",n:"كاشف ضوئي منزلي — صورة توضيحية للنوع، البند معنون HST"},
+"كاسر زجاج (Manual Call Point)":{f:"boq-04-manual-call-point.jpg",a:"Ps14159",l:"CC BY-SA 4.0",s:"https://commons.wikimedia.org/wiki/File%3AGent_1102_Manual_Call_Point.jpg",n:"كاسر زجاج GENT أحمر، واجهة أمامية"},
+"صفارة إنذار مع فلاش":{f:"boq-05-sounder-strobe.jpg",a:"Baron Maddock",l:"CC BY 4.0",s:"https://commons.wikimedia.org/wiki/File%3ASystem_Sensor_SpectrAlert_Advance_low_frequency_horn-strobe_fire_alarm_notification_device.jpg",n:"صفارة مع فلاش System Sensor SpectrAlert"},
+"مفتاح تدفق وتامبر للمحابس (ربط مع لوحة الإنذار)":{f:"boq-18-flow-tamper-switch.jpg",a:"Sebastiansmartguy101",l:"CC BY-SA 4.0",s:"https://commons.wikimedia.org/wiki/File%3AGeorge_Manson_flow_switch.jpg",n:"مفتاح تدفق وتامبر على رايزر رشاشات"},
+"بطاريات احتياطية للوحات":{f:"boq-08-backup-batteries.jpg",a:"Paxtonphan",l:"CC BY-SA 4.0",s:"https://commons.wikimedia.org/wiki/File%3A12V_VRLA_Gel_Battery.jpg",n:"بطارية 12V VRLA — البند 24V (2×12V)، تظهر وحدة واحدة"},
+"مواسير وحوامل وكلبسات تثبيت":{f:"boq-16-conduits-supports.jpg",a:"MTA Capital Construction Mega Projects",l:"CC BY 2.0",s:"https://commons.wikimedia.org/wiki/File%3AConduit_installation_under_the_lower_level_track_platform_in_the_west_cavern._%28CM007%2C_07-17-2018%29_%2828645813217%29.jpg",n:"مشهد تركيب مواسير على حوامل — البند مقطوعية مجموعة"},
+"قواعد الكواشف ومقاومات نهاية الخط":{f:"boq-17-detector-bases.jpg",a:"Ps14159",l:"CC BY-SA 4.0",s:"https://commons.wikimedia.org/wiki/File%3ASMS_72341-25NM_Detector_with_SMS_AD200_Addressable_Base.jpg",n:"قاعدة كاشف معنونة SMS AD200 — القاعدة هي الموضوع"},
+"علب توصيل وتفريع":{f:"boq-15-junction-boxes.jpg",a:"Leotard",l:"CC0",s:"https://commons.wikimedia.org/wiki/File%3AElectrical_box03.jpg",n:"علب بلاستيك دائرية — صورة نوع، البند مقاوم للحريق"},
+"كابل إنذار حريق محجب":{f:"boq-06-fire-alarm-cable.jpg",a:"Olaf",l:"CC BY 3.0",s:"https://commons.wikimedia.org/wiki/File%3ACable_Drum_%28259330823%29.jpeg",n:"بكرة كابل — صورة توضيحية لبند بالمتر"}
+};
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('table[data-section="1"] tr').forEach(function(tr){
+    var td=tr.querySelector('td.desc'); if(!td) return;
+    var first=td.firstChild; if(!first||first.nodeType!==3) return;
+    var key=first.textContent.trim(); var m=BOQ_IMAGES[key]; if(!m) return;
+    if(td.querySelector('.boq-item-photo')) return;
+    var wrap=document.createElement('div'); wrap.className='boq-item-photo';
+    var img=document.createElement('img'); img.src='../assets/boq/batch1/'+m.f; img.alt=key; img.loading='lazy'; img.decoding='async'; img.title=m.n;
+    img.onerror=function(){wrap.remove();};
+    var cr=document.createElement('div'); cr.className='credit';
+    var a=document.createElement('a'); a.href=m.s; a.target='_blank'; a.rel='noopener'; a.textContent=m.a;
+    cr.appendChild(document.createTextNode('الصورة: ')); cr.appendChild(a);
+    cr.appendChild(document.createTextNode(' — '+m.l+' — Wikimedia Commons'));
+    wrap.appendChild(img); wrap.appendChild(cr);
+    td.insertBefore(wrap, first);
+  });
+});
+</script>
 </body>
 </html>
