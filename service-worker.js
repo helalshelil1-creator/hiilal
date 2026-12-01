@@ -12,7 +12,7 @@
    
 ======================================== */
 
-const CACHE_VERSION = 'v3.5.157';
+const CACHE_VERSION = 'v3.5.163';
 const STATIC_CACHE = `eng-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `eng-runtime-${CACHE_VERSION}`;
 
@@ -97,6 +97,12 @@ const CORE_ASSETS = [
     // Calculators
     "./calculators/cable-breaker.html",
     "./calculators/cable-tray.html",
+    "./calculators/lightning-protection-iec62305.html",
+    "./calculators/earthing-reference.html",
+    "./calculators/earth-resistance-bs7430.html",
+    "./calculators/short-circuit-mva-pu.html",
+    "./calculators/earthing-conductor-size.html",
+    "./calculators/street-lighting-layout.html",
     "./calculators/demand-factors-egypt.html",
     "./calculators/cable-correction-factors.html",
     "./calculators/nec-demand-load.html",
