@@ -232,6 +232,10 @@ html body{font-weight:500}
   <div class="card">
     <div class="card-head">معاملات كهربية<span class="tag">PARAMS</span></div>
     <div class="card-body">
+      <div class="field">
+        <label>مصدر جداول سعة الكابل</label>
+        <select id="src"><option value="bs">BS 7671 نحاس PVC طريقة C (الافتراضي)</option><option value="pvc-buried">كتالوج السويدي 2025 (مؤقت لحد ما الكتالوج العربي يوصل) نحاس PVC مدفون</option><option value="pvc-duct">كتالوج السويدي 2025 (مؤقت لحد ما الكتالوج العربي يوصل) نحاس PVC في مواسير</option><option value="pvc-air">كتالوج السويدي 2025 (مؤقت لحد ما الكتالوج العربي يوصل) نحاس PVC في الهواء</option><option value="xlpe-buried">كتالوج السويدي 2025 (مؤقت لحد ما الكتالوج العربي يوصل) نحاس XLPE مدفون</option><option value="xlpe-duct">كتالوج السويدي 2025 (مؤقت لحد ما الكتالوج العربي يوصل) نحاس XLPE في مواسير</option><option value="xlpe-air">كتالوج السويدي 2025 (مؤقت لحد ما الكتالوج العربي يوصل) نحاس XLPE في الهواء</option></select>
+      </div>
       <div class="row2">
         <div class="field">
           <label>معامل القدرة (cosφ)</label>
@@ -304,7 +308,7 @@ html body{font-weight:500}
   </div>
 
   <footer>
-    القيم المرجعية (السعة الحرارية وmV/A/m) من جداول BS 7671 رقم 4D2A و4D2B (كابل متعدد القلوب نحاس PVC 70°م، الطريقة C، حرارة محيط 30°م، كما تنقلها Eland Cables). لا تنطبق على XLPE أو الألمنيوم أو الكابلات المدفونة أو طرق التركيب الأخرى. ورسوم القاطع والكابل توضيحية وليست بديلاً عن الداتاشيت الفعلي —
+    مصدر السعة قابل للتبديل بين BS 7671 وكتالوج السويدي 2025 (مؤقت، الأرقام أعلى من المحاضرة وترقيم الجداول مختلف). عند اختيار السويدي بتتحسب السعة من الكتالوج (2 قلب لفاز واحد و3 قلوب لـ3 فاز) وmV/A/m من BS 7671. القيم المرجعية (السعة الحرارية وmV/A/m) من جداول BS 7671 رقم 4D2A و4D2B (كابل متعدد القلوب نحاس PVC 70°م، الطريقة C، حرارة محيط 30°م، كما تنقلها Eland Cables). لا تنطبق على XLPE أو الألمنيوم أو الكابلات المدفونة أو طرق التركيب الأخرى. ورسوم القاطع والكابل توضيحية وليست بديلاً عن الداتاشيت الفعلي —
     راجعها مع الداتاشيت والكود المصري (ECP 2015) قبل التنفيذ النهائي.
     <div class="credit">
       © 2026 <strong>هلال شليل</strong> — </footer>
@@ -331,9 +335,11 @@ const CABLE = [
   [185, 392, 341, 0.29, 0.25],
   [240, 461, 403, 0.24, 0.21],
 ];
+const SEW={"PVC": {"2": {"1.5": [34, 25, 21], "2.5": [43, 33, 29], "4": [57, 42, 41], "6": [72, 53, 52], "10": [93, 73, 69], "16": [122, 86, 92], "25": [156, 114, 121], "35": [189, 137, 149], "50": [236, 165, 186], "70": [287, 204, 230], "95": [346, 249, 287], "120": [396, 287, 336], "150": [443, 325, 383], "185": [503, 373, 446], "240": [582, 439, 528], "300": [653, 497, 601], "400": [741, 570, 699]}, "3": {"1.5": [27, 21, 20], "2.5": [35, 27, 24], "4": [46, 36, 34], "6": [59, 43, 43], "10": [78, 57, 59], "16": [98, 71, 80], "25": [130, 94, 102], "35": [156, 114, 125], "50": [189, 136, 151], "70": [232, 169, 191], "95": [278, 205, 235], "120": [315, 234, 270], "150": [354, 266, 310], "185": [399, 303, 357], "240": [462, 357, 423], "300": [521, 406, 486], "400": [593, 468, 567], "500": [668, 534, 650]}}, "XLPE": {"2": {"1.5": [41, 31, 28], "2.5": [50, 39, 38], "4": [68, 49, 52], "6": [86, 64, 67], "10": [112, 85, 89], "16": [144, 102, 118], "25": [188, 133, 154], "35": [227, 162, 189], "50": [276, 193, 230], "70": [337, 236, 286], "95": [405, 288, 357], "120": [463, 336, 419], "150": [519, 378, 478], "185": [590, 438, 560], "240": [682, 513, 663], "300": [767, 582, 757], "400": [872, 673, 884]}, "3": {"1.5": [31, 25, 23], "2.5": [42, 33, 34], "4": [54, 39, 44], "6": [68, 49, 53], "10": [89, 65, 72], "16": [116, 82, 95], "25": [153, 110, 126], "35": [184, 132, 156], "50": [220, 157, 186], "70": [270, 195, 236], "95": [324, 236, 290], "120": [368, 272, 337], "150": [410, 307, 383], "185": [464, 351, 441], "240": [537, 414, 524], "300": [605, 471, 602], "400": [688, 547, 701], "500": [776, 625, 806]}}};
+const SRCL={"bs": "BS 7671 نحاس PVC طريقة C", "pvc-buried": "كتالوج السويدي 2025 (مؤقت لحد ما الكتالوج العربي يوصل) نحاس PVC مدفون", "pvc-duct": "كتالوج السويدي 2025 (مؤقت لحد ما الكتالوج العربي يوصل) نحاس PVC في مواسير", "pvc-air": "كتالوج السويدي 2025 (مؤقت لحد ما الكتالوج العربي يوصل) نحاس PVC في الهواء", "xlpe-buried": "كتالوج السويدي 2025 (مؤقت لحد ما الكتالوج العربي يوصل) نحاس XLPE مدفون", "xlpe-duct": "كتالوج السويدي 2025 (مؤقت لحد ما الكتالوج العربي يوصل) نحاس XLPE في مواسير", "xlpe-air": "كتالوج السويدي 2025 (مؤقت لحد ما الكتالوج العربي يوصل) نحاس XLPE في الهواء"};
 const BREAKERS = [6,10,16,20,25,32,40,50,63,80,100,125,160,200,250,315,400];
 
-const ids = ['loadType','system','voltage','kw','iknown','pf','eff','margin','cg','length','maxvd'];
+const ids = ['src','loadType','system','voltage','kw','iknown','pf','eff','margin','cg','length','maxvd'];
 const el = {};
 ids.forEach(id => el[id] = document.getElementById(id));
 const effFieldDiv = document.getElementById('effField');
@@ -472,8 +478,14 @@ function compute(){
   let breaker = BREAKERS.find(b => b >= ib) || null;
   const checkAgainst = breaker || ib;
 
+  const srcv = el.src.value, sp = srcv.split('-'), sci = {buried:0,duct:1,air:2}[sp[1]];
   const rows = CABLE.map(([size, a1, a3, mv1, mv3]) => {
-    const amp = threePhase ? a3 : a1;
+    let amp = threePhase ? a3 : a1;
+    if(srcv !== 'bs'){
+      const t = SEW[sp[0].toUpperCase()][threePhase ? '3' : '2'][String(size)];
+      if(!t) return null;
+      amp = t[sci];
+    }
     const derated = amp * cg;
     const ampOK = derated >= checkAgainst;
     const mvam = threePhase ? mv3 : mv1;
@@ -481,7 +493,7 @@ function compute(){
     const vdPct = voltage > 0 ? (vdV / voltage) * 100 : 0;
     const vdOK = vdPct <= maxvd;
     return {size, amp, derated, ampOK, vdPct, vdOK, suitable: ampOK && vdOK};
-  });
+  }).filter(Boolean);
   const rec = rows.find(r => r.suitable);
 
   document.getElementById('outFlc').innerHTML = flc.toFixed(1) + ' <small>A</small>';
@@ -497,7 +509,7 @@ function compute(){
 
   if(rec){
     document.getElementById('cableSvg').innerHTML = cableSVG(rec.size, threePhase);
-    document.getElementById('cableCaption').innerHTML = `<b>${rec.size} مم²</b> · Cu/PVC · ${threePhase? '3 أوجه+أرضي':'طور+أرضي'}`;
+    document.getElementById('cableCaption').innerHTML = `<b>${rec.size} مم²</b> · ${srcv==='bs'?'Cu/PVC':'السويدي 2025 '+sp[0].toUpperCase()} · ${threePhase? '3 أوجه+أرضي':'طور+أرضي'}`;
   } else {
     document.getElementById('cableSvg').innerHTML = cableSVG(CABLE[CABLE.length-1][0], threePhase);
     document.getElementById('cableCaption').textContent = 'لا يوجد مقاس مناسب ضمن الجدول';
