@@ -129,6 +129,18 @@
     </url>
 
     <url>
+        <loc>https://hiilal.vercel.app/calculators/short-circuit-iec60909.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://hiilal.vercel.app/calculators/voltage-drop.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
         <loc>https://hiilal.vercel.app/calculators/egypt-load-demand.html</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
