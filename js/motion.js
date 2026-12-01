@@ -165,6 +165,7 @@
       });
       // أرقام إحصائيات الهب: "12" أو "+40" أو "40+"
       document.querySelectorAll(".stat .v:not(.mo-counted)").forEach(function (el) {
+        if (el.id) { el.classList.add("mo-counted"); return; } // نتائج الحاسبات بتتحدث بالحساب، مش عدّاد
         var m = (el.textContent || "").trim().match(/^\+?(\d+)\+?$/);
         if (!m) { el.classList.add("mo-counted"); return; }
         var suf = el.textContent.indexOf("+") > -1 ? "+" : "";
