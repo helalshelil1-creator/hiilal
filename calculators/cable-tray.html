@@ -296,16 +296,16 @@ html body{font-weight:500}
     for(i2=0;i2<HSTD.length;i2++){if(HSTD[i2]>=need-1e-9){hMin=HSTD[i2];break}}
     if(hMin!==null){hRec=(dmax>30&&hMin<100)?100:hMin}
     var tr3=document.createElement('tr');tr3.innerHTML='<td>ارتفاع التري (طبقة واحدة)</td><td>أكبر قطر '+f1(dmax)+' + خلوص '+CLR+' = '+f1(need)+' ← أقل ارتفاع قياسي '+(hMin||'—')+(hRec&&hRec!==hMin?' ، موصى به '+hRec+' (قطر أكبر من 30 مم: مكان للثني والسحب)':'')+'</td><td>'+(hRec||'—')+'</td>';tb.appendChild(tr3);
-    $('hMm').innerHTML=hRec?hRec+' <small>مم</small>':'> 150 مم';
-    $('wMm').innerHTML=f1(W)+' <small>مم</small>';
+    $('hMm').innerHTML=hRec?f1(hRec/10)+' سم <small>('+hRec+' مم)</small>':'> 15 سم';
+    $('wMm').innerHTML=f1(W/10)+' سم <small>('+f1(W)+' مم)</small>';
     $('sumLine').innerHTML='<span dir="ltr" style="display:block;text-align:center"><b>W</b> = '+lines.join(' + ')+' = '+f1(base)+(pr>0?' + reserve '+pr+'% = <b>'+f1(W)+'</b>':' = <b>'+f1(W)+'</b>')+' mm = '+f1(W/10)+' cm</span>';
     if(std){
-      $('wStd').innerHTML=std+' <small>مم</small>';$('finalSz').textContent=hRec?std+' × '+hRec+' مم':std+' × ؟';
+      $('wStd').innerHTML=f1(std/10)+' سم <small>('+std+' مم)</small>';$('finalSz').innerHTML=hRec?f1(std/10)+' × '+f1(hRec/10)+' سم <small>('+std+' × '+hRec+' مم)</small>':f1(std/10)+' × ؟';
       $('status').className='status-bar ok';$('statusTxt').textContent='عرض التري المطلوب '+f1(W)+' مم، فخد أقرب مقاس قياسي أكبر منه: '+std+' مم ('+(std/10)+' سم).';
       $('stdNote').textContent=nxt?'المقاس اللي بعده: '+nxt+' مم ('+(nxt/10)+' سم) لو عايز هامش للتوسع.':'';
       if(!nxt)$('stdNote').textContent='';
     }else{
-      $('wStd').textContent='> 600 مم';$('finalSz').textContent='—';$('status').className='status-bar bad';$('statusTxt').textContent='العرض المحسوب '+f1(W)+' مم أكبر من أكبر مقاس في القائمة (600 مم): وزّع الكابلات على أكتر من تري أو صفين.';$('stdNote').textContent='';
+      $('wStd').textContent='> 60 سم';$('finalSz').textContent='—';$('status').className='status-bar bad';$('statusTxt').textContent='العرض المحسوب '+f1(W)+' مم أكبر من أكبر مقاس في القائمة (600 مم): وزّع الكابلات على أكتر من تري أو صفين.';$('stdNote').textContent='';
     }
   }
   $('n').addEventListener('input',drawRows);$('rsv').addEventListener('input',calc);
