@@ -207,7 +207,7 @@ html body{font-weight:500}
     <div class="card-body">
       <div class="field" id="w_rw">
         <label>نوع الحمل</label>
-        <select id="rw"><option value="li">إنارة (جدول 13/2)</option><option value="so">مآخذ (بريزات)</option><option value="fx">أجهزة ثابتة (غير محركات وسخانات وطهي)</option><option value="ck">أجهزة طهي ثابتة (غير متحقق بالكامل)</option><option value="mo">محركات</option><option value="ht">سخانات لحظية</option><option value="ct">سخانات مستمرة التشغيل</option></select>
+        <select id="rw"><option value="li">إنارة (جدول 13/2)</option><option value="so">مآخذ (بريزات)</option><option value="fx">أجهزة ثابتة (غير محركات وسخانات وطهي)</option><option value="ck">أجهزة طهي ثابتة</option><option value="mo">محركات</option><option value="ht">سخانات لحظية</option><option value="ct">سخانات مستمرة التشغيل</option></select>
       </div>
       <div class="field" id="w_bd">
         <label>نوع المبنى</label>
@@ -236,7 +236,7 @@ html body{font-weight:500}
   </div>
 
   <footer>
-    المصدر: المحاضرة 8: جدول (13/2) معاملات الطلب للإنارة (عمارة 50%، وحدة سكنية 66%، فنادق صغيرة 75%، مكاتب ومتاجر 90%) وجدول (12/2) لتقدير تيار الأحمال في المباني، مقروءين من صورة الصفحة. الكود المصري (طبعة المحاضرة)، غير متحقق بالكامل من كتاب الكود. صف أجهزة الطهي الثابتة متعلم غير متحقق بالكامل. جدول المآخذ للفنادق بيذكر بديل 75% من إجمالي مآخذ الأماكن العامة (مش محسوب). جدول المآخذ المقروء من الصورة: 100% للأكبر + 40% للباقي (عمارة ووحدة وفنادق) و100% للأكبر + 75% للباقي (مكاتب)، القيم كلها مأخوذة من الصورة مباشرة.
+    المصدر: المحاضرة 8: جدول (13/2) معاملات الطلب للإنارة (عمارة 50%، وحدة سكنية 66%، فنادق صغيرة 75%، مكاتب ومتاجر 90%) وجدول (12/2) لتقدير تيار الأحمال في المباني، مقروءين من صورة الصفحة. الكود المصري (طبعة المحاضرة)، غير متحقق بالكامل من كتاب الكود. الصفوف كلها اتأكدت من صور مقرّبة للجدول. جدول المآخذ للفنادق بيذكر بديل 75% من إجمالي مآخذ الأماكن العامة (مش محسوب). جدول المآخذ المقروء من الصورة: 100% للأكبر + 40% للباقي (عمارة ووحدة وفنادق) و100% للأكبر + 75% للباقي (مكاتب)، القيم كلها مأخوذة من الصورة مباشرة.
     <div class="credit">
       © 2026 <strong>هلال شليل</strong> — </div>
   </footer>
@@ -265,7 +265,7 @@ html body{font-weight:500}
       else if(sp.cap){var c=Math.min(sm,sp.cap[0]),ex=Math.max(0,sm-sp.cap[0]);r=c+ex*sp.cap[1]+(rw==='ck'&&$('sk').value==='1'?sp.cap[2]:0);addStep('حتى 10 أمبير','100%',f1(c)+' A');addStep('الزيادة عن 10 أمبير',(sp.cap[1]*100)+'%',f1(Math.round(ex*sp.cap[1]*10)/10)+' A');if(rw==='ck'&&$('sk').value==='1')addStep('مخرج إضافي','+5 أمبير','5 A')}
       else{var w=sp.w,t=[];a.forEach(function(x,i){var f=i<w.length-1?w[i]:w[w.length-1];if(w.length===1)f=1;r+=x*f;t.push(x+'×'+f)});addStep('الحساب','100% للأكبر ثم النسب بالترتيب: '+t.join(' + '),f1(Math.round(r*100)/100))}}
     var ef=r/sm*100;
-    $('dT').textContent=f1(Math.round(r*100)/100);$('dS').textContent=f1(Math.round(sm*100)/100);$('dF').textContent=f1(Math.round(ef*10)/10)+'%';$('dU').textContent=(rw==='ck'?'جزئي':'طبعة المحاضرة');
+    $('dT').textContent=f1(Math.round(r*100)/100);$('dS').textContent=f1(Math.round(sm*100)/100);$('dF').textContent=f1(Math.round(ef*10)/10)+'%';$('dU').textContent='طبعة المحاضرة';
     $('status').className='status-bar ok';$('statusTxt').textContent='حمل الطلب '+f1(Math.round(r*100)/100)+' من '+f1(Math.round(sm*100)/100)+' (معامل فعلي '+f1(Math.round(ef*10)/10)+'%). الكود المصري (طبعة المحاضرة) غير متحقق بالكامل من كتاب الكود.'+(rw==='so'&&bd===2?' الجدول بيذكر بديل: 75% من إجمالي مآخذ الأماكن العامة.':'');
   }
   ['rw','bd','ld','sk'].forEach(function(i){$(i).addEventListener('input',calc)});

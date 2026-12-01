@@ -205,12 +205,16 @@ html body{font-weight:500}
   <div class="card">
     <div class="card-head">المدخلات<span class="tag">INPUT</span></div>
     <div class="card-body">
+      <div class="field" id="w_md">
+        <label>الترتيب</label>
+        <select id="md"><option value="r">قضيب واحد</option><option value="b">قضيب بتربة بديلة منخفضة المقاومية</option><option value="l">قضبان على خط واحد</option><option value="q">قضبان على مربع مجوف</option><option value="t">3 قضبان على مثلث متساوي الأضلاع</option></select>
+      </div>
       <div class="field" id="w_sl">
         <label>نوع التربة (جدول المحاضرة، مدى)</label>
         <select id="sl"><option value="0">غير محدد</option><option value="1">عشب وحدائق</option><option value="2">طين</option><option value="3">رمل مدموك</option><option value="4">حجر رملي</option><option value="5">صخر بورفيري</option></select>
       </div>
       <div class="field" id="w_rho">
-        <label>مقاومية التربة ρ (أوم·م) <span class="hint">— لو دخلت قيمة بتلغي المدى، 0 يعني خد أعلى قيمة في المدى</span></label>
+        <label>مقاومية التربة ρ (أوم·م) <span class="hint">— 0 يعني أعلى قيمة في المدى</span></label>
         <input type="number" id="rho" value="100" step="any" inputmode="decimal">
       </div>
       <div class="field" id="w_l">
@@ -222,12 +226,36 @@ html body{font-weight:500}
         <input type="number" id="d" value="0.016" step="any" inputmode="decimal">
       </div>
       <div class="field" id="w_n">
-        <label>عدد القضبان على خط واحد <span class="hint">— 2 إلى 10</span></label>
-        <input type="number" id="n" value="1" step="1" inputmode="decimal">
+        <label>عدد القضبان (خط) أو على كل ضلع (مربع)</label>
+        <input type="number" id="n" value="2" step="1" inputmode="decimal">
       </div>
       <div class="field" id="w_s">
-        <label>المسافة بين القضبان s (م) <span class="hint">— لا تقل عن طول القضيب</span></label>
+        <label>المسافة بين القضبان S (م) <span class="hint">— لا تقل عن طول القضيب</span></label>
         <input type="number" id="s" value="3" step="any" inputmode="decimal">
+      </div>
+      <div class="field" id="w_rc">
+        <label>مقاومية التربة البديلة ρc (أوم·م) <span class="hint">— للقضيب بتربة بديلة</span></label>
+        <input type="number" id="rc" value="10" step="any" inputmode="decimal">
+      </div>
+      <div class="field" id="w_dd">
+        <label>قطر التربة البديلة D (م)</label>
+        <input type="number" id="dd" value="0.2" step="any" inputmode="decimal">
+      </div>
+      <div class="field" id="w_sl2">
+        <label>طول شريط التأريض الموازي (م) <span class="hint">— 0 لو مفيش</span></label>
+        <input type="number" id="sl2" value="0" step="any" inputmode="decimal">
+      </div>
+      <div class="field" id="w_ty">
+        <label>نوع الموصل الأفقي</label>
+        <select id="ty"><option value="1.36">شريط (k = 1.36)</option><option value="1.83">دائري (k = 1.83)</option></select>
+      </div>
+      <div class="field" id="w_sec">
+        <label>مقطع الموصل الأفقي (مم²)</label>
+        <select id="sec"><option value="0.00642">25 مم²</option><option value="0.00765">35 مم²</option><option value="0.0089">50 مم²</option><option value="0.0107">70 مم²</option><option value="0.0126">95 مم²</option><option value="0.01421">120 مم²</option><option value="0.01575">150 مم²</option><option value="0.01764">185 مم²</option><option value="0.02025">240 مم²</option><option value="0.02268">300 مم²</option><option value="0.02565">400 مم²</option><option value="0.025">شريط 25×3 مم</option></select>
+      </div>
+      <div class="field" id="w_hb">
+        <label>عمق دفن الشريط h (م)</label>
+        <input type="number" id="hb" value="0.6" step="any" inputmode="decimal">
       </div>
 
     </div>
@@ -244,9 +272,7 @@ html body{font-weight:500}
   </div>
 
   <footer>
-    المصدر: المحاضرة 14 وBS 7430: قضيب واحد R = ρ ÷ (2πL) × (ln(8L÷d) − 1)، وعدة قضبان على خط واحد Rn = R × (1 + λα) ÷ n مع α = ρ ÷ (2πRs) وλ من جدول BS 7430 (2 إلى 10 قضيب: 1.00، 1.66، 2.15، 2.54، 2.87، 3.15، 3.39، 3.61، 3.81). المعادلات متحققة من أدوات tizagrp.com ونص BS 7430 (zinoglobal.com). مقاومة التأريض المستهدفة في المحاضرة 2 إلى 5 أوم. جدول المقاومية (أوم·م): عشب وحدائق 5-50، طين 40-250، رمل مدموك 60-100، حجر رملي 10-500، صخر بورفيري 200-10000. معادلات اللوح والشريط ومجموعات المربع المجوف مش مضافة لحد ما تتأكد.
-    <div class="credit">
-      © 2026 <strong>هلال شليل</strong> — </div>
+    المصدر: المحاضرة 14 وBS 7430 (وإكسل المحاضرة): قضيب R = ρ ÷ (2πL) × (ln(8L÷d) − 1)، مثال ρ = 200 وL = 1.5 وd = 0.02 → 114.5 Ω. قضيب بتربة بديلة، قضبان على خط (λ = 1.00 إلى 3.81 لـ 2 إلى 10)، مربع مجوف (λ من جدول BS 7430: 2.71، 4.51، 5.48، 6.14، 6.63، 7.03، 7.36، 7.65، 7.90، 8.32، 8.67، 8.96، 9.22، 9.40، وإكسل المحاضرة مكتوب فيه 5.46 و7.3 و8.95 بدل 5.48 و7.36 و8.96 فاتبعت جدول BS 7430)، مثلث متساوي الأضلاع، وشريط أفقي Rta = ρ ÷ (2πL) × ln(L² ÷ (k h d)) مع k = 1.36 لشريط و1.83 لدائري، والإجمالي بالتوازي. مقاومة التأريض المستهدفة في المحاضرة 2 إلى 5 أوم. جدول المقاومية (أوم·م): عشب وحدائق 5-50، طين 40-250، رمل مدموك 60-100، حجر رملي 10-500، صخر بورفيري 200-10000. مفيش معادلة لوح في المحاضرة فمش مضافة.</strong> — </div>
   </footer>
 </div>
 
@@ -260,22 +286,28 @@ html body{font-weight:500}
   // only verified values from the cited source go in tables here; never fill a gap with an estimate
   var TBL={};
   function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td>'+calc+'</td><td>'+val+'</td>';$('steps').appendChild(tr)}
-  var LAM=[1.0, 1.66, 2.15, 2.54, 2.87, 3.15, 3.39, 3.61, 3.81],SOIL=[["\u063a\u064a\u0631 \u0645\u062d\u062f\u062f", 0, 0], ["\u0639\u0634\u0628 \u0648\u062d\u062f\u0627\u0626\u0642", 5, 50], ["\u0637\u064a\u0646", 40, 250], ["\u0631\u0645\u0644 \u0645\u062f\u0645\u0648\u0643", 60, 100], ["\u062d\u062c\u0631 \u0631\u0645\u0644\u064a", 10, 500], ["\u0635\u062e\u0631 \u0628\u0648\u0631\u0641\u064a\u0631\u064a", 200, 10000]];
+  var LIN=[1.0, 1.66, 2.15, 2.54, 2.87, 3.15, 3.39, 3.61, 3.81],SQ=[[2, 2.71], [3, 4.51], [4, 5.48], [5, 6.14], [6, 6.63], [7, 7.03], [8, 7.36], [9, 7.65], [10, 7.9], [12, 8.32], [14, 8.67], [16, 8.96], [18, 9.22], [20, 9.4]],SOIL=[["\u063a\u064a\u0631 \u0645\u062d\u062f\u062f", 0, 0], ["\u0639\u0634\u0628 \u0648\u062d\u062f\u0627\u0626\u0642", 5, 50], ["\u0637\u064a\u0646", 40, 250], ["\u0631\u0645\u0644 \u0645\u062f\u0645\u0648\u0643", 60, 100], ["\u062d\u062c\u0631 \u0631\u0645\u0644\u064a", 10, 500], ["\u0635\u062e\u0631 \u0628\u0648\u0631\u0641\u064a\u0631\u064a", 200, 10000]];
   function calc(){
-    $('steps').innerHTML='';var rho=+$('rho').value,sl=SOIL[+$('sl').value],l=+$('l').value,d=+$('d').value,n=Math.round(+$('n').value||1),s=+$('s').value;
+    $('steps').innerHTML='';var md=$('md').value,rho=+$('rho').value,sl=SOIL[+$('sl').value],l=+$('l').value,d=+$('d').value,n=Math.round(+$('n').value||1),s=+$('s').value,rc=+$('rc').value,dd=+$('dd').value,sl2=+$('sl2').value||0,k=+$('ty').value,de=+$('sec').value,hb=+$('hb').value;
     ['rR','rT','rO','rP'].forEach(function(k){$(k).textContent='—'});
+    var show={r:[],b:['rc','dd'],l:['n','s'],q:['n','s'],t:['s']}[md];
+    ['n','s','rc','dd'].forEach(function(x){$('w_'+x).style.display=show.indexOf(x)>-1?'':'none'});
     function bad(t){$('status').className='status-bar bad';$('statusTxt').textContent=t}
     if(!(rho>0)&&sl[2]>0){rho=sl[2];addStep('ρ من الجدول','أعلى قيمة في مدى '+sl[0]+' ('+sl[1]+' إلى '+sl[2]+')',rho+' أوم·م')}
     if(!(rho>0&&l>0&&d>0&&l>d))return bad('دخّل ρ وL وd صح.');
-    if(n<1||n>10)return bad('عدد القضبان من 1 إلى 10.');
-    var r1=rho/(2*Math.PI*l)*(Math.log(8*l/d)-1),r=r1;
+    var A=rho/(2*Math.PI*l),r1=A*(Math.log(8*l/d)-1),r=r1;
     addStep('قضيب واحد (BS 7430)','R = ρ ÷ (2πL) × (ln(8L÷d) − 1)',f1(Math.round(r1*100)/100)+' Ω');
-    if(n>1){if(!(s>0))return bad('دخّل المسافة بين القضبان.');var a=rho/(2*Math.PI*r1*s);r=r1*(1+LAM[n-2]*a)/n;addStep('عدد '+n+' قضيب على خط واحد','Rn = R × (1 + λα) ÷ n، α = ρ ÷ (2π R s)، λ = '+LAM[n-2],f1(Math.round(r*100)/100)+' Ω')}
-    var ok=r<=5;
-    $('rR').textContent=f1(Math.round(r*100)/100)+' Ω';$('rT').textContent='2 إلى 5 Ω';$('rO').textContent=r<=5?(r<2?'أقل من 2':'مطابق'):'أعلى من 5';$('rP').textContent=sl[2]>0?sl[1]+'-'+sl[2]:'—';
-    $('status').className='status-bar '+(ok?'ok':'bad');$('statusTxt').textContent='المقاومة '+f1(Math.round(r*100)/100)+' Ω '+(ok?'داخل':'أعلى من')+' مدى المحاضرة 2 إلى 5 Ω.';
+    if(md==='b'){if(!(rc>0&&rc<rho&&dd>d))return bad('ρc لازم يكون أقل من ρ، وD أكبر من d.');r=1/(2*Math.PI*l)*((rho-rc)*(Math.log(8*l/dd)-1)+rc*(Math.log(8*l/d)-1));addStep('قضيب بتربة بديلة','Rb = 1÷(2πL) × [(ρ−ρc)(ln(8L÷D)−1) + ρc(ln(8L÷d)−1)]',f1(Math.round(r*100)/100)+' Ω')}
+    else if(md==='l'){if(n<2||n>10)return bad('عدد القضبان على خط من 2 إلى 10.');if(!(s>0))return bad('دخّل المسافة بين القضبان.');var a=rho/(2*Math.PI*r1*s);r=r1*(1+LIN[n-2]*a)/n;addStep(n+' قضيب على خط','Rn = R × (1 + λα) ÷ n، α = ρ ÷ (2π R S) = '+f1(Math.round(a*1000)/1000)+'، λ = '+LIN[n-2],f1(Math.round(r*100)/100)+' Ω')}
+    else if(md==='q'){var q=SQ.filter(function(x){return x[0]===n})[0];if(!q)return bad('عدد القضبان على كل ضلع: 2 إلى 10 أو 12 أو 14 أو 16 أو 18 أو 20.');if(!(s>0))return bad('دخّل المسافة بين القضبان.');var N=4*(n-1),a=rho/(2*Math.PI*r1*s);r=r1*(1+q[1]*a)/N;addStep('مربع مجوف '+n+' على الضلع ('+N+' قضيب)','RTOT = R × (1 + λα) ÷ N، α = ρ ÷ (2π R S) = '+f1(Math.round(a*1000)/1000)+'، λ = '+q[1],f1(Math.round(r*100)/100)+' Ω')}
+    else if(md==='t'){if(!(s>0))return bad('دخّل المسافة بين القضبان.');r=(1/3)*A*(Math.log(8*l/d)-1+2*l/s);addStep('3 قضبان مثلث','Re = (1÷3) × ρ÷(2πL) × (ln(8L÷d) − 1 + 2L÷S)',f1(Math.round(r*100)/100)+' Ω')}
+    var rt=r;
+    if(sl2>0){if(!(hb>0&&sl2*sl2/(k*hb*de)>1))return bad('بيانات الشريط غير صحيحة.');var rs=rho/(2*Math.PI*sl2)*Math.log(sl2*sl2/(k*hb*de));addStep('الشريط الأفقي','Rta = ρ ÷ (2πL) × ln(L² ÷ (k h d)), d مكافئ = '+de+' م',f1(Math.round(rs*100)/100)+' Ω');rt=1/(1/r+1/rs);addStep('الإجمالي','1÷R = 1÷R(الأقطاب) + 1÷Rta',f1(Math.round(rt*100)/100)+' Ω')}
+    var ok=rt<=5;
+    $('rR').textContent=f1(Math.round(rt*100)/100)+' Ω';$('rT').textContent='2 إلى 5 Ω';$('rO').textContent=rt<=5?(rt<2?'أقل من 2':'مطابق'):'أعلى من 5';$('rP').textContent=sl[2]>0?sl[1]+'-'+sl[2]:'—';
+    $('status').className='status-bar '+(ok?'ok':'bad');$('statusTxt').textContent='المقاومة '+f1(Math.round(rt*100)/100)+' Ω '+(ok?'داخل':'أعلى من')+' مدى المحاضرة 2 إلى 5 Ω.';
   }
-  ['sl','rho','l','d','n','s'].forEach(function(i){$(i).addEventListener('input',calc)});
+  ['md','sl','rho','l','d','n','s','rc','dd','sl2','ty','sec','hb'].forEach(function(i){$(i).addEventListener('input',calc)});
   calc();
 })();
 </script>

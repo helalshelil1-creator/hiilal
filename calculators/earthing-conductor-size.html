@@ -207,23 +207,27 @@ html body{font-weight:500}
     <div class="card-body">
       <div class="field" id="w_ik">
         <label>تيار العطل (kA)</label>
-        <input type="number" id="ik" value="10" step="any" inputmode="decimal">
+        <input type="number" id="ik" value="30" step="any" inputmode="decimal">
       </div>
       <div class="field" id="w_t">
         <label>زمن الفصل (ثانية)</label>
-        <input type="number" id="t" value="0.4" step="any" inputmode="decimal">
+        <input type="number" id="t" value="0.5" step="any" inputmode="decimal">
       </div>
       <div class="field" id="w_m">
         <label>مادة الموصل</label>
         <select id="m"><option value="cu">نحاس (K = 226، β = 234.5)</option><option value="al">ألومنيوم (K = 148، β = 228)</option><option value="st">صلب (K = 78، β = 202)</option></select>
       </div>
       <div class="field" id="w_t1">
-        <label>درجة الحرارة الابتدائية T1 (°م) <span class="hint">— قيمة افتراضية كمثال، غيّرها حسب نوع العزل</span></label>
-        <input type="number" id="t1" value="30" step="any" inputmode="decimal">
+        <label>درجة الحرارة الابتدائية T1 (°م) <span class="hint">— مثال إكسل المحاضرة 40</span></label>
+        <input type="number" id="t1" value="40" step="any" inputmode="decimal">
       </div>
       <div class="field" id="w_t2">
-        <label>درجة الحرارة النهائية T2 (°م) <span class="hint">— قيمة افتراضية كمثال، غيّرها حسب نوع العزل</span></label>
-        <input type="number" id="t2" value="160" step="any" inputmode="decimal">
+        <label>درجة الحرارة النهائية T2 (°م) <span class="hint">— مثال إكسل المحاضرة 250</span></label>
+        <input type="number" id="t2" value="250" step="any" inputmode="decimal">
+      </div>
+      <div class="field" id="w_co">
+        <label>زيادة للتآكل (%) <span class="hint">— إكسل المحاضرة 10%</span></label>
+        <input type="number" id="co" value="10" step="any" inputmode="decimal">
       </div>
 
     </div>
@@ -240,7 +244,7 @@ html body{font-weight:500}
   </div>
 
   <footer>
-    المصدر: المحاضرة 14: S ≥ I × √t ÷ k مع k = K × √ln((T2+β)÷(T1+β)) (IEC 60364-5-54 البند 543.1.2 والملحق A). قيم K وβ هنا من جدول A.54.1 في IEC: نحاس 226 و234.5، ألومنيوم 148 و228، صلب 78 و202. المحاضرة كاتبة β للنحاس 254 وللألومنيوم 223 وده بيختلف عن IEC فالأداة ماشية بـ IEC. درجات T1 وT2 مدخلات (الافتراضي 30 و160 مثال بس، مش من المحاضرة) لازم تتظبط حسب العزل. المقاطع القياسية قائمة عامة.
+    المصدر: المحاضرة 14: S ≥ I × √t ÷ k مع k = K × √ln((T2+β)÷(T1+β)) (IEC 60364-5-54 البند 543.1.2 والملحق A). قيم K وβ هنا من جدول A.54.1 في IEC: نحاس 226 و234.5، ألومنيوم 148 و228، صلب 78 و202. المحاضرة كاتبة β للنحاس 254 وللألومنيوم 223 وده بيختلف عن IEC فالأداة ماشية بـ IEC. درجات T1 وT2 وزيادة التآكل 10% من مثال إكسل المحاضرة (30 kA، 0.5 ث، نحاس، T2 = 250، T1 = 40) ومكتوب فيه K = 176.17 وA = 120.4 مم² ثم 132.5 بعد التآكل ثم 150 مم². لكن المعادلة بـ T1 = 40 بتدي K = 170.4 (و176 تقريبا عند T1 حوالي 30) فالأداة ماشية بالمعادلة. المقاطع القياسية قائمة عامة.
     <div class="credit">
       © 2026 <strong>هلال شليل</strong> — </div>
   </footer>
@@ -258,17 +262,18 @@ html body{font-weight:500}
   function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td>'+calc+'</td><td>'+val+'</td>';$('steps').appendChild(tr)}
   var K={cu:[226,234.5],al:[148,228],st:[78,202]},SZ=[1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240,300,400];
   function calc(){
-    $('steps').innerHTML='';var i=+$('ik').value*1000,t=+$('t').value,m=$('m').value,t1=+$('t1').value,t2=+$('t2').value;
+    $('steps').innerHTML='';var i=+$('ik').value*1000,t=+$('t').value,m=$('m').value,t1=+$('t1').value,t2=+$('t2').value,co=+$('co').value||0;
     ['cK','cS','cN','cM'].forEach(function(k){$(k).textContent='—'});
     if(!(i>0&&t>0&&t2>t1)){$('status').className='status-bar bad';$('statusTxt').textContent='دخّل تيار وزمن أكبر من صفر وT2 أكبر من T1.';return}
-    var k=K[m][0]*Math.sqrt(Math.log((t2+K[m][1])/(t1+K[m][1]))),s=i*Math.sqrt(t)/k,std=null;
-    for(var q=0;q<SZ.length;q++)if(SZ[q]>=s){std=SZ[q];break}
-    addStep('المعامل k','k = K × √ln((T2+β)÷(T1+β)) = '+K[m][0]+' × √ln(('+t2+'+'+K[m][1]+')÷('+t1+'+'+K[m][1]+'))',f1(Math.round(k*10)/10));
-    addStep('أقل مقطع','S ≥ I × √t ÷ k = '+f1(i)+' × √'+t+' ÷ '+f1(Math.round(k*10)/10),f1(Math.round(s*10)/10)+' مم²');
-    $('cK').textContent=f1(Math.round(k*10)/10);$('cS').textContent=f1(Math.round(s*10)/10)+' مم²';$('cN').textContent=std?std+' مم²':'أكبر من 400';$('cM').textContent=m==='cu'?'نحاس':m==='al'?'ألومنيوم':'صلب';
-    $('status').className='status-bar ok';$('statusTxt').textContent='أقل مقطع '+f1(Math.round(s*10)/10)+' مم² والقياسي الأعلى '+(std||'—')+' مم².';
+    var k=K[m][0]*Math.sqrt(Math.log((t2+K[m][1])/(t1+K[m][1]))),s=i*Math.sqrt(t)/k,sc=s*(1+co/100),std=null;
+    for(var q=0;q<SZ.length;q++)if(SZ[q]>=sc){std=SZ[q];break}
+    addStep('المعامل k','k = K × √ln((T2+β)÷(T1+β)) = '+K[m][0]+' × √ln(('+t2+'+'+K[m][1]+')÷('+t1+'+'+K[m][1]+'))',f1(Math.round(k*100)/100));
+    addStep('أقل مقطع','S ≥ I × √t ÷ k = '+f1(i)+' × √'+t+' ÷ '+f1(Math.round(k*100)/100),f1(Math.round(s*10)/10)+' مم²');
+    if(co>0)addStep('بعد زيادة التآكل','S × (1 + '+co+'%)',f1(Math.round(sc*10)/10)+' مم²');
+    $('cK').textContent=f1(Math.round(k*100)/100);$('cS').textContent=f1(Math.round(sc*10)/10)+' مم²';$('cN').textContent=std?std+' مم²':'أكبر من 400';$('cM').textContent=m==='cu'?'نحاس':m==='al'?'ألومنيوم':'صلب';
+    $('status').className='status-bar ok';$('statusTxt').textContent='أقل مقطع '+f1(Math.round(sc*10)/10)+' مم² والقياسي الأعلى '+(std||'—')+' مم².';
   }
-  ['ik','t','m','t1','t2'].forEach(function(i){$(i).addEventListener('input',calc)});
+  ['ik','t','m','t1','t2','co'].forEach(function(i){$(i).addEventListener('input',calc)});
   calc();
 })();
 </script>

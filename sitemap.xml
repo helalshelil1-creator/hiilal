@@ -129,6 +129,12 @@
     </url>
 
     <url>
+        <loc>https://hiilal.vercel.app/calculators/lightning-risk-assessment.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
         <loc>https://hiilal.vercel.app/calculators/lightning-protection-iec62305.html</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
