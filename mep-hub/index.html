@@ -223,8 +223,8 @@ tailwind.config = {
         spec: '#f5c842',
       },
       fontFamily: {
-        sans: ['"Lora"', '"Amiri"', '"Noto Naskh Arabic"', 'serif],
-        mono: ['"Lora"', '"Amiri"', '"Noto Naskh Arabic"', 'serif],
+        sans: ['"Lora"', '"Amiri"', '"Noto Naskh Arabic"', 'serif'],
+        mono: ['"Lora"', '"Amiri"', '"Noto Naskh Arabic"', 'serif'],
       },
     }
   }
@@ -38036,7 +38036,7 @@ function generateQRToCanvas(canvas, text, size){
   }
   // QR library failed to load: show a truthful unavailable state, never a fake code.
   ctx.fillStyle = '#15181d';
-  ctx.font = '11px sans-serif;
+  ctx.font = '11px sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('QR غير متاح حاليًا', size/2, size/2 - 6);
   ctx.fillText('حدّث الصفحة', size/2, size/2 + 10);
