@@ -2,8 +2,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
-Disallow: /js/
-Disallow: /css/
 
 # Sitemap
 Sitemap: https://hiilal.vercel.app/sitemap.xml

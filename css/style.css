@@ -2232,3 +2232,9 @@ html body,html body *,html body *::before,html body *::after,html body input,htm
     .nav-inner .icon-btn { width: 32px; height: 32px; border-radius: 9px; }
     .nav-inner .icon-btn svg { width: 14px; height: 14px; }
 }
+
+/* cross-links: hiilal / Al Naqeeb Group / Nafezly */
+.hl-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;align-items:center}
+.hl-links-title{flex:0 0 100%;font-size:12px;font-weight:800;opacity:.75}
+.hl-links a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid rgba(103,232,249,.4);color:inherit;font-size:13px;font-weight:700;text-decoration:none;background:rgba(103,232,249,.08)}
+.hl-links a:hover{background:rgba(103,232,249,.2)}
