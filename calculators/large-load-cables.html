@@ -222,7 +222,7 @@ html body{font-weight:500}
         <select id="lay"><option value="t">Trefoil</option><option value="f">Flat</option></select>
       </div>
       <div class="field" id="w_sp">
-        <label>المسافة بين الدوائر تحت الأرض</label>
+        <label>المسافة بين الدوائر تحت الأرض <span class="hint">— 15 سم قيمة توضيحية مش توصية، الفعلي حسب التصميم</span></label>
         <select id="sp"><option value="t">Touching</option><option value="15" selected>15 سم</option><option value="30">30 سم</option></select>
       </div>
       <div class="field" id="w_ga">
@@ -285,11 +285,11 @@ html body{font-weight:500}
   function calc(){
     $('steps').innerHTML='';var il=+$('il').value,src=$('src').value,env=$('env').value,lay=$('lay').value,sp=$('sp').value,ga=$('ga').value,af=$('af').value,kx=+$('kx').value||1,mx=+$('mx').value||300;
     ['rN','rS','rL','rK','rB'].forEach(function(k){$(k).textContent='—'});
-    function bad(t){$('status').className='status-bar bad';$('statusTxt').textContent=t}
+    function bad(t){$('status').className='status-bar bad';$('statusTxt').textContent=t;var ic=$('status').querySelector('.ico');if(ic)ic.textContent='✖'}
     if(!(il>0&&kx>0&&mx>0))return bad('دخّل التيار أكبر من صفر.');
     var CBL=[10,16,20,25,32,40,50,63,80,100,125,160,200,250,315,400,500,630,800,1000,1250,1600,2000,2500,3200,4000,5000,6300],bm=$('bm').value,cbs=null,ile=il;
     for(var q0=0;q0<CBL.length;q0++){if(CBL[q0]>=il*1.25-1e-9){cbs=CBL[q0];break}}
-    if(!cbs)return bad('التيار أكبر من أكبر قاطع في القائمة (6300 A): استخدم Busduct أو قسّم الحمل.');
+    if(!cbs){$('rB').textContent='> 6300 A';addStep('القاطع (المحاضرة 7، يعرض في كل الحالات)','I × 1.25 = '+f1(Math.round(il*1.25))+' A، أكبر من أكبر قاطع قياسي في القائمة (6300 A)','> 6300 A');return bad('القاطع المحسوب '+f1(Math.round(il*1.25))+' A أكبر من 6300 A (ACB): قسّم الحمل على أكثر من مغذي أو استخدم Busduct.')}
     if(bm==='lec')ile=cbs/0.8;
     addStep('القاطع (المحاضرة 7)','I × 1.25 = '+f1(Math.round(il*1.25*10)/10)+' A لأقرب قاطع قياسي',cbs+' A');
     addStep('نوع القاطع','العادة: MCB حتى 125 أمبير، MCCB من 100 إلى 1600 أمبير، ACB من 800 أمبير فما فوق. النطاقات دي معروفة في الكتالوجات وغير مكتوبة في المحاضرة، راجع كتالوج المصنع',cbs<=125?'MCB أو MCCB':cbs<=800?'MCCB':cbs<=1600?'MCCB أو ACB':'ACB');
@@ -308,7 +308,9 @@ html body{font-weight:500}
       var tot=found.n*found.a*found.k*kx,cu=found.n*found.s;found.tot=tot;found.cu=cu;fams.push(found);
       addStep(famL[f],found.n+' × '+(f==='S'?'3 كابل أحادي':'كابل')+' '+found.s+' مم² لكل طور، K = '+found.k+(kx!==1?' × '+kx:'')+' ('+found.kl+')، سعة الكابل '+found.a+' A',f1(Math.round(tot))+' A');
       if(!best||found.cu<best.cu)best=found});
-    if(!best){$('rN').textContent='—';$('rS').textContent='—';$('rL').textContent='—';$('rK').textContent='—';$('rB').textContent=cbs+' A';return bad('مفيش حل: جرّب بسّط الحمل أو زوّد أقصى مقطع أو استخدم Busduct.')}
+    if(!best){$('rN').textContent='—';$('rS').textContent='—';$('rL').textContent='—';$('rK').textContent='—';$('rB').textContent=cbs+' A';addStep('أساس القاطع (Ib ≤ In ≤ Iz)','Ib = '+il+' A، In = '+cbs+' A (قاعدة المحاضرة 7). Iz للكابلات غير متاح لأنه مفيش حل','—');return bad('مفيش حل لكابلات بالتوازي. القاطع المحسوب '+cbs+' A ('+(cbs<=125?'MCB أو MCCB':cbs<=800?'MCCB':cbs<=1600?'MCCB أو ACB':'ACB')+'). جرّب مسافة أكبر أو زوّد أقصى مقطع أو استخدم Busduct.')}
+    var Iz=best.tot,okz=(il<=cbs+1e-9&&cbs<=Iz+1e-9);
+    addStep('أساس القاطع (Ib ≤ In ≤ Iz)','Ib = '+il+' A ≤ In = '+cbs+' A ≤ Iz = '+f1(Math.round(Iz))+' A (سعة الكابلات بعد معامل التصحيح K)'+(okz?'':'، الشرط غير متحقق: القاطع أكبر من سعة الكابلات، اختار طريقة المحاضرة أو زوّد المقطع'),okz?'محقق':'غير محقق');
     var nz=best.s>=16?nxt(best.s/2):best.s,ez=best.s>=35?nxt(best.s/2):best.s;
     addStep('النيوترال والأرضي (المحاضرة 8)','النيوترال نصف مقطع الفاز من 16 مم² فأكبر، والأرضي نصف المقطع من 35 مم² فأكبر',nz+' مم² / '+ez+' مم²');
     if(best.f==='S'){var sup=best.s<50?'أقل من 50 مم²: الكابل الأحادي مش مسموح على الصواني أو السلالم حسب ملخص المحاضرة':env==='air'?(best.s<=120?'صينية (من 50 مم²) أو سلم (50 إلى 120 مم² بشرط مسافة الدرجات ≤ 225 مم)، ممنوع على Solid Bottom':'صينية مثقبة فقط (فوق 120 مم² خارج نطاق السلم في الملخص)، ممنوع على Solid Bottom'):'لا ينطبق (مدفون أو مواسير)';
@@ -317,7 +319,7 @@ html body{font-weight:500}
     addStep('البديل: Busduct','قضبان Busduct للأحمال الكبيرة جدا: مصدر بياناتها خارجي (كتالوج المصنع)، ومش موجودة في مواد الدبلومة ولا في هذه الأداة. اطلب جداول المصنع','—');
     addStep('ملاحظة اللوحة','لو الدوائر هتتوزع على لوحات فرعية: أقصى 36 دائرة في اللوحة الواحدة (المقاس القياسي لحد 42 مع الاحتياطي)','—');
     $('rB').textContent=cbs+' A'+(best.cu?'':'');$('rN').textContent=best.n+' مسار'+(best.f==='S'?' (×3 كابل)':'');$('rS').textContent=best.s+' مم²';$('rL').textContent=best.f==='M'?'متعدد القلوب':(lay==='t'?'أحادي Trefoil':'أحادي Flat');$('rK').textContent=String(Math.round(best.k*kx*10000)/10000);
-    $('status').className='status-bar ok';$('statusTxt').textContent='الأقل نحاسا: '+best.n+' '+(best.f==='S'?'دوائر × 3 كابلات أحادية':'كابلات متوازية')+' مقطع '+best.s+' مم² (سعة إجمالية '+f1(Math.round(best.tot))+' A). نيوترال '+nz+' وأرضي '+ez+' مم². القاطع '+cbs+' A.';
+    $('status').className='status-bar ok';var ic2=$('status').querySelector('.ico');if(ic2)ic2.textContent='✔';$('statusTxt').textContent='الأقل نحاسا: '+best.n+' '+(best.f==='S'?'دوائر × 3 كابلات أحادية':'كابلات متوازية')+' مقطع '+best.s+' مم² (سعة إجمالية '+f1(Math.round(best.tot))+' A). نيوترال '+nz+' وأرضي '+ez+' مم². القاطع '+cbs+' A ('+(cbs<=125?'MCB أو MCCB':cbs<=800?'MCCB':cbs<=1600?'MCCB أو ACB':'ACB')+')، Ib ≤ In ≤ Iz '+(okz?'محقق':'غير محقق')+(env==='ground'?'. افتراض: دوائر مدفونة بمسافة '+(sp==='t'?'Touching':sp+' سم')+' بين الدوائر':'')+'.';
   }
   ['il','src','env','lay','sp','ga','af','kx','mx','bm'].forEach(function(i){$(i).addEventListener('input',calc)});
   calc();
