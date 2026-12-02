@@ -12,7 +12,7 @@
    
 ======================================== */
 
-const CACHE_VERSION = 'v3.5.191';
+const CACHE_VERSION = 'v3.5.192';
 const STATIC_CACHE = `eng-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `eng-runtime-${CACHE_VERSION}`;
 
@@ -56,6 +56,7 @@ const CORE_ASSETS = [
     "./js/i18n.js",
     "./js/icons.js",
     "./js/app.js",
+    "./js/site-search.js",
     "./js/animations.js",
     "./js/motion.js",
     "./js/eng-bot.js",

@@ -429,3 +429,12 @@
         animation: none !important;
     }
 }
+/* live search suggestions */
+#siteSuggest{position:fixed;z-index:100000;display:none;overflow-y:auto;background:rgba(10,22,40,.98);border:1.5px solid rgba(103,232,249,.45);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.55);padding:6px;text-align:right;-webkit-overflow-scrolling:touch}
+#siteSuggest .ss-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:12px;color:#fff;text-decoration:none;min-height:48px}
+#siteSuggest .ss-item:hover,#siteSuggest .ss-item.on{background:rgba(103,232,249,.16)}
+#siteSuggest .ss-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+#siteSuggest .ss-main b{font-size:14px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+#siteSuggest .ss-main small{font-size:11px;color:rgba(255,255,255,.6);text-align:start;overflow-wrap:anywhere}
+#siteSuggest .ss-kind{flex:none;font-size:11px;font-weight:700;color:#67e8f9;background:rgba(103,232,249,.12);border-radius:999px;padding:3px 10px}
+#siteSuggest .ss-empty{padding:16px;color:rgba(255,255,255,.75);font-size:13px;line-height:1.8}
