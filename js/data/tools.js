@@ -35,16 +35,6 @@ const TOOLS = [
         badge: "NEW"
     },
     {
-        id: "control-simulator",
-        name: "محاكي دوائر الكنترول",
-        nameEn: "Control Circuit Simulator",
-        category: "platform",
-        icon: "cpu",
-        desc: "محاكاة فعلية لدوائر الكنترول — contactors, relays, timers, sensors.",
-        url: "https://classic-control-simulator.app/",
-        badge: "NEW"
-    },
-    {
         id: "distribution-tools",
         name: "أدوات التوزيع",
         nameEn: "Distribution Tools",
