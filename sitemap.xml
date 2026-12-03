@@ -137,6 +137,12 @@
     </url>
 
     <url>
+        <loc>https://hiilal.vercel.app/calculators/lighting-lumen-method.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
         <loc>https://hiilal.vercel.app/calculators/mechanical-loads-feed.html</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
