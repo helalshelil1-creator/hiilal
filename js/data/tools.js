@@ -55,6 +55,16 @@ const TOOLS = [
         badge: "NEW"
     },
     {
+        id: "engineer-hub-app",
+        name: "التطبيق الخاص بموقع المكتب",
+        nameEn: "Office Website App",
+        category: "platform",
+        icon: "cpu",
+        desc: "تطبيق موقع المكتب للموبايل: الحاسبات والخدمات والمكتبة في تطبيق واحد.",
+        url: "https://helalshelil1-creator.github.io/engineer-hub-app/",
+        badge: "NEW"
+    },
+    {
         id: "habit-tracker",
         name: "جدول متابعة العادات",
         nameEn: "Habit Tracker",

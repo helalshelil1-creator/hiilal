@@ -335,6 +335,7 @@ window.toolPhotos = {
   "calc-v2": "assets/covers/calc-v2.webp",
   "distribution-tools": "assets/covers/distribution-tools.webp",
   "control-circuit-simulator": "assets/covers/control-circuit-simulator.webp",
+  "engineer-hub-app": "assets/covers/engineer-hub-app.webp",
   "software-guide": "assets/covers/software-guide.webp",
   "cable-breaker": "assets/covers/cable-breaker.webp",
   "unit-converter": "assets/covers/unit-converter.webp",
