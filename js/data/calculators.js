@@ -1073,6 +1073,120 @@ const CALCULATORS = [
             };
         }
     }
+    ,{
+        id: "pipe-friction-hw",
+        name: "فقد الضغط في المواسير (هازن-ويليامز)",
+        nameEn: "Pipe Friction Loss (Hazen-Williams)",
+        category: "mep",
+        icon: "droplet",
+        desc: "فقد الضغط والسرعة في ماسورة مياه من التصرف والقطر والطول.",
+        inputs: [
+            { id: "flow", label: "التصرف", unit: "L/s", type: "number", required: true, min: 0.001 },
+            { id: "dia", label: "القطر الداخلي", unit: "mm", type: "number", required: true, min: 5 },
+            { id: "len", label: "الطول المكافئ", unit: "m", type: "number", required: true, min: 0.1 },
+            { id: "c", label: "معامل C للماسورة (من بيانات المصنّع)", unit: "", type: "number", required: true, min: 40, max: 160 }
+        ],
+        calculate(v) {
+            const Q = Number(v.flow) / 1000, d = Number(v.dia) / 1000, L = Number(v.len), C = Number(v.c);
+            if (!(Q > 0 && d > 0 && L > 0 && C > 0)) return { error: "تحقق من القيم" };
+            const hf = 10.67 * L * Math.pow(Q, 1.852) / (Math.pow(C, 1.852) * Math.pow(d, 4.87));
+            const per100 = hf / L * 100;
+            const vel = Q / (Math.PI * d * d / 4);
+            return {
+                results: [
+                    { label: "فقد الضغط hf", value: hf.toFixed(2), unit: "m" },
+                    { label: "فقد الضغط بالكيلوباسكال", value: (hf * 9.81).toFixed(1), unit: "kPa" },
+                    { label: "الفقد لكل 100 متر", value: per100.toFixed(2), unit: "m" },
+                    { label: "السرعة", value: vel.toFixed(2), unit: "m/s" }
+                ],
+                formula: "hf = 10.67 · L · Q^1.852 / (C^1.852 · d^4.87)",
+                steps: [`Q = ${Q.toFixed(5)} m³/s ، d = ${d.toFixed(3)} m`, `hf = ${hf.toFixed(2)} m`],
+                notes: ["المعادلة تفترض مياه عند درجة حرارة عادية. قيمة C تؤخذ من بيانات المصنّع لنوع الماسورة وعمرها.", "السرعة المسموحة وحدود الفقد تؤخذ من الكود أو مواصفات المشروع."],
+                references: ["Hazen-Williams (SI)"]
+            };
+        }
+    }
+    ,{
+        id: "sprinkler-k-factor",
+        name: "تصرف الرشاش وضغطه (معامل K)",
+        nameEn: "Sprinkler Flow & Pressure (K-factor)",
+        category: "mep",
+        icon: "droplet",
+        desc: "حساب تصرف الرشاش من الضغط أو الضغط المطلوب لتصرف معين.",
+        inputs: [
+            { id: "mode", label: "المطلوب", type: "select", options: [{ value: "q", label: "التصرف من الضغط" }, { value: "p", label: "الضغط من التصرف" }] },
+            { id: "k", label: "معامل K للرشاش (من الكتالوج)", unit: "L/min/bar^0.5", type: "number", required: true, min: 0.1 },
+            { id: "val", label: "القيمة المعروفة (الضغط بار أو التصرف L/min)", unit: "", type: "number", required: true, min: 0.001 }
+        ],
+        calculate(v) {
+            const K = Number(v.k), x = Number(v.val);
+            if (!(K > 0 && x > 0)) return { error: "تحقق من القيم" };
+            if (v.mode === "p") {
+                const P = Math.pow(x / K, 2);
+                return { results: [{ label: "الضغط المطلوب P", value: P.toFixed(2), unit: "bar" }], formula: "P = (Q / K)²", steps: [`P = (${x} / ${K})² = ${P.toFixed(2)} bar`], notes: ["قيمة K تؤخذ من كتالوج الرشاش المعتمد بنفس وحدات L/min وbar."], references: ["Q = K·√P"] };
+            }
+            const Q = K * Math.sqrt(x);
+            return { results: [{ label: "التصرف Q", value: Q.toFixed(1), unit: "L/min" }, { label: "التصرف", value: (Q / 60).toFixed(2), unit: "L/s" }], formula: "Q = K · √P", steps: [`Q = ${K} × √${x} = ${Q.toFixed(1)} L/min`], notes: ["قيمة K تؤخذ من كتالوج الرشاش المعتمد بنفس وحدات L/min وbar."], references: ["Q = K·√P"] };
+        }
+    }
+    ,{
+        id: "chilled-water-flow",
+        name: "تصرف المياه المثلجة من حمل التبريد",
+        nameEn: "Chilled Water Flow from Cooling Load",
+        category: "mep",
+        icon: "thermometer",
+        desc: "تصرف المياه من حمل التبريد وفرق الحرارة، وتحويل الطن تبريد.",
+        inputs: [
+            { id: "load", label: "حمل التبريد", unit: "kW", type: "number", required: true, min: 0.01 },
+            { id: "dt", label: "فرق درجة الحرارة ΔT", unit: "°C", type: "number", required: true, min: 0.5 }
+        ],
+        calculate(v) {
+            const q = Number(v.load), dt = Number(v.dt);
+            if (!(q > 0 && dt > 0)) return { error: "تحقق من القيم" };
+            const ls = q / (4.186 * dt);
+            return {
+                results: [
+                    { label: "التصرف", value: ls.toFixed(2), unit: "L/s" },
+                    { label: "التصرف", value: (ls * 3.6).toFixed(2), unit: "m³/h" },
+                    { label: "الحمل بالطن تبريد", value: (q / 3.517).toFixed(2), unit: "TR" }
+                ],
+                formula: "Q = kW / (4.186 × ΔT)",
+                steps: [`Q = ${q} / (4.186 × ${dt}) = ${ls.toFixed(2)} L/s`],
+                notes: ["الحساب على أساس مياه نقية: الحرارة النوعية 4.186 kJ/kg·K وكثافة 1 kg/L. أي جلايكول يغيّر النتيجة.", "1 طن تبريد = 3.517 kW."],
+                references: ["Q = m·cp·ΔT"]
+            };
+        }
+    }
+    ,{
+        id: "ventilation-ach",
+        name: "تصرف الهواء من عدد مرات تغيير الهواء",
+        nameEn: "Ventilation Airflow from Air Changes (ACH)",
+        category: "mep",
+        icon: "wind",
+        desc: "تصرف الهواء المطلوب لحجم غرفة وعدد مرات تغيير هواء معين.",
+        inputs: [
+            { id: "area", label: "مساحة الغرفة", unit: "m²", type: "number", required: true, min: 0.1 },
+            { id: "h", label: "ارتفاع الغرفة", unit: "m", type: "number", required: true, min: 0.5 },
+            { id: "ach", label: "عدد مرات تغيير الهواء (من الكود أو المشروع)", unit: "1/h", type: "number", required: true, min: 0.1 }
+        ],
+        calculate(v) {
+            const A = Number(v.area), h = Number(v.h), n = Number(v.ach);
+            if (!(A > 0 && h > 0 && n > 0)) return { error: "تحقق من القيم" };
+            const V = A * h, m3h = n * V, ls = m3h / 3.6;
+            return {
+                results: [
+                    { label: "حجم الغرفة", value: V.toFixed(1), unit: "m³" },
+                    { label: "تصرف الهواء", value: m3h.toFixed(0), unit: "m³/h" },
+                    { label: "تصرف الهواء", value: ls.toFixed(1), unit: "L/s" },
+                    { label: "تصرف الهواء", value: (m3h * 0.588578).toFixed(0), unit: "CFM" }
+                ],
+                formula: "Q = ACH × V",
+                steps: [`V = ${A} × ${h} = ${V.toFixed(1)} m³`, `Q = ${n} × ${V.toFixed(1)} = ${m3h.toFixed(0)} m³/h`],
+                notes: ["قيمة ACH تؤخذ من الكود أو مواصفات المشروع لنوع الفراغ، ولا تُفترض."],
+                references: ["Q = ACH × V"]
+            };
+        }
+    }
 ];
 
 /* ========================================
@@ -1120,6 +1234,10 @@ const CALC_IMAGES = {
     "transformer-sizing": "assets/covers/v2/transformer-sizing.webp",
     "generator-sizing": "assets/covers/v2/generator-sizing.webp",
     "cable-derating": "assets/covers/v2/cable-derating.webp",
-    "earth-fault-loop": "assets/covers/v2/earth-fault-loop.webp"
+    "earth-fault-loop": "assets/covers/v2/earth-fault-loop.webp",
+    "pipe-friction-hw": "assets/covers/v2/plumbing.webp",
+    "sprinkler-k-factor": "assets/covers/v2/fire-pump.webp",
+    "chilled-water-flow": "assets/covers/v2/cooling-load.webp",
+    "ventilation-ach": "assets/covers/v2/duct-sizing.webp"
 };
 CALCULATORS.forEach(c => { if (CALC_IMAGES[c.id]) c.img = CALC_IMAGES[c.id]; });
