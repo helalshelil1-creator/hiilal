@@ -519,3 +519,37 @@ window.renderToolsHome = renderToolsHome;
 window.renderEncyclopediaHome = renderEncyclopediaHome;
 window.initIcons = initIcons;
 window.initHubAccordion = initHubAccordion;
+
+/* ========================================
+   Accessibility pass: accessible names + comfortable touch targets
+   (no visual change on desktop; touch devices get taller link targets)
+======================================== */
+(function () {
+    function fix() {
+        document.querySelectorAll('button, a').forEach(function (e) {
+            if (e.getAttribute('aria-label') || (e.textContent || '').trim()) return;
+            var t = e.getAttribute('title');
+            if (!t && e.id === 'back-to-top') t = 'العودة للأعلى';
+            if (t) e.setAttribute('aria-label', t);
+        });
+        document.querySelectorAll('input:not([type=hidden]), select, textarea').forEach(function (e) {
+            if (e.getAttribute('aria-label') || e.getAttribute('aria-labelledby')) return;
+            if (e.labels && e.labels.length) return;
+            var t = e.getAttribute('placeholder') || e.getAttribute('title');
+            if (t) e.setAttribute('aria-label', t);
+        });
+    }
+    function init() {
+        fix();
+        if (!document.getElementById('a11y-touch-style')) {
+            var st = document.createElement('style');
+            st.id = 'a11y-touch-style';
+            st.textContent = '@media (pointer:coarse){footer a,.footer a{display:inline-flex;align-items:center;min-height:40px}}';
+            document.head.appendChild(st);
+        }
+        var timer;
+        new MutationObserver(function () { clearTimeout(timer); timer = setTimeout(fix, 300); })
+            .observe(document.body, { childList: true, subtree: true });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
