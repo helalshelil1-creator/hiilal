@@ -56,12 +56,12 @@ const TOOLS = [
     },
     {
         id: "engineer-hub-app",
-        name: "التطبيق الخاص بموقع المكتب",
-        nameEn: "Office Website App",
+        name: "تطبيق هلال",
+        nameEn: "Hilal Application",
         category: "platform",
         icon: "cpu",
         desc: "تطبيق موقع المكتب للموبايل: الحاسبات والخدمات والمكتبة في تطبيق واحد.",
-        url: "https://helalshelil1-creator.github.io/engineer-hub-app/",
+        url: "https://application-helal.vercel.app/",
         badge: "NEW"
     },
     {
