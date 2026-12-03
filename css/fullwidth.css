@@ -5,3 +5,25 @@
 .tool-wrap,.dt-wrap{margin-top:20px!important}
 .content{max-width:none!important}
 .wrap{max-width:none!important;margin-inline:0!important;padding-inline:12px!important}
+
+/* Last row stretches to fill the full row (no orphan card in the middle) */
+@media (min-width:701px){
+  .grid-3>:last-child:nth-child(3n+1),.hub-grid>:last-child:nth-child(3n+1){grid-column:1/-1!important}
+  .grid-3>:last-child:nth-child(3n+2),.hub-grid>:last-child:nth-child(3n+2){grid-column:2/-1!important}
+}
+@media (min-width:701px) and (max-width:1000px){
+  .grid-4>:last-child:nth-child(3n+1){grid-column:1/-1!important}
+  .grid-4>:last-child:nth-child(3n+2){grid-column:2/-1!important}
+}
+@media (min-width:1001px){
+  .grid-4>:last-child:nth-child(4n+1){grid-column:1/-1!important}
+  .grid-4>:last-child:nth-child(4n+2){grid-column:2/-1!important}
+  .grid-4>:last-child:nth-child(4n+3){grid-column:3/-1!important}
+}
+@media (min-width:480px) and (max-width:700px){
+  .grid-3>:last-child:nth-child(odd),.grid-4>:last-child:nth-child(odd),.hub-grid>:last-child:nth-child(odd){grid-column:1/-1!important}
+}
+@media (max-width:700px){.hub-grid>:last-child:nth-child(odd){grid-column:1/-1!important}}
+@media (min-width:480px){
+  .grid-2>:last-child:nth-child(odd){grid-column:1/-1!important;justify-self:stretch!important;width:auto!important}
+}
