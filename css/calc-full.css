@@ -1,0 +1,19 @@
+/* Full-screen layout for all calculators (layout only) */
+html{width:100%}
+body{max-width:none!important;width:100%;margin:0!important;padding-inline:max(10px,env(safe-area-inset-left))!important;box-sizing:border-box}
+.wrap{max-width:none!important;width:100%;margin:0!important}
+.wrap>*{min-width:0}
+@media (min-width:700px){
+  html{zoom:1.25}
+  body{padding-inline:clamp(12px,2vw,28px)!important}
+  .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px;align-items:start}
+  .wrap>.back-link{grid-column:1/-1;justify-self:start;margin-bottom:0}
+  .wrap>header,.wrap>footer,.wrap>#explain{grid-column:1/-1}
+  .wrap>.card{margin-bottom:0}
+  /* calc-v2 */
+  body.cv2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px;align-items:start}
+  body.cv2>.topbar,body.cv2>.hdr,body.cv2>.signature,body.cv2>.toast{grid-column:1/-1}
+  body.cv2>.card{margin-bottom:0}
+}
+@media (min-width:1100px){html{zoom:1.1}}
+@media (min-width:1700px){html{zoom:1.2}}

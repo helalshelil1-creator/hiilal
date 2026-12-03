@@ -12,7 +12,7 @@
    
 ======================================== */
 
-const CACHE_VERSION = 'v3.5.206';
+const CACHE_VERSION = 'v3.5.207';
 const STATIC_CACHE = `eng-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `eng-runtime-${CACHE_VERSION}`;
 
@@ -98,6 +98,8 @@ const CORE_ASSETS = [
     // Calculators
     "./calculators/cable-breaker.html",
     "./calculators/cable-tray.html",
+    "./css/calc-full.css",
+    "./css/fullwidth.css",
     "./calculators/busduct-selection.html",
     "./calculators/lighting-lumen-method.html",
     "./calculators/mechanical-loads-feed.html",

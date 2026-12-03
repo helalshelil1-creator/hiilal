@@ -1,0 +1,7 @@
+/* Edge-to-edge layout on every page: no centered max-width columns, small inner padding only */
+.container,.lib-wrap,.tools-container,.tools-filters,.cat-filters,.breadcrumb-nav,.footer-container,.nav-inner,
+.tool-wrap,.dt-wrap,.pbi-wrap,.sg-wrap,.section-rule,.uc-page,.sw-page,.welcome-inner,.th-wrap{
+  max-width:none!important;width:100%!important;margin-inline:0!important;padding-inline:12px!important;box-sizing:border-box}
+.tool-wrap,.dt-wrap{margin-top:20px!important}
+.content{max-width:none!important}
+.wrap{max-width:none!important;margin-inline:0!important;padding-inline:12px!important}
