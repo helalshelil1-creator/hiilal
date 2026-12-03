@@ -231,6 +231,11 @@ html body{font-weight:500}
     </div>
   </div>
 
+  <div class="card" id="explain">
+    <div class="card-head">شرح الأداة<span class="tag">GUIDE</span></div>
+    <div class="card-body" style="font-size:14px"><p style="margin:0 0 12px;line-height:1.95">الأداة بتحسب الحمل المتزامن الكلي لمشروع تطوير أو مخطط أراضي من أحمال المحطات المسماة <bdi dir="ltr">CDL</bdi>، بمعاملات التزامن بين المحطات وبين مغذيات الجهد المتوسط. المصدر: دليل الشركة السعودية للكهرباء رقم <bdi dir="ltr">DPS-01</bdi> المعتمد.</p><h3 style="margin:18px 0 8px;font-size:15px">إزاي تستخدمها</h3><ol style="margin:0;padding-inline-start:22px;line-height:1.95"><li>احسب <bdi dir="ltr">CDL</bdi> لكل محطة عامة أو خاصة أو <bdi dir="ltr">RMU</bdi> بالحاسبة السعودية، واكتب مجموعهم بالكيلو فولت أمبير.</li><li>اترك معامل التزامن بين المحطات ومعامل المغذيات على القيمة الافتراضية، أو عدّلهم.</li><li>هتطلع الحمل الكلي مع المعاملين المستخدمين.</li></ol><h3 style="margin:18px 0 8px;font-size:15px">معادلة القسم <bdi dir="ltr">29.3</bdi> من الدليل</h3><ul style="margin:0;padding-inline-start:20px;line-height:1.95"><li><div dir="ltr" style="text-align:left;font-family:monospace,monospace;font-size:13px;background:rgba(255,255,255,.05);border-radius:8px;padding:6px 10px;margin:4px 0 6px;overflow-x:auto"><bdi dir="ltr">CDL</bdi>_Total <bdi dir="ltr">= (Sum of CDL</bdi>_i) <bdi dir="ltr">× CF(stations) × CF(feeders)</bdi></div></li><li>قيمة المعاملين في المصدر:<div dir="ltr" style="text-align:left;font-family:monospace,monospace;font-size:13px;background:rgba(255,255,255,.05);border-radius:8px;padding:6px 10px;margin:4px 0 6px;overflow-x:auto"><bdi dir="ltr">CF(stations) = 0.9</bdi><br><bdi dir="ltr">CF(feeders) = 0.9</bdi></div></li></ul><h3 style="margin:18px 0 8px;font-size:15px">حدود الأداة</h3><ul style="margin:0;padding-inline-start:20px;line-height:1.95"><li>المرجع: دليل <bdi dir="ltr">DPS-01</bdi> النسخة الثانية من الشركة السعودية للكهرباء، القسم <bdi dir="ltr">29.3</bdi> منه.</li><li>قيمتا المعاملين في المصدر <bdi dir="ltr">0.9</bdi> وقابلتان للتعديل هنا.</li></ul></div>
+  </div>
+
   <footer>
     المصدر: الشركة السعودية للكهرباء SEC، DPS-01 Rev 02 (2015)، قسم 29.3 ص 37: CDL_Total = (Σ CDL_i) × CF للمحطات × CF للمغذيات، والمعاملان = 0.9 و0.9 في المصدر (قابلان للتعديل هنا). CDL_i بالـ kVA لكل محطة عامة أو خاصة أو RMU، تحسبها من الحاسبة السعودية.
     <div class="credit">
