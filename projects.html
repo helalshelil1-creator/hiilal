@@ -31,6 +31,13 @@
 <script src="js/motion.js" defer></script>
 <link rel="stylesheet" href="css/fullwidth.css">
 <link rel="stylesheet" href="css/print.css" media="print">
+<style>
+.calc-hero{padding:60px 5% 40px;text-align:center;background:linear-gradient(135deg,#0a1628 0%,#1e4976 100%);color:#fff;border-radius:0 0 40px 40px;margin:12px 14px 30px;box-shadow:0 20px 60px rgba(10,22,40,.3)}
+.calc-hero-icon{width:80px;height:80px;margin:0 auto 18px;background:rgba(255,255,255,.12);border:2px solid rgba(0,217,255,.4);border-radius:24px;display:flex;align-items:center;justify-content:center}
+.calc-hero h1{font-size:30px;font-weight:900;margin-bottom:10px}
+.calc-hero p{font-size:14px;color:rgba(255,255,255,.85);max-width:600px;margin:0 auto;line-height:1.8}
+@media (max-width:768px){.calc-hero{padding:40px 4% 30px;border-radius:0 0 30px 30px}.calc-hero-icon{width:60px;height:60px}.calc-hero-icon svg{width:30px;height:30px}.calc-hero h1{font-size:22px}.calc-hero p{font-size:13px}}
+</style>
 </head>
 <body data-page="projects">
 
@@ -65,12 +72,14 @@
     </div>
 </nav>
 
+<section class="calc-hero">
+    <div class="calc-hero-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/><path d="M9 10h.01M15 10h.01M12 10h.01"/></svg></div>
+    <h1>المشاريع</h1>
+    <p>أمثلة توضيحية لشكل سجل المشاريع (العميل والموقع والحالة). هذه ليست قائمة أعمال موثقة، وسيتم استبدالها بالمشاريع الفعلية عند اعتماد بياناتها.</p>
+</section>
+
 <section class="container section">
-    <div class="section-head">
-        <h2>🏗️ المشاريع</h2>
-        <span style="color: var(--muted); font-size: 12px; font-weight: 700;" id="projStats">—</span>
-    </div>
-    <p style="color: var(--muted); font-size: 13px; line-height: 1.8; margin-bottom: 25px;">أمثلة توضيحية لشكل سجل المشاريع (العميل والموقع والحالة). هذه ليست قائمة أعمال موثقة، وسيتم استبدالها بالمشاريع الفعلية عند اعتماد بياناتها.</p>
+    <div style="text-align:center;margin-bottom:18px"><span style="color: var(--muted); font-size: 12px; font-weight: 700;" id="projStats">—</span></div>
 
     <div class="grid grid-2" id="projGrid"></div>
 </section>
