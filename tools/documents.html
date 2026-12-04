@@ -24,7 +24,7 @@
 .panel{display:none;background:var(--surface);border:2px solid var(--border);border-radius:20px;padding:26px;}
 .panel.active{display:block;}
 .doc-header{text-align:center;padding-bottom:18px;margin-bottom:20px;border-bottom:2px solid var(--border);}
-.doc-header h2{color:var(--navy);font-size:22px;font-weight:900;margin-bottom:6px;}
+.doc-header h2{color:var(--text);font-size:22px;font-weight:900;margin-bottom:6px;}
 .doc-header small{color:var(--muted);font-size:13px;font-weight:600;}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:14px;}
 .field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;}
@@ -76,17 +76,17 @@
     </div>
 
     <div class="tabs">
-        <button class="tab active" data-t="rfi">📩 RFI</button>
-        <button class="tab" data-t="submittal">📦 Material Submittal</button>
-        <button class="tab" data-t="progress">📈 Progress Report</button>
-        <button class="tab" data-t="payment">💰 Payment Certificate</button>
-        <button class="tab" data-t="variation">🔄 Variation Order</button>
+        <button class="tab active" data-t="rfi">RFI</button>
+        <button class="tab" data-t="submittal">Material Submittal</button>
+        <button class="tab" data-t="progress">Progress Report</button>
+        <button class="tab" data-t="payment">Payment Certificate</button>
+        <button class="tab" data-t="variation">Variation Order</button>
     </div>
 
     <!-- RFI -->
     <div class="panel active" data-p="rfi">
         <div class="doc-header">
-            <h2>📩 طلب استفسار فني (RFI)</h2>
+            <h2>طلب استفسار فني (RFI)</h2>
             <small>Request for Information</small>
         </div>
         <div class="row">
@@ -107,15 +107,15 @@
             <div class="sig-box"><div class="sig-line"></div><div class="sig-label">الاستشاري</div></div>
         </div>
         <div class="actions">
-            <button class="btn" onclick="window.print()">🖨️ طباعة</button>
-            <button class="btn btn-outline" onclick="clearPanel('rfi')">🗑️ مسح</button>
+            <button class="btn" onclick="window.print()">طباعة</button>
+            <button class="btn btn-outline" onclick="clearPanel('rfi')">مسح</button>
         </div>
     </div>
 
     <!-- Submittal -->
     <div class="panel" data-p="submittal">
         <div class="doc-header">
-            <h2>📦 اعتماد المواد</h2>
+            <h2>اعتماد المواد</h2>
             <small>Material Submittal Form</small>
         </div>
         <div class="row">
@@ -139,15 +139,15 @@
             <div class="sig-box"><div class="sig-line"></div><div class="sig-label">المالك</div></div>
         </div>
         <div class="actions">
-            <button class="btn" onclick="window.print()">🖨️ طباعة</button>
-            <button class="btn btn-outline" onclick="clearPanel('submittal')">🗑️ مسح</button>
+            <button class="btn" onclick="window.print()">طباعة</button>
+            <button class="btn btn-outline" onclick="clearPanel('submittal')">مسح</button>
         </div>
     </div>
 
     <!-- Progress -->
     <div class="panel" data-p="progress">
         <div class="doc-header">
-            <h2>📈 تقرير التقدم</h2>
+            <h2>تقرير التقدم</h2>
             <small>Weekly Progress Report</small>
         </div>
         <div class="row">
@@ -160,15 +160,15 @@
         <div class="field" style="margin-bottom:14px;"><label>المشاكل / العوائق</label><textarea placeholder="أي مشاكل تعوق سير العمل..."></textarea></div>
         <div class="field" style="margin-bottom:14px;"><label>خطة الأسبوع القادم</label><textarea placeholder="1. ...&#10;2. ..."></textarea></div>
         <div class="actions">
-            <button class="btn" onclick="window.print()">🖨️ طباعة</button>
-            <button class="btn btn-outline" onclick="clearPanel('progress')">🗑️ مسح</button>
+            <button class="btn" onclick="window.print()">طباعة</button>
+            <button class="btn btn-outline" onclick="clearPanel('progress')">مسح</button>
         </div>
     </div>
 
     <!-- Payment -->
     <div class="panel" data-p="payment">
         <div class="doc-header">
-            <h2>💰 مستخلص الدفع</h2>
+            <h2>مستخلص الدفع</h2>
             <small>Interim Payment Certificate</small>
         </div>
         <div class="row">
@@ -194,15 +194,15 @@
             <div class="sig-box"><div class="sig-line"></div><div class="sig-label">المالك</div></div>
         </div>
         <div class="actions">
-            <button class="btn" onclick="window.print()">🖨️ طباعة</button>
-            <button class="btn btn-outline" onclick="clearPanel('payment')">🗑️ مسح</button>
+            <button class="btn" onclick="window.print()">طباعة</button>
+            <button class="btn btn-outline" onclick="clearPanel('payment')">مسح</button>
         </div>
     </div>
 
     <!-- Variation -->
     <div class="panel" data-p="variation">
         <div class="doc-header">
-            <h2>🔄 أمر التغيير</h2>
+            <h2>أمر التغيير</h2>
             <small>Variation Order</small>
         </div>
         <div class="row">
@@ -225,8 +225,8 @@
             <div class="sig-box"><div class="sig-line"></div><div class="sig-label">المالك</div></div>
         </div>
         <div class="actions">
-            <button class="btn" onclick="window.print()">🖨️ طباعة</button>
-            <button class="btn btn-outline" onclick="clearPanel('variation')">🗑️ مسح</button>
+            <button class="btn" onclick="window.print()">طباعة</button>
+            <button class="btn btn-outline" onclick="clearPanel('variation')">مسح</button>
         </div>
     </div>
 </div>

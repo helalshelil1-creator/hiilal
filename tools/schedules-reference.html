@@ -143,8 +143,8 @@
         <div class="search-box">
             <input type="text" id="refSearch" placeholder="ابحث عن نظام... مثال: إنارة، برايز، تكييف">
         </div>
-        <button class="chip" onclick="window.print()" style="padding:12px 22px;">🖨️ طباعة</button>
-        <button class="chip" onclick="copyTable()" style="padding:12px 22px;">📋 نسخ الجدول</button>
+        <button class="chip" onclick="window.print()" style="padding:12px 22px;">طباعة</button>
+        <button class="chip" onclick="copyTable()" style="padding:12px 22px;">نسخ الجدول</button>
     </div>
 
     <div class="filter-chips" id="refChips"></div>
@@ -168,7 +168,7 @@
 
     <!-- Notes -->
     <div class="notes-box">
-        <h3>📌 ملاحظات مهمة</h3>
+        <h3>ملاحظات مهمة</h3>
         <ul>
             <li>الجدول <strong>استرشادي فقط</strong> — يجب عمل <strong>دراسة حمل كاملة</strong> واختيار البريكر والكابل المناسب لكل حالة على حدة.</li>
             <li>معامل الطلب <strong>(DF)</strong> يعتمد على نوع المبنى وطبيعة الأحمال — سكني، إداري، تجاري، مستشفيات، طوارئ.</li>
@@ -399,7 +399,7 @@ function renderTable() {
     }
 
     if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="empty-state"><div class="ico">🔍</div><h4>لا توجد نتائج</h4><p>جرب كلمة بحث مختلفة أو اختر تصنيفاً آخر</p></td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="empty-state"><div class="ico"></div><h4>لا توجد نتائج</h4><p>جرب كلمة بحث مختلفة أو اختر تصنيفاً آخر</p></td></tr>`;
         return;
     }
 

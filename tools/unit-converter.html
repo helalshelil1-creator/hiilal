@@ -64,14 +64,14 @@
     </div>
 
     <div class="tabs" id="tabs">
-        <button class="tab active" data-cat="length">📏 الطول</button>
-        <button class="tab" data-cat="area">▭ المساحة</button>
-        <button class="tab" data-cat="weight">⚖️ الوزن</button>
-        <button class="tab" data-cat="power">⚡ القدرة</button>
-        <button class="tab" data-cat="pressure">🌡️ الضغط</button>
-        <button class="tab" data-cat="temp">🌡️ الحرارة</button>
-        <button class="tab" data-cat="current">⚡ التيار</button>
-        <button class="tab" data-cat="energy">🔋 الطاقة</button>
+        <button class="tab active" data-cat="length">الطول</button>
+        <button class="tab" data-cat="area">المساحة</button>
+        <button class="tab" data-cat="weight">الوزن</button>
+        <button class="tab" data-cat="power">القدرة</button>
+        <button class="tab" data-cat="pressure">الضغط</button>
+        <button class="tab" data-cat="temp">الحرارة</button>
+        <button class="tab" data-cat="current">التيار</button>
+        <button class="tab" data-cat="energy">الطاقة</button>
     </div>
 
     <div id="panels"></div>
@@ -119,7 +119,7 @@ function renderPanels(){
                 </div>
             </div>
             <div class="conv-info">
-                <strong>${cat.icon} ${cat.name}</strong> — التحويل يتم بناءً على الوحدات القياسية الدولية (SI).
+                <strong>${cat.name}</strong> — التحويل يتم بناءً على الوحدات القياسية الدولية (SI).
             </div>
         </div>`;
     }).join("");
