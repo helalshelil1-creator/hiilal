@@ -24,3 +24,9 @@
 main:focus,[role="main"]:focus{outline:none}
 /* top nav links: 40px tap target on touch devices */
 @media (pointer:coarse){.nav-inner .nav-links a{min-height:40px;display:inline-flex;align-items:center}}
+/* v3.5.222 unified layout rhythm: same gaps on home and tools, centered filters, aligned subtitles, readable card text */
+.tools-grid{gap:14px}
+@media (min-width:700px){.tools-grid{gap:18px}}
+.cat-filters{justify-content:center}
+.tool-card-head h4{text-align:start}
+.tool-card p{font-size:13px;line-height:1.75}
