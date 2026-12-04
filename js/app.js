@@ -637,7 +637,7 @@ window.initHubAccordion = initHubAccordion;
                 if (c.querySelector('h1, h2') || c.offsetHeight > 200) { main = c; break; }
             }
         }
-        if (!main) { var nv = document.querySelector('body > nav, body > header, .nav-inner'); var nx = nv && (nv.closest('body > *') || nv).nextElementSibling; while (nx && (nx.matches('script, style, #loader') || getComputedStyle(nx).position === 'fixed')) nx = nx.nextElementSibling; main = nx; }
+        if (!main) { var nv = document.querySelector('body > nav, body > header, .nav-inner'); var nx = nv && (nv.closest('body > *') || nv).nextElementSibling; while (nx && (nx.matches('script, style, #loader, nav') || nx.offsetHeight < 60 || getComputedStyle(nx).position === 'fixed')) nx = nx.nextElementSibling; main = nx; }
         if (!main) return;
         if (!main.id) main.id = 'main-content';
         if (!main.matches('main')) main.setAttribute('role', 'main');
