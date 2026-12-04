@@ -521,25 +521,25 @@ document.addEventListener("DOMContentLoaded", () => {
        Quick Links
     ======================================== */
     const quickLinks = [
-        { icon: "🅰️", title: "دليل AutoCAD", desc: "كل الأوامر والاختصارات", url: "tools/software-guide.html#autocad" },
-        { icon: "🅱️", title: "دليل Revit", desc: "أوامر Revit و MEP", url: "tools/software-guide.html#revit" },
-        { icon: "⌨️", title: "اختصارات سريعة", desc: "Function Keys و Ctrl", url: "tools/software-guide.html#hotkeys" },
-        { icon: "🎥", title: "فيديوهات الشرح", desc: "شروحات AutoCAD & Revit", url: "tools/software-guide.html#videos" },
-        { icon: "🧮", title: "حاسبة الكابل", desc: "اختيار الكابل والقاطع", url: "calculators/cable-breaker.html" },
-        { icon: "🔧", title: "محول الوحدات", desc: "تحويل الوحدات الهندسية", url: "tools/unit-converter.html" },
-        { icon: "🛡️", title: "دليل IP", desc: "أكواد حماية المعدات", url: "tools/ip-rating.html" },
-        { icon: "📋", title: "Checklists", desc: "قوائم فحص هندسية", url: "tools/checklists.html" },
-        { icon: "📊", title: "الجداول", desc: "كابلات، لوحات، أحمال، BOQ", url: "tools/schedules.html" },
-        { icon: "📝", title: "نماذج المستندات", desc: "RFI, Submittal, VO", url: "tools/documents.html" },
-        { icon: "❤️", title: "المفضلة", desc: "كل ما حفظته", url: "favorites.html" },
-        { icon: "ℹ️", title: "عن المكتب", desc: "تعرف علينا", url: "about.html" }
+        { icon: "ruler", title: "دليل AutoCAD", desc: "كل الأوامر والاختصارات", url: "tools/software-guide.html#autocad" },
+        { icon: "building", title: "دليل Revit", desc: "أوامر Revit و MEP", url: "tools/software-guide.html#revit" },
+        { icon: "cpu", title: "اختصارات سريعة", desc: "Function Keys و Ctrl", url: "tools/software-guide.html#hotkeys" },
+        { icon: "video", title: "فيديوهات الشرح", desc: "شروحات AutoCAD & Revit", url: "tools/software-guide.html#videos" },
+        { icon: "calculator", title: "حاسبة الكابل", desc: "اختيار الكابل والقاطع", url: "calculators/cable-breaker.html" },
+        { icon: "refresh", title: "محول الوحدات", desc: "تحويل الوحدات الهندسية", url: "tools/unit-converter.html" },
+        { icon: "shield-check", title: "دليل IP", desc: "أكواد حماية المعدات", url: "tools/ip-rating.html" },
+        { icon: "clipboard-list", title: "Checklists", desc: "قوائم فحص هندسية", url: "tools/checklists.html" },
+        { icon: "bar-chart", title: "الجداول", desc: "كابلات، لوحات، أحمال، BOQ", url: "tools/schedules.html" },
+        { icon: "file-text", title: "نماذج المستندات", desc: "RFI, Submittal, VO", url: "tools/documents.html" },
+        { icon: "heart", title: "المفضلة", desc: "كل ما حفظته", url: "favorites.html" },
+        { icon: "info", title: "عن المكتب", desc: "تعرف علينا", url: "about.html" }
     ];
 
     const quickLinksEl = document.getElementById("quickLinks");
     if (quickLinksEl) {
         quickLinksEl.innerHTML = quickLinks.map(link => `
             <a href="${link.url}" class="lib-link">
-                <div class="lib-link-icon">${link.icon}</div>
+                <div class="lib-link-icon" data-hero-ic="${link.icon}" data-ic-size="22" style="color:#67e8f9"></div>
                 <div class="lib-link-info">
                     <div class="lib-link-title">${link.title}</div>
                     <div class="lib-link-desc">${link.desc}</div>
@@ -553,6 +553,6 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 
 <script src="js/card-covers.js" defer></script>
-<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('[data-hero-ic]').forEach(function(e){if(window.Icons)e.innerHTML=Icons.build(e.getAttribute('data-hero-ic'),'',40)})});</script>
+<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('[data-hero-ic]').forEach(function(e){if(window.Icons)e.innerHTML=Icons.build(e.getAttribute('data-hero-ic'),'',parseInt(e.getAttribute('data-ic-size'))||40)})});</script>
 </body>
 </html>
