@@ -96,6 +96,8 @@
       "<div class='ib-box'><button type='button' class='ib-go' data-ib='go'>" + t.btn + "</button></div>";
     document.body.appendChild(root);
     requestAnimationFrame(function () { requestAnimationFrame(function () { if (root) root.classList.add("in"); }); });
+    /* يختفي لوحده بعد 8 ثواني من غير ما يتسجل "تم الإغلاق" (يرجع في الزيارة الجاية) */
+    setTimeout(function () { if (root) close(false); }, 8000);
     root.querySelector(".ib-x").onclick = function () { close(true); };
     root.querySelector("[data-ib=go]").onclick = function () {
       if (deferred) {
