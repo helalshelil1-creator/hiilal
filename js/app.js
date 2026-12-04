@@ -622,3 +622,32 @@ window.initHubAccordion = initHubAccordion;
     if (document.readyState !== 'loading') scan(); else document.addEventListener('DOMContentLoaded', scan);
     new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
 })();
+
+/* Accessibility: main landmark and skip link */
+(function () {
+    function setup() {
+        if (document.querySelector('.skip-link')) return;
+        var main = document.querySelector('main, [role="main"]');
+        if (!main) {
+            var cands = document.querySelectorAll('body > section, body > div, body > .container, body > .wrap');
+            for (var i = 0; i < cands.length; i++) {
+                var c = cands[i];
+                if (c.closest('header, footer, nav') || c.matches('header, footer, nav, script, style') || c.id === 'loader') continue;
+                var pos = getComputedStyle(c).position; if (pos === 'fixed' || pos === 'absolute') continue;
+                if (c.querySelector('h1, h2') || c.offsetHeight > 200) { main = c; break; }
+            }
+        }
+        if (!main) { var nv = document.querySelector('body > nav, body > header, .nav-inner'); var nx = nv && (nv.closest('body > *') || nv).nextElementSibling; while (nx && (nx.matches('script, style, #loader') || getComputedStyle(nx).position === 'fixed')) nx = nx.nextElementSibling; main = nx; }
+        if (!main) return;
+        if (!main.id) main.id = 'main-content';
+        if (!main.matches('main')) main.setAttribute('role', 'main');
+        main.setAttribute('tabindex', '-1');
+        var a = document.createElement('a');
+        a.className = 'skip-link';
+        a.href = '#' + main.id;
+        a.textContent = 'تخطي إلى المحتوى';
+        a.addEventListener('click', function (e) { e.preventDefault(); main.focus(); main.scrollIntoView(); });
+        document.body.insertBefore(a, document.body.firstChild);
+    }
+    if (document.readyState !== 'loading') setTimeout(setup, 300); else document.addEventListener('DOMContentLoaded', function () { setTimeout(setup, 300); });
+})();
