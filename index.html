@@ -56,10 +56,10 @@
      FAVICONS
 ======================================== -->
 <link rel="icon" type="image/x-icon" href="favicon.ico">
-<link rel="icon" type="image/png" href="images/logo.png">
+<link rel="icon" type="image/png" href="images/icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="apple-touch-icon" href="images/logo.png">
-<link rel="shortcut icon" href="images/logo.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="shortcut icon" href="favicon.ico">
 
 <!-- ========================================
      PRECONNECT
@@ -77,6 +77,7 @@
 <!-- ========================================
      STYLES
 ======================================== -->
+<link rel="preload" as="image" href="images/hero-bg.webp" fetchpriority="high">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/animations.css">
 <link rel="stylesheet" href="css/motion.css">
@@ -432,7 +433,7 @@
 
     <div class="welcome-inner">
         <button class="welcome-icon" onclick="EngBot.greet()" title="اضغط للتحدث مع المساعد الهندسي" aria-label="المساعد الهندسي">
-            <img src="images/alamein.jpg" alt="المهندس هلال شليل — Electrical & MEP Engineer" width="130" height="130" loading="eager">
+            <img src="images/alamein-260.webp" alt="المهندس هلال شليل — Electrical & MEP Engineer" width="130" height="130" loading="eager" fetchpriority="high" decoding="async">
             <span class="icon-pulse" aria-hidden="true"></span>
             <span class="icon-pulse-2" aria-hidden="true"></span>
         </button>
