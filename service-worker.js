@@ -12,7 +12,7 @@
    
 ======================================== */
 
-const CACHE_VERSION = 'v3.5.229';
+const CACHE_VERSION = 'v3.5.230';
 const STATIC_CACHE = `eng-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `eng-runtime-${CACHE_VERSION}`;
 
@@ -47,6 +47,7 @@ const CORE_ASSETS = [
     // CSS
     "./css/style.css",
     "./css/print.css",
+    "./js/calc-actions.js",
     "./css/animations.css",
     "./css/motion.css",
     "./css/welcome.css",
