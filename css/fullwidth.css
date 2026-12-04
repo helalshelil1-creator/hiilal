@@ -30,3 +30,5 @@ main:focus,[role="main"]:focus{outline:none}
 .cat-filters{justify-content:center}
 .tool-card-head h4{text-align:start}
 .tool-card p{font-size:13px;line-height:1.75}
+.tool-tag svg,.cat-filter svg,.calc-cat svg{vertical-align:-2px;flex:none}
+.chip-ic{display:inline-flex;vertical-align:-2px;color:#67e8f9}

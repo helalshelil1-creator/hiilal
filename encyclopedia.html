@@ -155,7 +155,7 @@
 </nav>
 
 <section class="enc-hero">
-    <div class="enc-hero-icon">📚</div>
+    <div class="enc-hero-icon" data-hero-ic="book-open" style="color:#67e8f9"></div>
     <h1>الموسوعة <span>الهندسية</span></h1>
     <p>مرجع هندسي متكامل — القوانين، المفاهيم، الجداول، والإجراءات التنفيذية في كل التخصصات.</p>
     <div class="enc-search">
@@ -325,5 +325,6 @@
 })();
 </script>
 
+<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('[data-hero-ic]').forEach(function(e){if(window.Icons)e.innerHTML=Icons.build(e.getAttribute('data-hero-ic'),'',40)})});</script>
 </body>
 </html>
