@@ -103,6 +103,25 @@
     return a;
   }
 
+  /* Common alternative spellings / names used in the field (same meaning, no new content) */
+  var SYN_GROUPS = [
+    ['مضخة', 'طلمبة', 'مضخات', 'طلمبات', 'pump'],
+    ['قاطع', 'بريكر', 'breaker'],
+    ['محول', 'ترانس', 'transformer'],
+    ['مولد', 'جنراتور', 'generator'],
+    ['إضاءة', 'إنارة', 'lighting'],
+    ['تأريض', 'تأريضات', 'earthing', 'grounding'],
+    ['كابل', 'كيبل', 'cable'],
+    ['تكييف', 'مكيف', 'hvac']
+  ].map(function (g) { return g.map(norm); });
+  function variants(tk) {
+    var out = [tk];
+    SYN_GROUPS.forEach(function (g) {
+      if (g.indexOf(tk) > -1) g.forEach(function (w) { if (out.indexOf(w) < 0) out.push(w); });
+    });
+    return out;
+  }
+
   function search(q) {
     var toks = norm(q).split(' ').filter(Boolean);
     if (!toks.length) return [];
@@ -110,12 +129,18 @@
     index.forEach(function (x) {
       var s = 0;
       for (var i = 0; i < toks.length; i++) {
-        var tk = toks[i];
-        if (x.n.indexOf(tk) === 0) s += 6;
-        else if (x.n.indexOf(' ' + tk) > -1) s += 5;
-        else if (x.n.indexOf(tk) > -1) s += 3;
-        else if (x.nd.indexOf(tk) > -1) s += 1;
-        else return;
+        var cands = variants(toks[i]), best = 0;
+        for (var c = 0; c < cands.length; c++) {
+          var tk = cands[c], v = 0;
+          if (x.n.indexOf(tk) === 0) v = 6;
+          else if (x.n.indexOf(' ' + tk) > -1) v = 5;
+          else if (x.n.indexOf(tk) > -1) v = 3;
+          else if (x.nd.indexOf(tk) > -1) v = 1;
+          if (c > 0 && v) v = Math.max(1, v - 1);
+          if (v > best) best = v;
+        }
+        if (!best) return;
+        s += best;
       }
       s += ({ 'حاسبة': 3, 'أداة': 3, 'صفحة': 2, 'موضوع': 1 })[x.k] || 0;
       out.push({ x: x, s: s });
