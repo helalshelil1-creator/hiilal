@@ -12,7 +12,7 @@
    
 ======================================== */
 
-const CACHE_VERSION = 'v3.5.212';
+const CACHE_VERSION = 'v3.5.213';
 const STATIC_CACHE = `eng-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `eng-runtime-${CACHE_VERSION}`;
 
@@ -153,8 +153,9 @@ const CORE_ASSETS = [
 
     // Images
     "./images/logo.png",
+    "./images/logo.webp",
     "./images/alamein.jpg",
-    "./images/hero-bg.jpg",
+    "./images/hero-bg.webp",
     "./images/icon-192.png",
     "./images/icon-512.png",
     "./images/photo-icon-192.png",
