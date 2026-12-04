@@ -554,29 +554,60 @@ window.initHubAccordion = initHubAccordion;
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
-/* Center leftover cards in the last row of every card grid */
+/* Centers leftover cards in the last row of equal-width card grids (visual only, uses CSS translate) */
 (function () {
-    function centerOrphans() {
+    function run() {
         var rtl = getComputedStyle(document.documentElement).direction === 'rtl';
-        document.querySelectorAll('.grid-2,.grid-3,.grid-4,.hub-grid,.tools-grid,.cards-grid').forEach(function (g) {
-            var kids = Array.prototype.filter.call(g.children, function (c) { return getComputedStyle(c).display !== 'none'; });
-            kids.forEach(function (c) { c.style.transform = ''; });
+        document.querySelectorAll('body *').forEach(function (g) {
+            if (g.children.length < 3 || g.children.length > 80) return;
             var cs = getComputedStyle(g);
             if (cs.display !== 'grid') return;
-            var cols = cs.gridTemplateColumns.split(' ').filter(Boolean).length;
-            if (cols < 2) return;
+            var kids = Array.prototype.filter.call(g.children, function (c) {
+                var s = getComputedStyle(c); return s.display !== 'none' && s.position !== 'absolute' && s.position !== 'fixed';
+            });
+            kids.forEach(function (c) { if (c.dataset.coShift) { c.style.translate = ''; delete c.dataset.coShift; } });
+            var cols = cs.gridTemplateColumns.split(' ').filter(function (x) { return x && x !== 'none'; }).length;
+            if (cols < 2 || kids.length < 3) return;
+            var ok = true, w0 = kids[0].getBoundingClientRect().width;
+            kids.forEach(function (c) {
+                var s = getComputedStyle(c);
+                if ((s.gridColumnStart + s.gridColumnEnd).indexOf('span') > -1 || Math.abs(c.getBoundingClientRect().width - w0) > 3) ok = false;
+            });
+            if (!ok) return;
             var r = kids.length % cols;
             if (!r) return;
             var gap = parseFloat(cs.columnGap) || 0;
-            var w = kids[kids.length - 1].getBoundingClientRect().width;
-            var shift = (cols - r) / 2 * (w + gap) * (rtl ? -1 : 1);
-            kids.slice(kids.length - r).forEach(function (c) { c.style.transform = 'translateX(' + shift + 'px)'; });
+            var shift = (cols - r) / 2 * (w0 + gap) * (rtl ? -1 : 1);
+            kids.slice(kids.length - r).forEach(function (c) { c.style.translate = shift + 'px 0'; c.dataset.coShift = '1'; });
         });
     }
     var t;
-    function later() { clearTimeout(t); t = setTimeout(centerOrphans, 120); }
+    function later() { clearTimeout(t); t = setTimeout(run, 150); }
     window.addEventListener('resize', later);
     window.addEventListener('load', later);
-    document.addEventListener('DOMContentLoaded', later);
-    new MutationObserver(later).observe(document.documentElement, { childList: true, subtree: true });
+    if (document.readyState !== 'loading') later(); else document.addEventListener('DOMContentLoaded', later);
+    new MutationObserver(function (m) {
+        if (m.every(function (x) { return x.type === 'attributes'; })) return;
+        later();
+    }).observe(document.documentElement, { childList: true, subtree: true });
+})();
+
+/* footer links to the owner's other sites on pages that lack them */
+(function () {
+    function add() {
+        var f = document.querySelector('footer');
+        if (!f || f.querySelector('.hl-links')) return;
+        var d = document.createElement('div');
+        d.className = 'hl-links';
+        d.setAttribute('aria-label', 'روابط هلال شليل');
+        d.innerHTML = '<span class="hl-links-title">روابط هلال شليل</span>' +
+            '<a href="https://hiilal.vercel.app/">منصة مكتب المهندس هلال شليل</a>' +
+            '<a href="https://alnaqeeb-group.vercel.app/" target="_blank" rel="noopener">النقيب جروب</a>' +
+            '<a href="https://application-helal.vercel.app/" target="_blank" rel="noopener">تطبيق هلال</a>' +
+            '<a href="https://control-circuit-sim.vercel.app/" target="_blank" rel="noopener">محاكي دوائر الكنترول</a>' +
+            '<a href="https://azba.vercel.app/" target="_blank" rel="noopener">عِزبة</a>' +
+            '<a href="https://kanteen2026.vercel.app/" target="_blank" rel="noopener">كانتِين</a>';
+        (f.querySelector('.footer-brand') || f.querySelector('.footer-container') || f).appendChild(d);
+    }
+    if (document.readyState !== 'loading') add(); else document.addEventListener('DOMContentLoaded', add);
 })();
