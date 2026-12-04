@@ -1,0 +1,20 @@
+/* Print / Save as PDF: clean black-on-white, no navigation or floating controls */
+@page { margin: 14mm; }
+html, body { background: #fff !important; color: #000 !important; }
+body *:not(input):not(select):not(textarea), body *::before, body *::after {
+  background-image: none !important; background-color: transparent !important; box-shadow: none !important; text-shadow: none !important;
+  animation: none !important; transition: none !important; backdrop-filter: none !important;
+}
+body :not(img):not(svg):not(path):not(canvas) { color: #000 !important; }
+body > nav, body > header, nav, .nav-inner, .topbar, .navbar, footer, .footer-wave, .footer-main, .footer-bottom,
+.skip-link, .mo-skip, #mo-main, #loader, .chatbot-window, .chatbot-btn, .chatbot-toggle, [class*="chatbot"], .back-to-top, .scroll-top,
+.fab, .toast, [class*="toast"], .install-prompt, [class*="install"], .welcome-banner, .breadcrumb-nav,
+.icon-btn, button.theme-toggle, .lang-toggle, .color-toggle, .cat-filters, .tools-filters, .mo-progress, #scrollProgress {
+  display: none !important;
+}
+section, article, .card, .tool-card, .panel, .result, .res, .box, table, tr, figure { background: #fff !important; border-color: #999 !important; break-inside: avoid; page-break-inside: avoid; }
+input, select, textarea { border: 1px solid #666 !important; background: #fff !important; }
+a { text-decoration: none; }
+a[href^="http"]:not(.tool-card)::after { content: none !important; }
+img { max-width: 100% !important; break-inside: avoid; }
+.container, .wrap, .tool-wrap, .dt-wrap, .lib-wrap, .tools-container { padding-inline: 0 !important; max-width: none !important; }

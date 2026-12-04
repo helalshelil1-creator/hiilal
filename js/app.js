@@ -642,6 +642,7 @@ window.initHubAccordion = initHubAccordion;
         if (!main.id) main.id = 'main-content';
         if (!main.matches('main')) main.setAttribute('role', 'main');
         main.setAttribute('tabindex', '-1');
+        if (document.querySelector('.mo-skip')) return;
         var a = document.createElement('a');
         a.className = 'skip-link';
         a.href = '#' + main.id;
