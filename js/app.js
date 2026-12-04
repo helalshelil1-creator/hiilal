@@ -553,3 +553,30 @@ window.initHubAccordion = initHubAccordion;
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* Center leftover cards in the last row of every card grid */
+(function () {
+    function centerOrphans() {
+        var rtl = getComputedStyle(document.documentElement).direction === 'rtl';
+        document.querySelectorAll('.grid-2,.grid-3,.grid-4,.hub-grid,.tools-grid,.cards-grid').forEach(function (g) {
+            var kids = Array.prototype.filter.call(g.children, function (c) { return getComputedStyle(c).display !== 'none'; });
+            kids.forEach(function (c) { c.style.transform = ''; });
+            var cs = getComputedStyle(g);
+            if (cs.display !== 'grid') return;
+            var cols = cs.gridTemplateColumns.split(' ').filter(Boolean).length;
+            if (cols < 2) return;
+            var r = kids.length % cols;
+            if (!r) return;
+            var gap = parseFloat(cs.columnGap) || 0;
+            var w = kids[kids.length - 1].getBoundingClientRect().width;
+            var shift = (cols - r) / 2 * (w + gap) * (rtl ? -1 : 1);
+            kids.slice(kids.length - r).forEach(function (c) { c.style.transform = 'translateX(' + shift + 'px)'; });
+        });
+    }
+    var t;
+    function later() { clearTimeout(t); t = setTimeout(centerOrphans, 120); }
+    window.addEventListener('resize', later);
+    window.addEventListener('load', later);
+    document.addEventListener('DOMContentLoaded', later);
+    new MutationObserver(later).observe(document.documentElement, { childList: true, subtree: true });
+})();
