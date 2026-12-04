@@ -31,6 +31,13 @@
 <script src="js/motion.js" defer></script>
 <link rel="stylesheet" href="css/fullwidth.css">
 <link rel="stylesheet" href="css/print.css" media="print">
+<style>
+.calc-hero{padding:60px 5% 40px;text-align:center;background:linear-gradient(135deg,#0a1628 0%,#1e4976 100%);color:#fff;border-radius:0 0 40px 40px;margin:12px 14px 30px;box-shadow:0 20px 60px rgba(10,22,40,.3)}
+.calc-hero-icon{width:80px;height:80px;margin:0 auto 18px;background:rgba(255,255,255,.12);border:2px solid rgba(0,217,255,.4);border-radius:24px;display:flex;align-items:center;justify-content:center}
+.calc-hero h1{font-size:30px;font-weight:900;margin-bottom:10px}
+.calc-hero p{font-size:14px;color:rgba(255,255,255,.85);max-width:600px;margin:0 auto;line-height:1.8}
+@media (max-width:768px){.calc-hero{padding:40px 4% 30px;border-radius:0 0 30px 30px}.calc-hero-icon{width:60px;height:60px}.calc-hero-icon svg{width:30px;height:30px}.calc-hero h1{font-size:22px}.calc-hero p{font-size:13px}}
+</style>
 </head>
 <body data-page="codes">
 
@@ -65,12 +72,15 @@
     </div>
 </nav>
 
+<section class="calc-hero">
+    <div class="calc-hero-icon"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#67e8f9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+    <h1>الأكواد والمعايير</h1>
+    <p>مكتبة منظمة للأكواد والمعايير الهندسية — الكود المصري، IEC، NFPA، BS.</p>
+</section>
+
 <section class="container section">
-    <div class="section-head">
-        <h2>📘 الأكواد والمعايير</h2>
-        <span style="color: var(--muted); font-size: 12px; font-weight: 700;" id="codesStats">—</span>
-    </div>
-    <p style="color: var(--muted); font-size: 13px; line-height: 1.8; margin-bottom: 20px;">مكتبة منظمة للأكواد والمعايير الهندسية — الكود المصري، IEC، NFPA، BS.</p>
+    <div style="text-align:center;margin-bottom:18px"><span style="color: var(--muted); font-size: 12px; font-weight: 700;" id="codesStats">—</span></div>
+
 
     <div class="filter-bar-content" id="codesFilterBar"></div>
 
