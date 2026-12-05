@@ -160,7 +160,7 @@
   footer .credit{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);}
   footer .credit strong{color:var(--amber-strong);}
   footer .credit a{color:var(--amber);text-decoration:none;font-weight:700;font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;}
-.f2{display:block;direction:ltr;unicode-bidi:isolate;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.93em;margin-top:5px;color:var(--muted,#6b7280)}
+.f2{display:block;direction:ltr;unicode-bidi:isolate;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.93em;margin-top:5px;color:var(--muted,#6b7280)}.f1{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;margin:0 0 5px;color:var(--muted,#6b7280);font-size:.95em;line-height:1.75}.f3{display:block;text-align:start}
 </style>
 <link rel="stylesheet" href="../css/motion.css">
 <script src="../js/calc-actions.js" defer></script>
@@ -284,6 +284,7 @@ html body{font-weight:500}
 function bd(x){return /[\u0600-\u06FF]/.test(x)?'auto':'ltr'}
 function iso(x){return String(x).split(/([\u0600-\u06FF][\u0600-\u06FF\s،؛؟]*)/).map(function(seg,i){if(i%2===1)return seg;if(!/\d/.test(seg))return seg;var m=seg.match(/^(\s*)([\s\S]*?)(\s*)$/);return m[1]+'<bdi dir="ltr">'+m[2]+'</bdi>'+m[3]}).join('')}
 function addStep2(name,ar,f,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="auto">'+iso(ar)+(f?'<span class="f2" dir="ltr">'+iso(f)+'</span>':'')+'</td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
+function addStepE(name,ar,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="auto">'+(ar?'<span class="f1" dir="rtl">'+iso(ar)+'</span>':'')+'<span class="f3" dir="'+bd(calc)+'">'+iso(calc)+'</span></td>'+'<td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
 function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+iso(calc)+'</td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
   function calc(){
     $('steps').innerHTML='';var vn=+$('vn').value||0,ve=+$('ve').value||0,vx=+$('vx').value||0,vb=+$('vb').value||0,st=Math.max(0,Math.round(+$('st').value||0)),rm=Math.max(0,Math.round(+$('rm').value||0)),sp=Math.max(0,Math.round(+$('sp').value||0)),fl=Math.round(+$('fl').value||0),nf=Math.max(0,Math.round(+$('nf').value||0));
@@ -292,7 +293,7 @@ function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML
     var cN=cc(vn),cR=Math.ceil(rm/3),cNn=Math.max(cN,cR),cE=cc(ve),cX=cc(vx),cB=cc(vb),tot=cNn+cE+cX+cB+st,ways=tot+sp,ok=ways<=42,em=Math.ceil(nf*0.25);
     addStep2('إنارة عادية (حد 1200 VA/دايرة)','عدد الدوائر من الحمل على الحد الأقصى للدايرة، ومقارنة بعدد الغرف، ونأخذ الأكبر',f1(vn)+' ÷ 1200 = '+cN+' ; '+rm+' ÷ 3 = '+cR,cNn+' دايرة');
     addStep('طوارئ (منفصلة)',f1(ve)+' ÷ 1200',cE+' دايرة');addStep('Exit (منفصلة)',f1(vx)+' ÷ 1200',cX+' دايرة');addStep('كشافات بطارية (منفصلة)',f1(vb)+' ÷ 1200',cB+' دايرة');
-    addStep('السلالم','كل سلم على دايرة',st+' دايرة');addStep('المجموع','',tot+' دايرة');addStep('مسارات اللوحة','دوائر + '+sp+' احتياطي/فاضي',ways+' مسار');
+    addStep('السلالم','كل سلم على دايرة',st+' دايرة');addStep('المجموع','',tot+' دايرة');addStepE('مسارات اللوحة','عدد مسارات اللوحة = دوائر الإنارة زائد مسارات احتياطية فاضية للتوسع','دوائر + '+sp+' احتياطي/فاضي',ways+' مسار');
     addStep2('كشافات الطوارئ','كشافات الطوارئ = ربع كشافات الإنارة العادية (قاعدة المحاضر)',nf+' × 0.25 = '+em,em+' كشاف');
     $('cT').textContent=tot;$('cW').textContent=ways;$('cP').textContent='LP-'+fl;$('cE').textContent=em;
     $('status').className='status-bar '+(ok?'ok':'bad');$('statusTxt').textContent='محتاج '+tot+' دايرة و'+ways+' مسار في اللوحة LP-'+fl+(ok?' (داخل 42 مسار).':' (أكبر من 42 مسار: قسّم على لوحتين).');

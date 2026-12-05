@@ -160,7 +160,7 @@
   footer .credit{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);}
   footer .credit strong{color:var(--amber-strong);}
   footer .credit a{color:var(--amber);text-decoration:none;font-weight:700;font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;}
-.f2{display:block;direction:ltr;unicode-bidi:isolate;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.93em;margin-top:5px;color:var(--muted,#6b7280)}
+.f2{display:block;direction:ltr;unicode-bidi:isolate;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.93em;margin-top:5px;color:var(--muted,#6b7280)}.f1{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;margin:0 0 5px;color:var(--muted,#6b7280);font-size:.95em;line-height:1.75}.f3{display:block;text-align:start}
 </style>
 <link rel="stylesheet" href="../css/motion.css">
 <script src="../js/calc-actions.js" defer></script>
@@ -360,6 +360,7 @@ html body{font-weight:500}
 function bd(x){return /[\u0600-\u06FF]/.test(x)?'auto':'ltr'}
 function iso(x){return String(x).split(/([\u0600-\u06FF][\u0600-\u06FF\s،؛؟]*)/).map(function(seg,i){if(i%2===1)return seg;if(!/\d/.test(seg))return seg;var m=seg.match(/^(\s*)([\s\S]*?)(\s*)$/);return m[1]+'<bdi dir="ltr">'+m[2]+'</bdi>'+m[3]}).join('')}
 function addStep2(name,ar,f,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="auto">'+iso(ar)+(f?'<span class="f2" dir="ltr">'+iso(f)+'</span>':'')+'</td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
+function addStepE(name,ar,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="auto">'+(ar?'<span class="f1" dir="rtl">'+iso(ar)+'</span>':'')+'<span class="f3" dir="'+bd(calc)+'">'+iso(calc)+'</span></td>'+'<td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
 function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+iso(calc)+'</td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
   var PFT=[[0.8,1],[0.7,0.97],[0.6,0.91],[0.5,0.89],[0.4,0.87]];
   function calc(){
@@ -380,7 +381,7 @@ function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML
     addStep2('الحمل الفعال (Part 12 خطوة 6)','معامل الطلب × الحمل ÷ التنوع لكل فئة: خطية، أكبر محرك، محركات، UPS، سوفت ستارتر',R(e1)+' + '+R(e2)+' + '+R(e3)+' + '+R(e4)+' + '+R(e5)+' = '+R(E)+' kW',R(E)+' kW');
     addStep2('kVA الفعال','القدرة الفعالة ÷ معامل القدرة الكلي',R(E)+' ÷ '+pf+' = '+R(E/pf)+' kVA',R(E/pf)+' kVA');
     var pre=ov>0?ov:E,sk=hp*kh,dip=null,acc=pre;
-    if(sk>0&&xd>0){var rk=pre/gp;dip=100*xd/(xd+rk/sk);addStep('هبوط جهد البدء (Part 13 خطوة 7)','%dip = 100·X\'d ÷ (X\'d + kVA المولد ÷ kVA البدء) = 100×'+xd+' ÷ ('+xd+' + '+R(rk)+' ÷ '+R(sk)+')، kVA البدء = '+hp+' × '+kh,R(dip)+'% '+(dip<=mx?'(مقبول)':'(أكبر من '+mx+'%)'));
+    if(sk>0&&xd>0){var rk=pre/gp;dip=100*xd/(xd+rk/sk);addStepE('هبوط جهد البدء (Part 13 خطوة 7)','هبوط الجهد لحظة بدء المحرك على المولد: بيتحسب من مفاعلة المولد ومفاعلة البدء، وبيتقارن بحد الهبوط المسموح','%dip = 100·X\'d ÷ (X\'d + kVA المولد ÷ kVA البدء) = 100×'+xd+' ÷ ('+xd+' + '+R(rk)+' ÷ '+R(sk)+')، kVA البدء = '+hp+' × '+kh,R(dip)+'% '+(dip<=mx?'(مقبول)':'(أكبر من '+mx+'%)'));
       if(dip>mx){var rr=sk*(100*xd/mx-xd);acc=rr*gp;addStep('تكبير المولد لتحقيق حد الهبوط','kVA ≥ kVA البدء × (100·X\'d ÷ الحد − X\'d) = '+R(sk)+' × ('+R(100*xd/mx)+' − '+xd+')',R(rr)+' kVA = '+R(acc)+' kW')}}
     else addStep('هبوط جهد البدء','مدخلات المحرك أو X\'d غير مدخلة: لم يتم الفحص','—');
     var kf=1-fu*al/1000;if(kf<=0.2)return bad('الارتفاع كبير: الارتفاع مع نسبة التخفيض خارج المنطق.');
@@ -388,13 +389,13 @@ function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML
     for(var i=PFT.length-1;i>=0;i--){if(pf>=PFT[i][0]-1e-9)pk2=PFT[i][1]}
     if(pf<0.4)return bad('PF أقل من 0.4: جدول التخفيض في المصدر ينتهي عند 0.4 (قيمة 0.3 غير متحققة). استخدم بيانات المصنع.');
     var Kp=1/pk2;
-    addStep('تخفيض الوقود والارتفاع (خطوة 9)','K = 1 ÷ (1 − نسبة × الارتفاع ÷ 1000) = 1 ÷ (1 − '+fu+' × '+al+' ÷ 1000) (طريقة الضرب مفترضة، المصدر ما حددش المعادلة)',String(Math.round(Kf*1000)/1000));
+    addStepE('تخفيض الوقود والارتفاع (خطوة 9)','معامل تخفيض قدرة المولد بسبب الارتفاع عن سطح البحر وحرارة الوقود: بيطلع أقل من واحد وبيتضرب في القدرة، وطريقة الحساب دي مفترضة لأن المصدر ما حددش المعادلة','K = 1 ÷ (1 − نسبة × الارتفاع ÷ 1000) = 1 ÷ (1 − '+fu+' × '+al+' ÷ 1000) (طريقة الضرب مفترضة، المصدر ما حددش المعادلة)',String(Math.round(Kf*1000)/1000));
     addStep('الموقع والحرارة (خطوة 8)','معامل من منحنى المصنع (مش في المصدر)',String(ks));
     addStep2('النمو المستقبلي (خطوة 10)','نمو الحمل المستقبلي'+(gr<10?' (أقل من النسبة الموصى بها كحد أدنى)':''),'1 + '+gr+'% = '+String(Math.round(Kg*1000)/1000),String(Math.round(Kg*1000)/1000));
     addStep2('معامل القدرة (خطوة 11)','جدول Siemens 1FC6: عامل التخفيض حسب معامل القدرة، ونقسم عليه (نأخذ العامل عند أقرب معامل قدرة أقل في الجدول للأمان)','÷ '+pk2+' = '+String(Math.round(Kp*1000)/1000),String(Math.round(Kp*1000)/1000));
     var A=acc*ks*Kf*Kg*Kp;
-    addStep('المولد المعدّل (خطوة 12)','kW × K الموقع × K الوقود × K النمو × K القدرة = '+R(acc)+' × '+ks+' × '+Math.round(Kf*1000)/1000+' × '+Math.round(Kg*1000)/1000+' × '+Math.round(Kp*1000)/1000,R(A)+' kW');
-    addStep('خطوة 13','اختار أقرب حجم قياسي فوق القيمة من كتالوج المصنع، وتأكد من اختلال الأوجه ≤ 2% وأحمال الفاز الواحد ≤ 10% من kVA المولد (3 فاز). جدول الأحجام القياسية مش في المصدر.','—');
+    addStepE('المولد المعدّل (خطوة 12)','القدرة بعد ما تتضرب في معاملات التخفيض كلها: الموقع والحرارة، الوقود، النمو المستقبلي، ومعامل القدرة','kW × K الموقع × K الوقود × K النمو × K القدرة = '+R(acc)+' × '+ks+' × '+Math.round(Kf*1000)/1000+' × '+Math.round(Kg*1000)/1000+' × '+Math.round(Kp*1000)/1000,R(A)+' kW');
+    addStepE('خطوة 13','اختيار الحجم القياسي النهائي من كتالوج المصنع، مع التأكد من حدود اختلال الأوجه وأحمال الفاز الواحد','اختار أقرب حجم قياسي فوق القيمة من كتالوج المصنع، وتأكد من اختلال الأوجه ≤ 2% وأحمال الفاز الواحد ≤ 10% من kVA المولد (3 فاز). جدول الأحجام القياسية مش في المصدر.','—');
     $('rE').textContent=R(E)+' kW';$('rD').textContent=dip===null?'—':R(dip)+'%';$('rA').textContent=R(A)+' kW';$('rV').textContent=R(A/gp)+' kVA';
     $('status').className='status-bar '+(dip!==null&&dip>mx&&ov>0?'bad':'ok');$('statusTxt').textContent='المولد المطلوب قبل التقريب للحجم القياسي: '+R(A)+' kW ('+R(A/gp)+' kVA عند PF '+gp+')'+(dip!==null&&dip>mx?(ov>0?'. المولد المدخل صغير: هبوط الجهد '+R(dip)+'% أكبر من '+mx+'%.':'. اتكبّر لحد الهبوط '+mx+'%.'):'.');
   }

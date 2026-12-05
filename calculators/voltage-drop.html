@@ -160,6 +160,7 @@
   footer .credit{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);}
   footer .credit strong{color:var(--amber-strong);}
   footer .credit a{color:var(--amber);text-decoration:none;font-weight:700;font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;}
+.f1{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;margin:0 0 5px;color:var(--muted,#6b7280);font-size:.95em;line-height:1.75}.f3{display:block;text-align:start}
 </style>
 <link rel="stylesheet" href="../css/motion.css">
 <script src="../js/calc-actions.js" defer></script>
@@ -287,12 +288,13 @@ html body{font-weight:500}
 function bd(x){return /[\u0600-\u06FF]/.test(x)?'auto':'ltr'}
 function iso(x){return String(x).split(/([\u0600-\u06FF][\u0600-\u06FF\s،؛؟]*)/).map(function(seg,i){if(i%2===1)return seg;if(!/\d/.test(seg))return seg;var m=seg.match(/^(\s*)([\s\S]*?)(\s*)$/);return m[1]+'<bdi dir="ltr">'+m[2]+'</bdi>'+m[3]}).join('')}
 function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+iso(calc)+'</td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
+function addStepE(name,ar,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="auto">'+(ar?'<span class="f1" dir="rtl">'+iso(ar)+'</span>':'')+'<span class="f3" dir="'+bd(calc)+'">'+iso(calc)+'</span></td>'+'<td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
   function calc(){
     $('steps').innerHTML='';var ph=$('ph').value,un=+$('un').value,m=$('mat').value,a=+$('a').value,l=+$('l').value,i=+$('i').value,t=+$('t').value,cf=+$('cf').value,x=+$('x').value||0,lim=+$('lim').value;
     if(!(un>0&&a>0&&l>0&&i>0&&cf>0&&cf<=1)){['vdV','vdP','vdR','vdL'].forEach(function(k){$(k).textContent='—'});$('status').className='status-bar bad';$('statusTxt').textContent='دخّل قيم أكبر من صفر (cosφ بين 0 و1).';return}
     var r20=m==='cu'?0.017241:0.028264,al=m==='cu'?0.00393:0.00403,rt=r20*(1+al*(t-20)),rk=rt/a*1000,k=ph==='3'?Math.sqrt(3):2,sn=Math.sqrt(1-cf*cf);
     var dv=k*i*(l/1000)*(rk*cf+x*sn),p=dv/un*100,ok=p<=lim;
-    addStep('المقاومة عند '+f1(t)+'°م','ρ20 '+r20+' × (1 + '+al+' × ('+f1(t)+' − 20)) = '+(Math.round(rt*1e6)/1e6)+' أوم·مم²/م',(Math.round(rk*1000)/1000)+' أوم/كم');
+    addStepE('المقاومة عند '+f1(t)+'°م','مقاومة الموصل عند درجة حرارة التشغيل من المقاومية عند عشرين درجة ومعامل الحرارة، وبتزيد مع سخونة الكابل','ρ20 '+r20+' × (1 + '+al+' × ('+f1(t)+' − 20)) = '+(Math.round(rt*1e6)/1e6)+' أوم·مم²/م',(Math.round(rk*1000)/1000)+' أوم/كم');
     addStep('هبوط الجهد',(ph==='3'?'√3':'2')+' × '+f1(i)+' × '+f1(l/1000)+' كم × ('+(Math.round(rk*1000)/1000)+' × '+cf+' + '+x+' × '+(Math.round(sn*1000)/1000)+')',(Math.round(dv*100)/100)+' فولت');
     $('vdV').textContent=f1(Math.round(dv*100)/100);$('vdP').textContent=f1(Math.round(p*100)/100)+'%';$('vdR').textContent=f1(un-dv<0?0:Math.round((un-dv)*10)/10);$('vdL').textContent=lim+'%';
     $('status').className='status-bar '+(ok?'ok':'bad');$('statusTxt').textContent='الهبوط '+f1(Math.round(p*100)/100)+'% '+(ok?'داخل':'أكبر من')+' الحد '+lim+'%.';

@@ -160,6 +160,7 @@
   footer .credit{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);}
   footer .credit strong{color:var(--amber-strong);}
   footer .credit a{color:var(--amber);text-decoration:none;font-weight:700;font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;}
+.f1{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;margin:0 0 5px;color:var(--muted,#6b7280);font-size:.95em;line-height:1.75}.f3{display:block;text-align:start}
 </style>
 <link rel="stylesheet" href="../css/motion.css">
 <script src="../js/calc-actions.js" defer></script>
@@ -259,13 +260,14 @@ html body{font-weight:500}
 function bd(x){return /[\u0600-\u06FF]/.test(x)?'auto':'ltr'}
 function iso(x){return String(x).split(/([\u0600-\u06FF][\u0600-\u06FF\s،؛؟]*)/).map(function(seg,i){if(i%2===1)return seg;if(!/\d/.test(seg))return seg;var m=seg.match(/^(\s*)([\s\S]*?)(\s*)$/);return m[1]+'<bdi dir="ltr">'+m[2]+'</bdi>'+m[3]}).join('')}
 function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+iso(calc)+'</td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
+function addStepE(name,ar,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="auto">'+(ar?'<span class="f1" dir="rtl">'+iso(ar)+'</span>':'')+'<span class="f3" dir="'+bd(calc)+'">'+iso(calc)+'</span></td>'+'<td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
   function calc(){
     $('steps').innerHTML='';var ty=$('ty').value,n=Math.max(0,Math.round(+$('n').value||0)),it=+$('it').value||0,f=null,w='';
     $('w_n').style.display=ty==='g'?'':'none';
     if(ty==='g'){if(n<2){['dF','dI','dT','dN'].forEach(function(k){$(k).textContent='—'});$('status').className='status-bar bad';$('statusTxt').textContent='الجدول بيبدأ من دايرتين.';return}
       f=n<=3?0.9:n<=5?0.8:n<=9?0.7:0.6;w=n+' دائرة'}
     else if(ty==='a'){f=0.2;w='مشغل كهربائي'}else if(ty==='m1'){f=0.8;w='موتور ≤ 100 كيلووات'}else{f=1;w='موتور > 100 كيلووات'}
-    addStep('معامل التنوع',w+' (IEC 61439-2 جدول 101)',String(f));
+    addStepE('معامل التنوع','معامل التنوع حسب عدد الدوائر من جدول IEC 61439-2: أقل من واحد لأن الدوائر مش بتشتغل بكامل حملها في نفس الوقت',w+' (IEC 61439-2 جدول 101)',String(f));
     var ass=it>0?it*f:null;if(ass!==null)addStep('التيار المفترض للتحميل','Σ I × '+f,f1(Math.round(ass*10)/10)+' A');
     $('dF').textContent=f;$('dI').textContent=it>0?f1(it):'—';$('dT').textContent=ass!==null?f1(Math.round(ass*10)/10):'—';$('dN').textContent='IEC 61439-2';
     $('status').className='status-bar ok';$('statusTxt').textContent='معامل التنوع '+f+' ('+w+').';

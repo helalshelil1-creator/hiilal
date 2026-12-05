@@ -160,7 +160,7 @@
   footer .credit{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);}
   footer .credit strong{color:var(--amber-strong);}
   footer .credit a{color:var(--amber);text-decoration:none;font-weight:700;font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;}
-.f2{display:block;direction:ltr;unicode-bidi:isolate;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.93em;margin-top:5px;color:var(--muted,#6b7280)}
+.f2{display:block;direction:ltr;unicode-bidi:isolate;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.93em;margin-top:5px;color:var(--muted,#6b7280)}.f1{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;margin:0 0 5px;color:var(--muted,#6b7280);font-size:.95em;line-height:1.75}.f3{display:block;text-align:start}
 </style>
 <link rel="stylesheet" href="../css/motion.css">
 <script src="../js/calc-actions.js" defer></script>
@@ -264,6 +264,7 @@ html body{font-weight:500}
 function bd(x){return /[\u0600-\u06FF]/.test(x)?'auto':'ltr'}
 function iso(x){return String(x).split(/([\u0600-\u06FF][\u0600-\u06FF\s،؛؟]*)/).map(function(seg,i){if(i%2===1)return seg;if(!/\d/.test(seg))return seg;var m=seg.match(/^(\s*)([\s\S]*?)(\s*)$/);return m[1]+'<bdi dir="ltr">'+m[2]+'</bdi>'+m[3]}).join('')}
 function addStep2(name,ar,f,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="auto">'+iso(ar)+(f?'<span class="f2" dir="ltr">'+iso(f)+'</span>':'')+'</td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
+function addStepE(name,ar,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="auto">'+(ar?'<span class="f1" dir="rtl">'+iso(ar)+'</span>':'')+'<span class="f3" dir="'+bd(calc)+'">'+iso(calc)+'</span></td>'+'<td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
 function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+iso(calc)+'</td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
   var SH=[[0, 1, "\u0639\u062a\u0628\u0629 \u0627\u0644\u0625\u062d\u0633\u0627\u0633"], [1, 8, "\u0623\u0644\u0645"], [8, 15, "\u0623\u0644\u0645 \u0645\u0639 \u0625\u0645\u0643\u0627\u0646\u064a\u0629 \u0627\u0644\u062a\u062d\u0643\u0645"], [15, 20, "\u0641\u0642\u062f\u0627\u0646 \u0627\u0644\u062a\u062d\u0643\u0645 \u0627\u0644\u0639\u0636\u0644\u064a"], [20, 50, "\u0623\u0644\u0645 \u0634\u062f\u064a\u062f \u0648\u062a\u0634\u0646\u062c\u0627\u062a"], [50, 200, "\u0634\u062f\u064a\u062f \u062c\u062f\u0627 \u0648\u0625\u063a\u0645\u0627\u0621"], [200, null, "\u062d\u0631\u0648\u0642 \u0634\u062f\u064a\u062f\u0629 \u0648\u062a\u0648\u0642\u0641 \u0642\u0644\u0628"]],SY=[["TN-S", "\u0627\u0644\u0623\u0643\u062b\u0631 \u0627\u0633\u062a\u062e\u062f\u0627\u0645\u0627 \u0641\u064a \u0645\u0635\u0631"], ["TN-C-S", "\u0645\u0641\u064a\u0634 \u0645\u0644\u0627\u062d\u0638\u0629 \u062a\u0637\u0628\u064a\u0642 \u0645\u0635\u0631\u064a\u0629 \u0641\u064a \u0627\u0644\u0645\u0635\u062f\u0631"], ["TN-C", "\u0646\u0627\u062f\u0631 \u0627\u0644\u0627\u0633\u062a\u062e\u062f\u0627\u0645"], ["TT", "\u064a\u062d\u062a\u0627\u062c RCD"], ["IT", "\u0644\u063a\u0631\u0641 \u0627\u0644\u0639\u0645\u0644\u064a\u0627\u062a"]],GAL=[["\u062d\u062f\u064a\u062f \u0645\u062c\u0644\u0641\u0646", -1.05], ["\u0623\u0644\u0648\u0645\u0646\u064a\u0648\u0645", -0.75], ["\u0633\u062a\u0627\u0646\u0644\u0633 \u0633\u062a\u064a\u0644", -0.6], ["\u0631\u0635\u0627\u0635", -0.55], ["\u0646\u062d\u0627\u0633", -0.25], ["\u0641\u0636\u0629", 0.0], ["\u0643\u0631\u0628\u0648\u0646", 0.1], ["\u0630\u0647\u0628 \u0623\u0648 \u0628\u0644\u0627\u062a\u064a\u0646", 0.15]];
   function calc(){
@@ -274,7 +275,7 @@ function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML
     var dv=Math.abs(a[1]-b[1]),an=a[1]<b[1]?a[0]:b[0];
     addStep2('تأثير الصدمة','تأثير الصدمة حسب التيار (حدود الجدول من 1 حتى أكتر من 200 مللي أمبير)',ma+' mA',e);
     addStep('نظام التأريض',sy[0],sy[1]);
-    addStep('الجلفانية',a[0]+' ('+a[1]+' V) مع '+b[0]+' ('+b[1]+' V)',a[0]===b[0]?'نفس المعدن':'فرق '+f1(Math.round(dv*100)/100)+' V، المعدن الأنودي (اللي بيتآكل): '+an);
+    addStepE('الجلفانية','مقارنة المعدنين: لو مختلفين فيه فرق جهد بينهم وده اللي بيسبب التآكل الجلفاني، والمعدن الأنودي هو اللي بيتآكل',a[0]+' ('+a[1]+' V) مع '+b[0]+' ('+b[1]+' V)',a[0]===b[0]?'نفس المعدن':'فرق '+f1(Math.round(dv*100)/100)+' V، المعدن الأنودي (اللي بيتآكل): '+an);
     $('hA').textContent=e;$('hB').textContent=sy[0];$('hC').textContent=sy[1];$('hD').textContent=f1(Math.round(dv*100)/100)+' V';
     $('status').className='status-bar ok';$('statusTxt').textContent='تيار '+ma+' mA: '+e+'. فرق الجهد الجلفاني '+f1(Math.round(dv*100)/100)+' V.';
   }
