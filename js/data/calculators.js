@@ -625,7 +625,7 @@ const CALCULATORS = [
             return {
                 results: rows,
                 formula: "V = net dims | Qty = V × waste factor | Steel = V × kg/m³ | Cement = (Qty × dry factor ÷ ratio sum) × cement ratio × density",
-                steps: els.map(e => `${e.name}: ${e.vol.toFixed(3)} م³ × ${e.reb} كجم/م³ = ${(e.vol * e.reb).toFixed(0)} كجم`).concat([`إجمالي الخرسانة ${totNet.toFixed(3)} × ${wc.toFixed(2)} = ${totOrder.toFixed(3)} م³`]),
+                steps: els.map(e => `${({ "البلاطة": "Slab", "الأعمدة": "Columns", "القواعد": "Footings" }[e.name] || "Item")}: ${e.vol.toFixed(3)} m³ × ${e.reb} kg/m³ = ${(e.vol * e.reb).toFixed(0)} kg`).concat([`Total concrete = ${totNet.toFixed(3)} × ${wc.toFixed(2)} = ${totOrder.toFixed(3)} m³`]),
                 notes,
                 references: ["معامل 1.54: civilmath.com/articles/cement-bags-per-cubic-meter-m15-m20-m25", "طريقة الحساب: concretecivil.com/calculation-of-materials-for-different-mix-ratio-of-concrete", "كثافة الأسمنت 1440 وشكارة 50 كجم: buildnumerics.com/calculators/cement-calculator"]
             };
@@ -698,7 +698,7 @@ const CALCULATORS = [
                     { label: "المدى (أدنى – أعلى)", value: tr[0].toFixed(2) + " – " + tr[2].toFixed(2), unit: "TR" }
                 ],
                 formula: "Q = Area × (W/m²)",
-                steps: [`Q = ${A} × ${f[1]} = ${(A * f[1]).toFixed(0)} W (نموذجي)`, `المدى: ${f[0]}–${f[2]} W/m²`],
+                steps: [`Q = ${A} × ${f[1]} = ${(A * f[1]).toFixed(0)} W (typical)`, `Range = ${f[0]}–${f[2]} W/m²`],
                 notes: ["قيم استرشادية للمرحلة المبكرة فقط، والحمل الفعلي يتأثر بالاتجاه والعزل والزجاج والتهوية والأحمال الداخلية. للتصميم النهائي استخدم حساب الأحمال التفصيلي (ASHRAE/HAP)."],
                 references: ["Cooling Load Check Figures — IBSE HK (ibse.hk/MEBS6006)", "ASHRAE Handbook — Fundamentals"]
             };
