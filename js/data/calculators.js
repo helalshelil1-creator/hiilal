@@ -95,7 +95,7 @@ const CALCULATORS = [
                     { label: "الحالة", value: pass ? "مقبول ✓" : "مرفوض ✗", unit: "" }
                 ],
                 formula: "ΔV = (mV/A/m × I × L) / 1000",
-                steps: [`ΔV = ${Vd.toFixed(2)} V`, `${percent.toFixed(2)}% من ${V}V`],
+                steps: [`ΔV = ${Vd.toFixed(2)} V`, `ΔV% = ${percent.toFixed(2)} %`],
                 notes: ["استخدم قيمة mV/A/m الخاصة بالنظام من جدول الكابل (BS 7671 Appendix 4): عمود أحادي الطور للدائرة ذات موصلين، وعمود ثلاثي الأطوار للدائرة الثلاثية. القيمة المجدولة تشمل بالفعل عامل √3 أو 2، فلا يُضرب فيهما مرة ثانية.", pass ? "الهبوط داخل الحد المسموح." : "الهبوط يتجاوز الحد — قلل الطول أو زوّد المقطع."],
                 references: ["IEC 60364-5-52", "BS 7671"]
             };
@@ -196,7 +196,7 @@ const CALCULATORS = [
                     { label: "تقريب لأعلى", value: Math.ceil(N), unit: "وحدة" }
                 ],
                 formula: "N = (E × A) / (Φ × UF × MF)",
-                steps: [`N = ${N.toFixed(2)}`, `تقريب = ${Math.ceil(N)} وحدة`],
+                steps: [`N = ${N.toFixed(2)}`, `N = ${Math.ceil(N)} (rounded up)`],
                 notes: ["التوزيع الفعلي يحتاج برنامج مثل DIALux."],
                 references: ["EN 12464-1", "IES"]
             };
@@ -486,11 +486,11 @@ const CALCULATORS = [
                 ]),
                 formula: "الطوب = (صافي مساحة الحائط × عدد الأوراق) ÷ ((طول الوحدة + المونة) × (ارتفاع الوحدة + المونة))",
                 steps: [
-                    `عدد الغرف = ${N}، مجموع المساحات = ${sumA.toFixed(1)} م²`,
-                    `خارجي: (${g0.ext.toFixed(1)} × ${H} - ${openExt.toFixed(1)}) = ${R.nE.toFixed(1)} م² × ${extL} ورقة`,
-                    `داخلي: (${g0.int.toFixed(1)} × ${H} - ${openInt.toFixed(1)}) = ${R.nI.toFixed(1)} م² × ${intL} ورقة`,
-                    `طوبة/م² لورقة = 10000 / ((${l}+${j}) × (${h}+${j})) = ${perLeaf.toFixed(1)}`,
-                    `الإجمالي = (${R.nE.toFixed(1)}×${extL} + ${R.nI.toFixed(1)}×${intL}) × ${perLeaf.toFixed(1)} = ${fmt(R.bricks)}`
+                    `Rooms = ${N}, total area = ${sumA.toFixed(1)} m²`,
+                    `Ext: (${g0.ext.toFixed(1)} × ${H} − ${openExt.toFixed(1)}) = ${R.nE.toFixed(1)} m² × ${extL} leaves`,
+                    `Int: (${g0.int.toFixed(1)} × ${H} − ${openInt.toFixed(1)}) = ${R.nI.toFixed(1)} m² × ${intL} leaves`,
+                    `bricks/m² per leaf = 10000 / ((${l}+${j}) × (${h}+${j})) = ${perLeaf.toFixed(1)}`,
+                    `Total = (${R.nE.toFixed(1)}×${extL} + ${R.nI.toFixed(1)}×${intL}) × ${perLeaf.toFixed(1)} = ${fmt(R.bricks)}`
                 ].concat(v.unit === "custom" ? [`المقاس الآخر: يظهر في وجه الحائط ${l}×${h} سم، والسمك ${w} سم لكل ورقة`] : []),
                 notes: warn.concat((exact ? [] : ["الأطوال المقدّرة: الداخلي = (مجموع محيط الغرف - الخارجي) ÷ 2 بافتراض أن كل حيطة داخلية تفصل غرفتين وأن الغرف تملأ الشقة، ولا تفرق بين المحور والوجه الداخلي للحيطة."
 ]).concat(
@@ -624,7 +624,7 @@ const CALCULATORS = [
             if (!ready && partial) notes.unshift("بعض الأسعار غير مكتوبة، فالإجمالي جزئي وليس ميزانية كاملة.");
             return {
                 results: rows,
-                formula: "الحجم = الأبعاد الصافية | المطلوب = الحجم × (1 + الهالك) | الحديد = الحجم × كجم/م³ | الأسمنت = (المطلوب × معامل الجاف ÷ مجموع النسب) × نسبة الأسمنت × الكثافة",
+                formula: "V = net dims | Qty = V × waste factor | Steel = V × kg/m³ | Cement = (Qty × dry factor ÷ ratio sum) × cement ratio × density",
                 steps: els.map(e => `${e.name}: ${e.vol.toFixed(3)} م³ × ${e.reb} كجم/م³ = ${(e.vol * e.reb).toFixed(0)} كجم`).concat([`إجمالي الخرسانة ${totNet.toFixed(3)} × ${wc.toFixed(2)} = ${totOrder.toFixed(3)} م³`]),
                 notes,
                 references: ["معامل 1.54: civilmath.com/articles/cement-bags-per-cubic-meter-m15-m20-m25", "طريقة الحساب: concretecivil.com/calculation-of-materials-for-different-mix-ratio-of-concrete", "كثافة الأسمنت 1440 وشكارة 50 كجم: buildnumerics.com/calculators/cement-calculator"]
@@ -879,9 +879,9 @@ const CALCULATORS = [
                 ],
                 formula: "kVA = (Load × DF / PF) × (1 + Growth)",
                 steps: [
-                    "الحمل التصميمي = " + load + " × " + (df * 100).toFixed(0) + "% = " + demand.toFixed(0) + " kW",
+                    "Demand = " + load + " × " + (df * 100).toFixed(0) + "% = " + demand.toFixed(0) + " kW",
                     "kVA = " + demand.toFixed(0) + " / " + pf + " × " + (1 + growth).toFixed(2) + " = " + kva.toFixed(1) + " kVA",
-                    "أقرب مقاس قياسي أعلى = " + (chosen || "—") + " kVA"
+                    "Next standard size = " + (chosen || "—") + " kVA"
                 ],
                 notes: [
                     "المقاسات القياسية المستخدمة: 100، 160، 250، 315، 400، 500، 630، 800، 1000، 1250، 1600، 2000، 2500 kVA (IEC 60076).",
@@ -947,8 +947,8 @@ const CALCULATORS = [
                 steps: [
                     "I_FL = " + motor + "×1000 / (√3 × " + U + " × " + motorPf + " × " + motorEff.toFixed(2) + ") = " + FLC.toFixed(1) + " A",
                     "S_start = " + factor + " × " + FLC.toFixed(1) + " × √3 × " + U + " = " + startKVA.toFixed(0) + " kVA",
-                    "kVA للبدء = " + xd + " × " + startKVA.toFixed(0) + " / " + (dip * 100).toFixed(0) + "% = " + genStart.toFixed(0) + " kVA",
-                    "kVA للحمل المستقر = " + steady + " / " + pf + " × 1.1 = " + genSteady.toFixed(0) + " kVA"
+                    "kVA (start) = " + xd + " × " + startKVA.toFixed(0) + " / " + (dip * 100).toFixed(0) + "% = " + genStart.toFixed(0) + " kVA",
+                    "kVA (steady) = " + steady + " / " + pf + " × 1.1 = " + genSteady.toFixed(0) + " kVA"
                 ],
                 notes: [
                     "قانون هبوط الجهد تقريبي: ΔV ≈ X″d × (S_start / S_gen) — بدون حساب الأحمال الأخرى المصاحبة للبدء.",
@@ -1018,10 +1018,10 @@ const CALCULATORS = [
                 ],
                 formula: "Iz' = Iz × Ca × Cg × Ci ≥ Ib",
                 steps: [
-                    "Ca عند " + amb + "°م (" + (v.insul === "xlpe" ? "XLPE" : "PVC") + ") = " + Ca.toFixed(2),
-                    "Cg لعدد " + n + " دائرة = " + Cg.toFixed(2),
+                    "Ca @ " + amb + "°C (" + (v.insul === "xlpe" ? "XLPE" : "PVC") + ") = " + Ca.toFixed(2),
+                    "Cg for " + n + " circuits = " + Cg.toFixed(2),
                     "Iz' = " + Iz + " × " + total.toFixed(3) + " = " + corrected.toFixed(1) + " A",
-                    "المطلوب: Iz ≥ " + Ib + " / " + total.toFixed(3) + " = " + required.toFixed(1) + " A"
+                    "Required: Iz >= " + Ib + " / " + total.toFixed(3) + " = " + required.toFixed(1) + " A"
                 ],
                 notes: [
                     "المعاملات من BS 7671: الجدول 4B1 (حرارة المحيط في الهواء) والجدول 4C1 (تجميع الدوائر) — وهي القيم المستخدمة في الكود المصري والممارسة الشائعة.",
@@ -1078,7 +1078,7 @@ const CALCULATORS = [
                 steps: [
                     "Ia = " + mult + " × " + In + " = " + Ia + " A",
                     "Zs_max = 0.95 × " + U0 + " / " + Ia + " = " + maxZs.toFixed(3) + " Ω",
-                    "R1+R2 للمتر = 0.0225 × (1/" + S + " + 1/" + Scpc + ") = " + rPerM.toFixed(4) + " Ω/m",
+                    "R1+R2 per m = 0.0225 × (1/" + S + " + 1/" + Scpc + ") = " + rPerM.toFixed(4) + " Ω/m",
                     "L_max = (" + maxZs.toFixed(3) + " − " + Ze + ") / " + rPerM.toFixed(4) + " = " + (maxLen > 0 ? maxLen.toFixed(0) : 0) + " m"
                 ],
                 notes: [
@@ -1227,7 +1227,7 @@ const CALCULATORS = [
             const ri = d / 2;
             if (v.mode === "t") {
                 const ro = ri * Math.exp(2 * Math.PI * k * dT / x), t = (ro - ri) * 1000;
-                return { results: [{ label: "سمك العزل المطلوب", value: t.toFixed(1), unit: "mm" }, { label: "الفقد الكلي", value: (x * L).toFixed(1), unit: "W" }], formula: "ro = ri · exp(2π·k·ΔT / q)", steps: [`ΔT = ${dT.toFixed(1)} K`, `ro = ${(ri * 1000).toFixed(1)} × exp(2π × ${k} × ${dT.toFixed(1)} / ${x}) = ${(ro * 1000).toFixed(1)} mm`, `السمك = ${t.toFixed(1)} mm`], notes: ["الحساب بتوصيل حراري فقط ومن غير مقاومة السطح الخارجي، فالسمك الفعلي ممكن يكون أقل شوية. k بتتاخد عند متوسط الحرارة."], references: ["Radial conduction"] };
+                return { results: [{ label: "سمك العزل المطلوب", value: t.toFixed(1), unit: "mm" }, { label: "الفقد الكلي", value: (x * L).toFixed(1), unit: "W" }], formula: "ro = ri · exp(2π·k·ΔT / q)", steps: [`ΔT = ${dT.toFixed(1)} K`, `ro = ${(ri * 1000).toFixed(1)} × exp(2π × ${k} × ${dT.toFixed(1)} / ${x}) = ${(ro * 1000).toFixed(1)} mm`, `thickness = ${t.toFixed(1)} mm`], notes: ["الحساب بتوصيل حراري فقط ومن غير مقاومة السطح الخارجي، فالسمك الفعلي ممكن يكون أقل شوية. k بتتاخد عند متوسط الحرارة."], references: ["Radial conduction"] };
             }
             const ro = ri + x / 1000, q = 2 * Math.PI * k * dT / Math.log(ro / ri);
             return { results: [{ label: "الفقد لكل متر", value: q.toFixed(2), unit: "W/m" }, { label: "الفقد الكلي", value: (q * L).toFixed(1), unit: "W" }, { label: "الفقد الكلي", value: (q * L / 1000).toFixed(3), unit: "kW" }], formula: "q = 2π·k·ΔT / ln(ro/ri)", steps: [`ro = ${(ri * 1000).toFixed(1)} + ${x} = ${(ro * 1000).toFixed(1)} mm`, `q = 2π × ${k} × ${dT.toFixed(1)} / ln(${(ro * 1000).toFixed(1)} / ${(ri * 1000).toFixed(1)}) = ${q.toFixed(2)} W/m`], notes: ["الحساب بتوصيل حراري فقط ومن غير مقاومة السطح الخارجي، فالفقد الفعلي أقل شوية. k بتتاخد عند متوسط الحرارة."], references: ["Radial conduction"] };
@@ -1748,6 +1748,109 @@ const CALCULATORS = [
                     "القدرة هنا المركبة للإنارة بس، من غير المآخذ وأحمال التكييف."
                 ],
                 references: ["LPD = W / m²"]
+            };
+        }
+    }
+    ,{
+        id: "pump-npsh-available",
+        name: "NPSH المتاح للمضخة",
+        nameEn: "Pump NPSH Available",
+        category: "mep",
+        icon: "droplet",
+        desc: "الضغط الصافي المتاح عند سحب المضخة من ضغط السحب وارتفاع التركيب وفقد الاحتكاك وضغط البخار.",
+        inputs: [
+            { id: "ha", label: "ضغط السحب الجوي (head)", unit: "m", type: "number", required: true, min: 0 },
+            { id: "hs", label: "ارتفاع السحب الساكن (سالب لو المضخة فوق السطح)", unit: "m", type: "number", required: true, step: 0.1 },
+            { id: "hf", label: "فقد الاحتكاك في خط السحب", unit: "m", type: "number", required: true, min: 0, step: 0.01 },
+            { id: "hv", label: "ضغط البخار للمائع (head)", unit: "m", type: "number", required: true, min: 0, step: 0.01 }
+        ],
+        calculate(v) {
+            const ha = Number(v.ha), hs = Number(v.hs), hf = Number(v.hf), hv = Number(v.hv);
+            if (![ha, hs, hf, hv].every(n => isFinite(n))) return { error: "تحقق من القيم" };
+            const npsha = ha + hs - hf - hv;
+            return {
+                results: [{ label: "NPSH المتاح", value: npsha.toFixed(2), unit: "m" }],
+                formula: "NPSHa = Ha + Hs − Hf − Hv",
+                steps: [
+                    `NPSHa = ${ha} + (${hs}) − ${hf} − ${hv} = ${npsha.toFixed(2)} m`
+                ],
+                notes: [
+                    "قارن الرقم ده بـ NPSH المطلوب (NPSHr) من منحنى المضخة، ولازم يفضل فرق أمان بينهم.",
+                    "الضغوط هنا بارتفاع عمود المائع بالمتر. لو عندك بار، حوّل: 1 bar ≈ 10.2 m للمياه.",
+                    "لو الناتج قريب من NPSHr أو أقل، خطر التكهف وارتفاع تركيب المضخة محتاج مراجعة."
+                ],
+                references: ["NPSHa = Ha + Hs − Hf − Hv"]
+            };
+        }
+    }
+    ,{
+        id: "cable-bending-radius",
+        name: "نصف قطر ثني الكابل",
+        nameEn: "Cable Bending Radius",
+        category: "mep",
+        icon: "activity",
+        desc: "أقل نصف قطر ثني مسموح للكابل من قطره الخارجي والمعامل اللي بتديه من المواصفة أو كتالوج المصنع.",
+        inputs: [
+            { id: "od", label: "القطر الخارجي للكابل", unit: "mm", type: "number", required: true, min: 0.1, step: 0.1 },
+            { id: "k", label: "معامل الثني (من المواصفة أو المصنع)", unit: "× OD", type: "number", required: true, min: 1, step: 0.5 }
+        ],
+        calculate(v) {
+            const od = Number(v.od), k = Number(v.k);
+            if (!(od > 0 && k > 0)) return { error: "تحقق من القيم" };
+            const r = od * k;
+            return {
+                results: [
+                    { label: "أقل نصف قطر ثني", value: r.toFixed(0), unit: "mm" },
+                    { label: "أقل قطر ثني", value: (r * 2).toFixed(0), unit: "mm" }
+                ],
+                formula: "R = k × OD",
+                steps: [`R = ${k} × ${od} = ${r.toFixed(0)} mm`],
+                notes: [
+                    "المعامل k بيختلف حسب نوع الكابل (أحادي أو متعدد) وحسب الحالة: أثناء السحب أو بعد التركيب الثابت. خده من المواصفة أو كتالوج المصنع.",
+                    "الثني بقطر أقل من ده بيأذي العزل وبيقلل تحمل الكابل، وممكن يرفضه الاستشاري في الفحص."
+                ],
+                references: ["R = k·OD"]
+            };
+        }
+    }
+    ,{
+        id: "transformer-losses",
+        name: "فقد وكفاءة المحول",
+        nameEn: "Transformer Losses and Efficiency",
+        category: "mep",
+        icon: "zap",
+        desc: "الفقد الكلي والكفاءة عند نسبة تحميل معينة من فقد اللاحمل وفقد الحمل في بيانات المحول.",
+        inputs: [
+            { id: "kva", label: "قدرة المحول", unit: "kVA", type: "number", required: true, min: 0.1 },
+            { id: "pf", label: "معامل قدرة الحمل", unit: "", type: "number", required: true, min: 0.1, max: 1, step: 0.01 },
+            { id: "p0", label: "فقد اللاحمل (من شهادة الاختبار)", unit: "W", type: "number", required: true, min: 0 },
+            { id: "pk", label: "فقد الحمل عند التحميل الكامل", unit: "W", type: "number", required: true, min: 0 },
+            { id: "load", label: "نسبة التحميل", unit: "%", type: "number", required: true, min: 1, max: 150, step: 1 }
+        ],
+        calculate(v) {
+            const kva = Number(v.kva), pf = Number(v.pf), p0 = Number(v.p0), pk = Number(v.pk), ld = Number(v.load);
+            if (!(kva > 0 && pf > 0 && pf <= 1 && p0 >= 0 && pk >= 0 && ld > 0)) return { error: "تحقق من القيم" };
+            const f = ld / 100;
+            const pout = kva * pf * f;
+            const loss = (p0 + pk * f * f) / 1000;
+            const eff = pout / (pout + loss) * 100;
+            return {
+                results: [
+                    { label: "القدرة الخارجة", value: pout.toFixed(1), unit: "kW" },
+                    { label: "الفقد الكلي", value: loss.toFixed(2), unit: "kW" },
+                    { label: "الكفاءة", value: eff.toFixed(2), unit: "%" }
+                ],
+                formula: "η = P_out / (P_out + P0 + Pk·f²)",
+                steps: [
+                    `P_out = ${kva} × ${pf} × ${f.toFixed(2)} = ${pout.toFixed(1)} kW`,
+                    `P_loss = ${p0} + ${pk} × ${(f * f).toFixed(4)} = ${loss.toFixed(2)} kW`,
+                    `η = ${pout.toFixed(1)} / ${(pout + loss).toFixed(2)} = ${eff.toFixed(2)} %`
+                ],
+                notes: [
+                    "فقد اللاحمل وفقد الحمل بيتاخدوا من شهادة اختبار المحول، مش من الحاسبة.",
+                    "أعلى كفاءة بتحصل عند النسبة اللي عندها فقد اللاحمل يساوي فقد الحمل، وبتختلف من محول للتاني."
+                ],
+                references: ["P_loss = P0 + Pk·f²", "η = P_out / (P_out + P_loss)"]
             };
         }
     }
