@@ -153,6 +153,15 @@ const CALCULATORS = [
         externalUrl: "calculators/sprinkler-demand.html"
     },
     {
+        id: "rainwater-drainage",
+        name: "تصريف مياه الأمطار",
+        nameEn: "Roof Rainwater Drainage",
+        category: "mep",
+        icon: "droplet",
+        desc: "تصريف السطح بالطريقة العقلانية من المساحة ومعامل الجريان وشدة المطر، وعدد المواسير الرأسية.",
+        externalUrl: "calculators/rainwater-drainage.html"
+    },
+    {
         id: "voltage-drop",
         name: "هبوط الجهد",
         nameEn: "Voltage Drop Calculator",
@@ -2178,6 +2187,7 @@ const CALC_IMAGES = {
     "expansion-tank": "assets/covers/v2/water-demand.webp",
     "garage-ventilation": "assets/covers/v2/cooling-load.webp",
     "sprinkler-demand": "assets/covers/v2/fire-pump.webp",
+    "rainwater-drainage": "assets/covers/v2/water-demand.webp",
     "water-demand": "assets/covers/v2/water-demand.webp",
     "short-circuit": "assets/covers/v2/panel-schedule.webp",
     "transformer-sizing": "assets/covers/v2/transformer-sizing.webp",
