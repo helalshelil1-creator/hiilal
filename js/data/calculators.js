@@ -45,6 +45,15 @@ const CALCULATORS = [
         }
     },
     {
+        id: "voltage-drop-long",
+        name: "هبوط الجهد لمسافات طويلة",
+        nameEn: "Long-Distance Voltage Drop",
+        category: "design",
+        icon: "trending-down",
+        desc: "هبوط الجهد بمقاومة ومفاعلة الكابل اللي بتدخلها، تقريبي واتجاهي، وأقصى طول مسموح.",
+        externalUrl: "calculators/voltage-drop-long.html"
+    },
+    {
         id: "voltage-drop",
         name: "هبوط الجهد",
         nameEn: "Voltage Drop Calculator",
