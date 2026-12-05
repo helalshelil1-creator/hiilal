@@ -7,8 +7,8 @@
     ['specs.html',H+'v2/card-specs.webp'],
     ['products.html',H+'v2/card-products.webp'],
     ['favorites.html',H+'v2/card-fav.webp'],
-    ['encyclopedia.html',C+'schedules-reference.webp'],
-    ['software-guide',C+'software-guide.webp'],
+    ['encyclopedia.html',C+'v2/schedules-reference.webp'],
+    ['software-guide',C+'v2/software-guide.webp'],
     ['mailto:',H+'v2/card-mail.webp'],
     ['wa.me',H+'v2/card-wa.webp'],
     ['tel:',H+'v2/card-call.webp']
