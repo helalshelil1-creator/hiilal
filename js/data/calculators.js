@@ -1855,6 +1855,124 @@ const CALCULATORS = [
         }
     }
     ,{
+        id: "pipe-water-volume",
+        name: "حجم المياه في المواسير",
+        nameEn: "Water Volume in Pipes",
+        category: "mep",
+        icon: "droplet",
+        desc: "حجم المياه داخل ماسورة من قطرها الداخلي وطولها، وحجم شبكة من أكتر من ماسورة.",
+        inputs: [
+            { id: "d", label: "القطر الداخلي", unit: "mm", type: "number", required: true, min: 1 },
+            { id: "len", label: "الطول", unit: "m", type: "number", required: true, min: 0.01 },
+            { id: "n", label: "عدد المواسير بنفس المقاس", unit: "", type: "number", min: 1, step: 1 }
+        ],
+        calculate(v) {
+            const d = Number(v.d), L = Number(v.len), n = Math.max(1, Number(v.n || 1));
+            if (!(d > 0 && L > 0 && n > 0)) return { error: "تحقق من القيم" };
+            const a = Math.PI * Math.pow(d / 1000, 2) / 4;
+            const vol = a * L * n * 1000;
+            return {
+                results: [
+                    { label: "مساحة المقطع الداخلي", value: (a * 1e4).toFixed(2), unit: "cm²" },
+                    { label: "حجم المياه", value: vol.toFixed(1), unit: "L" },
+                    { label: "حجم المياه", value: (vol / 1000).toFixed(3), unit: "m³" }
+                ],
+                formula: "V = (π·d² / 4) × L × n",
+                steps: [
+                    `A = π × ${(d / 1000).toFixed(4)}² / 4 = ${a.toFixed(6)} m²`,
+                    `V = ${a.toFixed(6)} × ${L} × ${n} = ${(vol / 1000).toFixed(3)} m³`
+                ],
+                notes: [
+                    "استخدم القطر الداخلي الفعلي للماسورة، مش المقاس الاسمي. الفرق بيبان أكتر في المقاسات الصغيرة.",
+                    "الحجم ده بيتستخدم في حساب كمية مياه التغذية، جرعات الكيماويات، وحجم خزان التمدد."
+                ],
+                references: ["V = A·L·n"]
+            };
+        }
+    }
+    ,{
+        id: "dc-voltage-drop",
+        name: "هبوط الجهد في خط التيار المستمر",
+        nameEn: "DC Voltage Drop",
+        category: "mep",
+        icon: "zap",
+        desc: "هبوط الجهد في كابل تيار مستمر (منظومة شمسية أو بطاريات) من الطول والتيار والمقطع والمقاومة النوعية.",
+        inputs: [
+            { id: "i", label: "التيار", unit: "A", type: "number", required: true, min: 0.01 },
+            { id: "len", label: "طول الخط في اتجاه واحد", unit: "m", type: "number", required: true, min: 0.01 },
+            { id: "size", label: "مقطع الموصل", unit: "mm²", type: "number", required: true, min: 0.1, step: 0.1 },
+            { id: "rho", label: "المقاومة النوعية للموصل", unit: "Ω·mm²/m", type: "number", required: true, min: 0.01, step: 0.001 },
+            { id: "v", label: "جهد المنظومة", unit: "V", type: "number", required: true, min: 1 }
+        ],
+        calculate(v) {
+            const I = Number(v.i), L = Number(v.len), S = Number(v.size), rho = Number(v.rho), V = Number(v.v);
+            if (!(I > 0 && L > 0 && S > 0 && rho > 0 && V > 0)) return { error: "تحقق من القيم" };
+            const R = 2 * L * rho / S;
+            const dV = I * R;
+            const pct = dV / V * 100;
+            return {
+                results: [
+                    { label: "مقاومة الخط (رايح وجاي)", value: R.toFixed(4), unit: "Ω" },
+                    { label: "هبوط الجهد", value: dV.toFixed(2), unit: "V" },
+                    { label: "نسبة الهبوط", value: pct.toFixed(2), unit: "%" }
+                ],
+                formula: "ΔV = 2 · L · I · ρ / S",
+                steps: [
+                    `R = 2 × ${L} × ${rho} / ${S} = ${R.toFixed(4)} Ω`,
+                    `ΔV = ${I} × ${R.toFixed(4)} = ${dV.toFixed(2)} V`,
+                    `ΔV% = ${dV.toFixed(2)} / ${V} × 100 = ${pct.toFixed(2)} %`
+                ],
+                notes: [
+                    "المقاومة النوعية بتتغير مع الحرارة؛ القيمة اللي بتدخلها لازم تكون عند حرارة التشغيل. النحاس عادة في حدود 0.017–0.023 Ω·mm²/m.",
+                    "الحد المسموح لهبوط الجهد بيتحدد من الكود أو مواصفات المشروع، والحاسبة مش بتفرضه.",
+                    "الحساب لتيار مستمر مستقر، من غير مساهمة الحث أو تيارات البدء."
+                ],
+                references: ["ΔV = 2·L·I·ρ / S"]
+            };
+        }
+    }
+    ,{
+        id: "conduit-fill",
+        name: "نسبة امتلاء الماسورة",
+        nameEn: "Conduit Fill Percentage",
+        category: "mep",
+        icon: "settings",
+        desc: "نسبة مساحة الكابلات لمساحة مقطع الماسورة ومقارنتها بالحد اللي بتدخله.",
+        inputs: [
+            { id: "od", label: "القطر الخارجي للكابل الواحد", unit: "mm", type: "number", required: true, min: 0.1, step: 0.1 },
+            { id: "n", label: "عدد الكابلات", unit: "", type: "number", required: true, min: 1, step: 1 },
+            { id: "id", label: "القطر الداخلي للماسورة", unit: "mm", type: "number", required: true, min: 1, step: 0.1 },
+            { id: "limit", label: "الحد المسموح (من الكود أو المشروع)", unit: "%", type: "number", required: true, min: 1, max: 100, step: 1 }
+        ],
+        calculate(v) {
+            const od = Number(v.od), n = Number(v.n), idia = Number(v.id), lim = Number(v.limit);
+            if (!(od > 0 && n > 0 && idia > 0 && lim > 0)) return { error: "تحقق من القيم" };
+            const ac = n * Math.PI * Math.pow(od / 2, 2);
+            const ap = Math.PI * Math.pow(idia / 2, 2);
+            const fill = ac / ap * 100;
+            const ok = fill <= lim;
+            return {
+                results: [
+                    { label: "مساحة الكابلات", value: ac.toFixed(1), unit: "mm²" },
+                    { label: "مساحة الماسورة", value: ap.toFixed(1), unit: "mm²" },
+                    { label: "نسبة الامتلاء", value: fill.toFixed(1), unit: "%" },
+                    { label: "المقارنة بالحد", value: ok ? "مطابق" : "أعلى من الحد", unit: "" }
+                ],
+                formula: "Fill = (n · π · od² / 4) / (π · id² / 4) × 100",
+                steps: [
+                    `A_cables = ${n} × π × ${(od / 2).toFixed(2)}² = ${ac.toFixed(1)} mm²`,
+                    `A_conduit = π × ${(idia / 2).toFixed(2)}² = ${ap.toFixed(1)} mm²`,
+                    `Fill = ${ac.toFixed(1)} / ${ap.toFixed(1)} × 100 = ${fill.toFixed(1)} %  (limit ${lim} %)`
+                ],
+                notes: [
+                    "الحد المسموح بيختلف حسب عدد الكابلات ونوع التركيب (ماسورة في الهواء أو مدفونة) — خده من الكود اللي بتشتغل بيه.",
+                    "الحساب على أساس المساحات الهندسية للكابلات المستديرة، ومش بيحسب انحناءات الماسورة ولا سحب الكابل."
+                ],
+                references: ["Fill % = A_cables / A_conduit × 100"]
+            };
+        }
+    }
+    ,{
         id: "chilled-water-flow",
         name: "تصرف المياه المثلجة من حمل التبريد",
         nameEn: "Chilled Water Flow from Cooling Load",
