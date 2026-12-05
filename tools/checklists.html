@@ -24,11 +24,11 @@
 .cl-panel{display:none;}
 .cl-panel.active{display:block;}
 .cl-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;background:var(--surface);border:2px solid var(--border);border-radius:18px;margin-bottom:16px;flex-wrap:wrap;}
-.cl-header h2{color:var(--navy);font-size:18px;font-weight:900;}
+.cl-header h2{color:var(--text);font-size:18px;font-weight:900;}
 .cl-print{padding:10px 18px;border-radius:12px;border:none;background:var(--grad-primary);color:#fff;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer;}
 .cl-group{background:var(--surface);border:1px solid var(--border);border-radius:18px;margin-bottom:14px;overflow:hidden;}
 .cl-group-head{padding:14px 20px;background:linear-gradient(135deg,rgba(0,217,255,.1),rgba(0,217,255,.03));border-bottom:2px solid rgba(0,217,255,.2);display:flex;align-items:center;gap:10px;}
-.cl-group-head h3{color:var(--navy);font-size:15px;font-weight:800;}
+.cl-group-head h3{color:var(--text);font-size:15px;font-weight:800;}
 .cl-items{padding:10px 20px 16px;}
 .cl-item{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px dashed var(--border);cursor:pointer;}
 .cl-item:last-child{border-bottom:none;}
@@ -41,7 +41,7 @@
 .cl-item input:checked ~ .cl-item-text{color:var(--muted);text-decoration:line-through;opacity:.7;}
 .cl-progress{margin-top:20px;padding:18px 22px;background:var(--surface);border:2px solid var(--border);border-radius:16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
 .cl-progress-info{flex:1;min-width:200px;}
-.cl-progress-info h4{color:var(--navy);font-size:14px;font-weight:800;margin-bottom:4px;}
+.cl-progress-info h4{color:var(--text);font-size:14px;font-weight:800;margin-bottom:4px;}
 .cl-progress-info p{color:var(--muted);font-size:12px;}
 @media print{.navbar,.cl-tabs,.cl-print,.cl-progress,footer,.social-buttons,#loader{display:none!important;}.cl-panel{display:block!important;}}
 </style>
@@ -183,7 +183,7 @@ function renderTabs() {
     const keys = Object.keys(CHECKLISTS);
     el.innerHTML = keys.map((key, i) => {
         const cl = CHECKLISTS[key];
-        return `<button class="cl-tab ${i === 0 ? 'active' : ''}" data-cl="${key}">${cl.icon} ${cl.title}</button>`;
+        return `<button class="cl-tab ${i === 0 ? 'active' : ''}" data-cl="${key}">${cl.title}</button>`;
     }).join("");
     el.querySelectorAll(".cl-tab").forEach(btn => {
         btn.addEventListener("click", () => switchTab(btn.dataset.cl));
@@ -225,7 +225,6 @@ function renderChecklist(key) {
         return `
             <div class="cl-group">
                 <div class="cl-group-head">
-                    <span style="font-size:20px;">${g.icon}</span>
                     <h3>${g.title}</h3>
                 </div>
                 <div class="cl-items">${itemsHTML}</div>
@@ -238,7 +237,7 @@ function renderChecklist(key) {
     el.innerHTML = `
         <div class="cl-panel active">
             <div class="cl-header">
-                <h2>${cl.icon} ${cl.title}</h2>
+                <h2>${cl.title}</h2>
                 <button class="cl-print" onclick="window.print()">🖨️ طباعة</button>
             </div>
             ${groupsHTML}
