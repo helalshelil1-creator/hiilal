@@ -225,6 +225,15 @@ const CALCULATORS = [
         externalUrl: "calculators/water-heater-capacity.html"
     },
     {
+        id: "fire-alarm-detector-spacing",
+        name: "تغطية كواشف إنذار الحريق",
+        nameEn: "Fire Alarm Detector Spacing",
+        category: "mep",
+        icon: "flame",
+        desc: "عدد الكواشف وتوزيعها على المنطقة من المسافة بين الكواشف وأقصى مساحة تغطية وأقصى بعد عن الحيط.",
+        externalUrl: "calculators/fire-alarm-detector-spacing.html"
+    },
+    {
         id: "septic-tank-sizing",
         name: "حجم خزان التحليل",
         nameEn: "Septic Tank Sizing",
@@ -2268,6 +2277,7 @@ const CALC_IMAGES = {
     "gas-pipe-sizing": "assets/covers/v2/water-demand.webp",
     "water-heater-capacity": "assets/covers/v2/water-demand.webp",
     "septic-tank-sizing": "assets/covers/v2/water-demand.webp",
+    "fire-alarm-detector-spacing": "assets/covers/v2/fire-alarm.webp",
     "water-demand": "assets/covers/v2/water-demand.webp",
     "short-circuit": "assets/covers/v2/panel-schedule.webp",
     "transformer-sizing": "assets/covers/v2/transformer-sizing.webp",
