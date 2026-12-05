@@ -40,7 +40,7 @@ const CALCULATORS = [
                 formula: is3Ph ? "I = P / (√3 × V × PF)" : "I = P / (V × PF)",
                 steps: [`P = ${P} W`, `V = ${V} V, PF = ${PF}`, `I = ${I.toFixed(2)} A`],
                 notes: [],
-                references: ["IEC 60364-5-52"]
+                references: ["IEC ⁦60364-5⁩-52"]
             };
         }
     },
@@ -97,7 +97,7 @@ const CALCULATORS = [
                 formula: "ΔV = (mV/A/m × I × L) / 1000",
                 steps: [`ΔV = ${Vd.toFixed(2)} V`, `ΔV% = ${percent.toFixed(2)} %`],
                 notes: ["استخدم قيمة mV/A/m الخاصة بالنظام من جدول الكابل (BS 7671 Appendix 4): عمود أحادي الطور للدائرة ذات موصلين، وعمود ثلاثي الأطوار للدائرة الثلاثية. القيمة المجدولة تشمل بالفعل عامل √3 أو 2، فلا يُضرب فيهما مرة ثانية.", pass ? "الهبوط داخل الحد المسموح." : "الهبوط يتجاوز الحد — قلل الطول أو زوّد المقطع."],
-                references: ["IEC 60364-5-52", "BS 7671"]
+                references: ["IEC ⁦60364-5⁩-52", "BS 7671"]
             };
         }
     },
@@ -163,8 +163,8 @@ const CALCULATORS = [
                 ],
                 formula: "I = P / (√3 × V × PF × η)",
                 steps: [`I = ${I.toFixed(2)} A`],
-                notes: ["تيار البدء عادة 6-8 أضعاف FLC.", "القاطع = 1.25 × FLC"],
-                references: ["IEC 60034-1"]
+                notes: ["تيار البدء عادة ⁦6-8⁩ أضعاف FLC.", "القاطع = 1.25 × FLC"],
+                references: ["IEC ⁦60034-1⁩"]
             };
         }
     },
@@ -198,7 +198,7 @@ const CALCULATORS = [
                 formula: "N = (E × A) / (Φ × UF × MF)",
                 steps: [`N = ${N.toFixed(2)}`, `N = ${Math.ceil(N)} (rounded up)`],
                 notes: ["التوزيع الفعلي يحتاج برنامج مثل DIALux."],
-                references: ["EN 12464-1", "IES"]
+                references: ["EN ⁦12464-1⁩", "IES"]
             };
         }
     },
@@ -499,7 +499,7 @@ const CALCULATORS = [
                     "الطوب الأحمر والأبيض الجيري هنا بنفس المقاس 25×12×6 سم، فالفرق في السعر والوزن لا في العدد. للبلوك أو السيبوركس اختر مقاس آخر واكتب أبعاد المورد (السيبوركس بمونة رقيقة جداً).",
                     "الكمية للتقدير. اطلب حصراً نهائياً من المهندس أو المقاول قبل الشراء."
                 ]))),
-                references: ["مقاسات الطوب: alamarmasr.com/brick-standard-sizes-egypt-guide", "55 و110 طوبة/م²: elbashmadni.com/2026/10/bricks-per-square-meter.html", "هالك 5-10%: alamarmasr.com/brick-quantity-calculation-guide"]
+                references: ["مقاسات الطوب: alamarmasr.com/brick-standard-sizes-egypt-guide", "55 و110 طوبة/م²: elbashmadni.com/2026/10/bricks-per-square-meter.html", "هالك ⁦5-10%⁩: alamarmasr.com/brick-quantity-calculation-guide"]
             };
         }
     },
@@ -675,10 +675,10 @@ const CALCULATORS = [
         inputs: [
             { id: "area", label: "المساحة المكيّفة", unit: "m²", type: "number", required: true, min: 1 },
             { id: "type", label: "نوع المكان", type: "select", options: [
-                { value: "res", label: "سكني (100–200 W/m²)" },
+                { value: "res", label: "سكني (⁦100–200⁩ W/m²)" },
                 { value: "hotel", label: "غرف فندقية (120 W/m²)" },
-                { value: "office", label: "مكاتب (100–180 W/m²)" },
-                { value: "clinic", label: "عيادات/مكاتب طبية (185–190 W/m²)" },
+                { value: "office", label: "مكاتب (⁦100–180⁩ W/m²)" },
+                { value: "clinic", label: "عيادات/مكاتب طبية (⁦185–190⁩ W/m²)" },
                 { value: "restaurant", label: "مطاعم/كافتيريا (350 W/m²)" }
             ]}
         ],
@@ -735,7 +735,7 @@ const CALCULATORS = [
                 ],
                 formula: "A = Q / V",
                 steps: [`A = ${area_in2.toFixed(2)} in²`],
-                notes: ["السرعة الموصى بها: 1000-1500 fpm للمكاتب"],
+                notes: ["السرعة الموصى بها: ⁦1000-1500⁩ fpm للمكاتب"],
                 references: ["ASHRAE", "SMACNA"]
             };
         }
@@ -829,11 +829,11 @@ const CALCULATORS = [
                 ],
                 notes: [
                     "حساب مبسّط وفق IEC 60909: لا يشمل مساهمة الموتورات ولا مقاومة شبكة التغذية، ومناسب للتقدير واختيار Icu المبدئي.",
-                    "تيار القصر في الواقع قد يزيد 10–20% في الكابلات الكبيرة بسبب نسبة X/R؛ استخدم برنامج الحساب في التصميم النهائي.",
+                    "تيار القصر في الواقع قد يزيد ⁦10–20%⁩ في الكابلات الكبيرة بسبب نسبة X/R؛ استخدم برنامج الحساب في التصميم النهائي.",
                     "قدرة القطع Icu للقاطع يجب أن تكون ≥ تيار القصر عند نقطة التركيب، وتحقق كذلك من Ics (قدرة القطع التشغيلية) وIcm (التحمل الديناميكي).",
-                    "التحقق الحراري: k²S² ≥ I²t. قيمة k من IEC 60364-4-43: نحاس PVC 115، نحاس XLPE 143، ألمنيوم PVC 76، ألمنيوم XLPE 94."
+                    "التحقق الحراري: k²S² ≥ I²t. قيمة k من IEC ⁦60364-4⁩-43: نحاس PVC 115، نحاس XLPE 143، ألمنيوم PVC 76، ألمنيوم XLPE 94."
                 ],
-                references: ["IEC 60909", "IEC 60364-4-43", "IEC 60947-2"]
+                references: ["IEC 60909", "IEC ⁦60364-4⁩-43", "IEC ⁦60947-2⁩"]
             };
         }
     },
@@ -847,7 +847,7 @@ const CALCULATORS = [
         badge: "NEW",
         inputs: [
             { id: "load", label: "الحمل المتصل", unit: "kW", type: "number", required: true, min: 1, default: 600 },
-            { id: "df", label: "معامل الطلب", unit: "%", type: "number", required: true, min: 10, max: 100, default: 80, help: "نسبة الحمل الفعلي إلى المتصل — 70–85% للمباني الإدارية والسكنية." },
+            { id: "df", label: "معامل الطلب", unit: "%", type: "number", required: true, min: 10, max: 100, default: 80, help: "نسبة الحمل الفعلي إلى المتصل — ⁦70–85%⁩ للمباني الإدارية والسكنية." },
             { id: "pf", label: "معامل القدرة", type: "number", required: true, min: 0.5, max: 1, step: 0.01, default: 0.85 },
             { id: "growth", label: "هامش مستقبلي", unit: "%", type: "number", required: true, min: 0, max: 100, default: 20 },
             { id: "u", label: "جهد الجانب المنخفض", unit: "V", type: "number", required: true, min: 100, default: 400 },
@@ -887,9 +887,9 @@ const CALCULATORS = [
                     "المقاسات القياسية المستخدمة: ⁦100، 160، 250، 315، 400، 500، 630، 800، 1000، 1250، 1600، 2000، 2500 kVA⁩ (IEC 60076).",
                     "نسبة تحميل أعلى من 85% لا تترك مجالًا للاحتياطي — اختر المقاس الأعلى إن كان الحمل قابلًا للزيادة.",
                     "المحولات تحتاج تخفيض قدرة عند درجات حرارة عالية أو تركيب في غرفة غير جيدة التهوية — راجع داتاشيت المصنع.",
-                    "الأحمال غير الخطية (VFD، UPS، إضاءة LED) تحتاج محولًا بعامل K مناسب أو تكبير القدرة 10–15%."
+                    "الأحمال غير الخطية (VFD، UPS، إضاءة LED) تحتاج محولًا بعامل K مناسب أو تكبير القدرة ⁦10–15%⁩."
                 ],
-                references: ["IEC 60076", "IEC 60364-5-52"]
+                references: ["IEC 60076", "IEC ⁦60364-5⁩-52"]
             };
         }
     },
@@ -910,7 +910,7 @@ const CALCULATORS = [
             { id: "start", label: "طريقة البدء", type: "select", options: [{ value: "dol", label: "مباشر DOL — 6× التيار" }, { value: "sd", label: "نجمة/دلتا — 2.5×" }, { value: "soft", label: "Soft Starter — 3×" }, { value: "vfd", label: "VFD (عاكس) — 1.5×" }] },
             { id: "u", label: "الجهد", unit: "V", type: "number", required: true, min: 100, default: 400 },
             { id: "dip", label: "أقصى هبوط جهد مسموح", unit: "%", type: "number", required: true, min: 5, max: 40, default: 15, help: "15% حد شائع عند بدء الموتور؛ 10% لو فيه أحمال حساسة." },
-            { id: "xd", label: "معاوقة المولد X″d", unit: "pu", type: "number", required: true, min: 0.05, max: 0.4, step: 0.01, default: 0.18, help: "من داتاشيت المولد — 0.10–0.20 للمولدات القياسية." }
+            { id: "xd", label: "معاوقة المولد X″d", unit: "pu", type: "number", required: true, min: 0.05, max: 0.4, step: 0.01, default: 0.18, help: "من داتاشيت المولد — ⁦0.10–0.20⁩ للمولدات القياسية." }
         ],
         calculate(v) {
             const steady = Number(v.steady);
@@ -973,7 +973,7 @@ const CALCULATORS = [
             { id: "ib", label: "تيار التصميم Ib", unit: "A", type: "number", required: true, min: 0.1, default: 100 },
             { id: "iz", label: "سعة الكابل الأساسية Iz", unit: "A", type: "number", required: true, min: 0.1, default: 130, help: "من جدول المصنع أو الكود لدائرة واحدة بحرارة 30°م — قبل أي تخفيض." },
             { id: "insul", label: "نوع العزل", type: "select", options: [{ value: "pvc", label: "PVC — 70°م" }, { value: "xlpe", label: "XLPE — 90°م" }] },
-            { id: "ambient", label: "حرارة المحيط التصميمية", unit: "°م", type: "number", required: true, min: 20, max: 60, default: 40, help: "استخدم أعلى حرارة متوقعة: 45–50°م في غرف الماكينات والأسطح في مصر." },
+            { id: "ambient", label: "حرارة المحيط التصميمية", unit: "°م", type: "number", required: true, min: 20, max: 60, default: 40, help: "استخدم أعلى حرارة متوقعة: ⁦45–50⁩°م في غرف الماكينات والأسطح في مصر." },
             { id: "circuits", label: "عدد الدوائر المجمعة", type: "number", required: true, min: 1, max: 9, default: 1 },
             { id: "insulation", label: "الكابل ملامس لعزل حراري؟", type: "select", options: [{ value: "no", label: "لا" }, { value: "yes", label: "نعم — Ci = 0.75" }] }
         ],
@@ -1029,7 +1029,7 @@ const CALCULATORS = [
                     "الكابلات المدفونة في الأرض لها معاملات حرارة تربة ومعاملات مقاومة حرارية مختلفة (لا تستخدم هذا الجدول لها).",
                     "لو النتيجة غير كافية: كبّر المقطع، أو قلل عدد الدوائر في المسار، أو حسّن التهوية — ولا تعتمد على تخمين."
                 ],
-                references: ["BS 7671 Table 4B1", "BS 7671 Table 4C1", "IEC 60364-5-52"]
+                references: ["BS 7671 Table 4B1", "BS 7671 Table 4C1", "IEC ⁦60364-5⁩-52"]
             };
         }
     },
@@ -1082,12 +1082,12 @@ const CALCULATORS = [
                     "L_max = (" + maxZs.toFixed(3) + " − " + Ze + ") / " + rPerM.toFixed(4) + " = " + (maxLen > 0 ? maxLen.toFixed(0) : 0) + " m"
                 ],
                 notes: [
-                    "عامل 0.95 هو Cmin وفق IEC 60364-4-41 (أسوأ حالة جهد).",
+                    "عامل 0.95 هو Cmin وفق IEC ⁦60364-4⁩-41 (أسوأ حالة جهد).",
                     "المقاومة محسوبة عند حرارة التشغيل (ρ=0.0225 Ω·mm²/m للنحاس). للألمنيوم استخدم 0.036.",
                     "لو الطول أكبر من المسموح: قلل تيار القاطع، كبّر المقطع، أو استخدم RCD بتيار 30mA للحماية من الصعق (لا يعفي من فصل العطل).",
                     "في أنظمة TT يجب استخدام RCD دائمًا؛ هذه الحاسبة لأنظمة TN (TN-S / TN-C-S)."
                 ],
-                references: ["IEC 60364-4-41", "BS 7671 — 411"]
+                references: ["IEC ⁦60364-4⁩-41", "BS 7671 — 411"]
             };
         }
     }
@@ -1923,7 +1923,7 @@ const CALCULATORS = [
                     `ΔV% = ${dV.toFixed(2)} / ${V} × 100 = ${pct.toFixed(2)} %`
                 ],
                 notes: [
-                    "المقاومة النوعية بتتغير مع الحرارة؛ القيمة اللي بتدخلها لازم تكون عند حرارة التشغيل. النحاس عادة في حدود 0.017–0.023 Ω·mm²/m.",
+                    "المقاومة النوعية بتتغير مع الحرارة؛ القيمة اللي بتدخلها لازم تكون عند حرارة التشغيل. النحاس عادة في حدود ⁦0.017–0.023⁩ Ω·mm²/m.",
                     "الحد المسموح لهبوط الجهد بيتحدد من الكود أو مواصفات المشروع، والحاسبة مش بتفرضه.",
                     "الحساب لتيار مستمر مستقر، من غير مساهمة الحث أو تيارات البدء."
                 ],
