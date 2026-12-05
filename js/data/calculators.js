@@ -144,6 +144,15 @@ const CALCULATORS = [
         externalUrl: "calculators/garage-ventilation.html"
     },
     {
+        id: "sprinkler-demand",
+        name: "تصريف شبكة الرشاشات",
+        nameEn: "Sprinkler System Demand",
+        category: "mep",
+        icon: "flame",
+        desc: "تصريف الشبكة من كثافة التصميم ومساحة التشغيل، وعدد الرشاشات وتصريف كل رشاش مع خراطيم الحريق.",
+        externalUrl: "calculators/sprinkler-demand.html"
+    },
+    {
         id: "voltage-drop",
         name: "هبوط الجهد",
         nameEn: "Voltage Drop Calculator",
@@ -2168,6 +2177,7 @@ const CALC_IMAGES = {
     "npsh-available": "assets/covers/v2/fire-pump.webp",
     "expansion-tank": "assets/covers/v2/water-demand.webp",
     "garage-ventilation": "assets/covers/v2/cooling-load.webp",
+    "sprinkler-demand": "assets/covers/v2/fire-pump.webp",
     "water-demand": "assets/covers/v2/water-demand.webp",
     "short-circuit": "assets/covers/v2/panel-schedule.webp",
     "transformer-sizing": "assets/covers/v2/transformer-sizing.webp",
