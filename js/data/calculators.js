@@ -1148,6 +1148,37 @@ const CALCULATORS = [
         }
     }
     ,{
+        id: "pump-power",
+        name: "قدرة المضخة والموتور",
+        nameEn: "Pump Hydraulic, Shaft & Motor Power",
+        category: "mep",
+        icon: "droplet",
+        desc: "القدرة الهيدروليكية وقدرة عمود المضخة والقدرة الكهربائية من التصرف والرفع والكفاءات اللي بتدخلها.",
+        inputs: [
+            { id: "q", label: "التصرف", unit: "L/s", type: "number", required: true, min: 0.001 },
+            { id: "h", label: "الرفع الكلي (TDH)", unit: "m", type: "number", required: true, min: 0.01 },
+            { id: "rho", label: "كثافة السائل", unit: "kg/m³", type: "number", required: true, min: 1 },
+            { id: "ep", label: "كفاءة المضخة (من منحنى المصنّع)", unit: "%", type: "number", required: true, min: 1, max: 100 },
+            { id: "em", label: "كفاءة الموتور (من الكتالوج)", unit: "%", type: "number", required: true, min: 1, max: 100 }
+        ],
+        calculate(v) {
+            const Q = Number(v.q), H = Number(v.h), rho = Number(v.rho), ep = Number(v.ep), em = Number(v.em);
+            if (!(Q > 0 && H > 0 && rho > 0 && ep > 0 && ep <= 100 && em > 0 && em <= 100)) return { error: "تحقق من القيم (الكفاءة بين 1 و100)" };
+            const g = 9.81, ph = rho * g * (Q / 1000) * H / 1000, ps = ph / (ep / 100), pe = ps / (em / 100);
+            return {
+                results: [
+                    { label: "القدرة الهيدروليكية", value: ph.toFixed(2), unit: "kW" },
+                    { label: "قدرة عمود المضخة", value: ps.toFixed(2), unit: "kW" },
+                    { label: "القدرة الكهربائية المسحوبة", value: pe.toFixed(2), unit: "kW" }
+                ],
+                formula: "P = ρ · g · Q · H / (ηp · ηm)",
+                steps: [`Ph = ${rho} × 9.81 × ${(Q / 1000).toFixed(5)} × ${H} / 1000 = ${ph.toFixed(2)} kW`, `Ps = ${ph.toFixed(2)} / ${(ep / 100).toFixed(2)} = ${ps.toFixed(2)} kW`, `Pe = ${ps.toFixed(2)} / ${(em / 100).toFixed(2)} = ${pe.toFixed(2)} kW`],
+                notes: ["الرفع الكلي والكفاءات بتتاخد من منحنى المضخة وكتالوج الموتور. قدرة الموتور المختارة تضاف لها هامش حسب المواصفة."],
+                references: ["P = ρ·g·Q·H"]
+            };
+        }
+    }
+    ,{
         id: "chilled-water-flow",
         name: "تصرف المياه المثلجة من حمل التبريد",
         nameEn: "Chilled Water Flow from Cooling Load",
