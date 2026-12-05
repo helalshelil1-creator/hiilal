@@ -1641,6 +1641,117 @@ const CALCULATORS = [
         }
     }
     ,{
+        id: "solar-pv-array",
+        name: "عدد ألواح الطاقة الشمسية",
+        nameEn: "Solar PV Array Size",
+        category: "mep",
+        icon: "lightbulb",
+        desc: "عدد الألواح اللازمة لتغطية احتياج يومي من الطاقة من ساعات الشمس الفعلية وقدرة اللوح.",
+        inputs: [
+            { id: "e", label: "الاحتياج اليومي", unit: "kWh/day", type: "number", required: true, min: 0.01 },
+            { id: "psh", label: "ساعات الشمس الفعلية للموقع", unit: "h/day", type: "number", required: true, min: 0.1, step: 0.1 },
+            { id: "pw", label: "قدرة اللوح", unit: "Wp", type: "number", required: true, min: 1 },
+            { id: "loss", label: "فقد النظام الكلي (كابلات، انفرتر، حرارة)", unit: "%", type: "number", required: true, min: 0, max: 60, step: 1 }
+        ],
+        calculate(v) {
+            const e = Number(v.e), psh = Number(v.psh), pw = Number(v.pw), loss = Number(v.loss);
+            if (!(e > 0 && psh > 0 && pw > 0 && loss >= 0 && loss < 100)) return { error: "تحقق من القيم" };
+            const k = 1 - loss / 100;
+            const perPanel = pw / 1000 * psh * k;
+            const n = Math.ceil(e / perPanel);
+            return {
+                results: [
+                    { label: "إنتاج اللوح في اليوم", value: perPanel.toFixed(3), unit: "kWh" },
+                    { label: "عدد الألواح", value: String(n), unit: "لوح" },
+                    { label: "قدرة المنظومة", value: (n * pw / 1000).toFixed(2), unit: "kWp" }
+                ],
+                formula: "N = E / (P_panel × PSH × η)",
+                steps: [
+                    `إنتاج اللوح = ${pw} / 1000 × ${psh} × ${k.toFixed(2)} = ${perPanel.toFixed(3)} kWh`,
+                    `عدد الألواح = ${e} / ${perPanel.toFixed(3)} = ${(e / perPanel).toFixed(2)} → ${n}`
+                ],
+                notes: [
+                    "ساعات الشمس الفعلية (PSH) بتتاخد من بيانات الموقع، والفقد بيتقدر حسب طول الكابلات ونوع الانفرتر. الرقمين دول بتدخلهم إنت، مش من الحاسبة.",
+                    "النتيجة عدد ألواح للتغطية المتوسطة اليومية، مش تصميم منظومة كامل: البطاريات والانفرتر وحماية التيار المستمر حسابات تانية."
+                ],
+                references: ["N = E / (P_panel × PSH × η)"]
+            };
+        }
+    }
+    ,{
+        id: "lift-motor-power",
+        name: "قدرة موتور المصعد",
+        nameEn: "Lift Motor Power",
+        category: "mep",
+        icon: "settings",
+        desc: "قدرة الموتور المطلوبة من الحمل والسرعة ونسبة موازنة الثقل المقابل والكفاءة.",
+        inputs: [
+            { id: "load", label: "الحمل المقنن", unit: "kg", type: "number", required: true, min: 1 },
+            { id: "v", label: "السرعة", unit: "m/s", type: "number", required: true, min: 0.01, step: 0.01 },
+            { id: "bal", label: "نسبة موازنة الثقل المقابل", unit: "%", type: "number", required: true, min: 0, max: 90, step: 1 },
+            { id: "eff", label: "كفاءة المنظومة (موتور وتروس)", unit: "%", type: "number", required: true, min: 10, max: 100, step: 1 }
+        ],
+        calculate(v) {
+            const load = Number(v.load), sp = Number(v.v), bal = Number(v.bal), eff = Number(v.eff);
+            if (!(load > 0 && sp > 0 && bal >= 0 && bal < 100 && eff > 0 && eff <= 100)) return { error: "تحقق من القيم" };
+            const g = 9.81;
+            const net = load * (1 - bal / 100) * g * sp;
+            const p = net / (eff / 100) / 1000;
+            return {
+                results: [
+                    { label: "القدرة الميكانيكية الصافية", value: (net / 1000).toFixed(2), unit: "kW" },
+                    { label: "قدرة الموتور المطلوبة", value: p.toFixed(2), unit: "kW" }
+                ],
+                formula: "P = (m × (1 − balance) × g × v) / η",
+                steps: [
+                    `P_net = ${load} × ${(1 - bal / 100).toFixed(2)} × 9.81 × ${sp} = ${(net / 1000).toFixed(2)} kW`,
+                    `P_motor = ${(net / 1000).toFixed(2)} / ${(eff / 100).toFixed(2)} = ${p.toFixed(2)} kW`
+                ],
+                notes: [
+                    "نسبة موازنة الثقل المقابل والكفاءة بيختلفوا حسب نوع المصعد (جرار أو هيدروليك) والكتالوج؛ خدهم من بيانات المورد.",
+                    "الرقم ده قدرة تشغيل مستمر عند السرعة المقننة، ومش بيغطي عزم البدء ولا تسارع الكابينة."
+                ],
+                references: ["P = F·v / η"]
+            };
+        }
+    }
+    ,{
+        id: "lighting-power-density",
+        name: "كثافة قدرة الإنارة",
+        nameEn: "Lighting Power Density (LPD)",
+        category: "mep",
+        icon: "lightbulb",
+        desc: "كثافة قدرة الإنارة للمتر المربع ومقارنتها بالحد اللي بتدخله من الكود أو المشروع.",
+        inputs: [
+            { id: "area", label: "مساحة المكان", unit: "m²", type: "number", required: true, min: 0.1 },
+            { id: "w", label: "إجمالي قدرة الإنارة المركبة", unit: "W", type: "number", required: true, min: 0.1 },
+            { id: "limit", label: "الحد المسموح من الكود أو المشروع", unit: "W/m²", type: "number", required: true, min: 0.1, step: 0.1 }
+        ],
+        calculate(v) {
+            const a = Number(v.area), w = Number(v.w), lim = Number(v.limit);
+            if (!(a > 0 && w > 0 && lim > 0)) return { error: "تحقق من القيم" };
+            const lpd = w / a;
+            const ok = lpd <= lim;
+            return {
+                results: [
+                    { label: "كثافة قدرة الإنارة", value: lpd.toFixed(2), unit: "W/m²" },
+                    { label: "المقارنة بالحد", value: ok ? "مطابق" : "أعلى من الحد", unit: "" },
+                    { label: "الفرق عن الحد", value: (lpd - lim).toFixed(2), unit: "W/m²" }
+                ],
+                formula: "LPD = إجمالي القدرة / المساحة",
+                steps: [
+                    `LPD = ${w} / ${a} = ${lpd.toFixed(2)} W/m²`,
+                    `الحد = ${lim} W/m² → ${ok ? "مطابق" : "أعلى"}`
+                ],
+                notes: [
+                    "الحد المسموح بيختلف حسب نوع المكان والكود اللي بتشتغل بيه، فبتدخله إنت من جدول الكود.",
+                    "القدرة هنا المركبة للإنارة بس، من غير المآخذ وأحمال التكييف."
+                ],
+                references: ["LPD = W / m²"]
+            };
+        }
+    }
+    ,{
         id: "chilled-water-flow",
         name: "تصرف المياه المثلجة من حمل التبريد",
         nameEn: "Chilled Water Flow from Cooling Load",
