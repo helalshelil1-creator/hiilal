@@ -284,7 +284,7 @@ function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML
     if(lt<0||sk<0||ot<0||mg<0||lt+sk+ot<=0){$('status').className='status-bar bad';$('statusTxt').textContent='دخّل حمل أكبر من صفر.';return}
     var s=lt+sk+ot,u=s*(1+mg/100),inr=rt>=10&&rt<=30;
     addStep('مجموع الأحمال',f1(lt)+' + '+f1(sk)+' + '+f1(ot),f1(s)+' kVA');addStep2('هامش (افتراض منك)','هامش احتياطي على مجموع الأحمال',f1(s)+' × (1 + '+f1(mg)+'%) = '+f1(Math.round(u*100)/100)+' kVA',f1(Math.round(u*100)/100)+' kVA');
-    addStepE('RMU','نوع خلية الجهد المتوسط حسب اختيارك: نوع بمخرجين وحماية، أو نوع بثلاثة مخارج وحماية، من المحاضرة',$('rmu').value==='21'?'نوع 2+1 (من المحاضرة 11)':'نوع 3+1 (من المحاضرة 11)','اختيار');
+    addStepE('RMU','نوع خلية الجهد المتوسط المستخدمة في التغذية، حسب اختيارك من المحاضرة',$('rmu').value==='21'?'نوع 2+1 (من المحاضرة 11)':'نوع 3+1 (من المحاضرة 11)','اختيار');
     $('uK').textContent=f1(Math.round(u*100)/100);$('uP').textContent=ph==='1'?'فاز واحد':'3 فاز';$('uR').textContent=f1(rt)+' د';$('uM').textContent=$('rmu').value==='21'?'2+1':'3+1';
     $('status').className='status-bar '+(inr?'ok':'bad');$('statusTxt').textContent='قدرة الـ UPS المطلوبة '+f1(Math.round(u*100)/100)+' kVA. '+(inr?'زمن التشغيل ضمن مدى المحاضرة (10 إلى 30 دقيقة).':'زمن التشغيل خارج مدى المحاضرة (10 إلى 30 دقيقة).');
   }

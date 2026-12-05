@@ -298,7 +298,7 @@ function addStepE(name,ar,calc,val){var tr=document.createElement('tr');tr.inner
     var lmax=lim/100*un/(k*i*z)*1000;
     addStep('R وX الفعلية','R ÷ '+n+' = '+f(Re,4)+' ، X ÷ '+n,f(Re,4)+' + j'+f(Xe,4)+' Ω/km');
     addStep('الهبوط التقريبي',f(k,3)+' × '+f(i)+' × '+f(L,4)+' km × ('+f(Re,4)+' × '+f(cf,3)+' + '+f(Xe,4)+' × '+f(sn,3)+')',f(dv)+' فولت');
-    addStepE('الهبوط الاتجاهي','الهبوط الاتجاهي: الفرق بين جهد الإرسال وجهد الاستقبال بجمع المعاوقة الاتجاهية، مش بالضرب التقريبي','|Vr + I·Z·L| − Vr على '+f(Vr)+' فولت',f(Vs-Vr)+' فولت لكل فاز ('+f(px)+'%)');
+    addStepE('الهبوط الاتجاهي','الهبوط الاتجاهي: الفرق بين جهد الإرسال وجهد الاستقبال باستخدام المعاوقة الاتجاهية، مش بالضرب التقريبي','|Vr + I·Z·L| − Vr على '+f(Vr)+' فولت',f(Vs-Vr)+' فولت لكل فاز ('+f(px)+'%)');
     addStep('أقصى طول','حد '+f(lim)+'% ÷ (k × I × z)',f(lmax,0)+' م');
     $('vdV').textContent=f(dv);$('vdP').textContent=f(p)+'%';$('vdX').textContent=f(px)+'%';$('vdL').textContent=f(lmax,0);
     var ok=Math.max(p,px)<=lim;
