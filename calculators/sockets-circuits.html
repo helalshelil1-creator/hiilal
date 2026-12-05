@@ -160,6 +160,7 @@
   footer .credit{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);}
   footer .credit strong{color:var(--amber-strong);}
   footer .credit a{color:var(--amber);text-decoration:none;font-weight:700;font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;}
+.f2{display:block;direction:ltr;unicode-bidi:isolate;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.93em;margin-top:5px;color:var(--muted,#6b7280)}
 </style>
 <link rel="stylesheet" href="../css/motion.css">
 <script src="../js/calc-actions.js" defer></script>
@@ -285,16 +286,17 @@ html body{font-weight:500}
   var TBL={};
 function bd(x){return /[\u0600-\u06FF]/.test(x)?'auto':'ltr'}
 function iso(x){return String(x).split(/([\u0600-\u06FF][\u0600-\u06FF\s،؛؟]*)/).map(function(seg,i){if(i%2===1)return seg;if(!/\d/.test(seg))return seg;var m=seg.match(/^(\s*)([\s\S]*?)(\s*)$/);return m[1]+'<bdi dir="ltr">'+m[2]+'</bdi>'+m[3]}).join('')}
+function addStep2(name,ar,f,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="auto">'+iso(ar)+(f?'<span class="f2" dir="ltr">'+iso(f)+'</span>':'')+'</td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
 function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+iso(calc)+'</td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
   function calc(){
     $('steps').innerHTML='';var s1=Math.max(0,Math.round(+$('s1').value||0)),s2=Math.max(0,Math.round(+$('s2').value||0)),va=+$('va').value||0,pr=+$('pr').value||0,pw=Math.max(0,Math.round(+$('pw').value||0)),rk=Math.max(0,Math.round(+$('rk').value||0)),sp=Math.max(0,Math.round(+$('sp').value||0)),fl=Math.round(+$('fl').value||0);
     if(va<0||pr<0){$('status').className='status-bar bad';$('statusTxt').textContent='القيم لازم تكون صفر أو أكبر.';return}
     var u=s1+2*s2,cU=Math.ceil(u/8),cV=va>0?Math.ceil(va/2000):0,cS=Math.max(cU,cV),tot=cS+pw+rk,ways=tot+sp,ok=ways<=42,mn=pr>0?Math.ceil(pr/360):0;
-    addStep('وحدات البرايز','مفرد = 1 ومزدوج = 2: '+s1+' + 2 × '+s2,u+' وحدة');
-    addStep('دوائر البرايز بالعدد','⌈'+u+' ÷ 8⌉ (8 مفرد أو 4 مزدوج للدايرة)',cU+' دايرة');
+    addStep2('وحدات البرايز','المفرد بوحدة والمزدوج بوحدتين',s1+' + 2 × '+s2+' = '+u,u+' وحدة');
+    addStep2('دوائر البرايز بالعدد','الدايرة الواحدة تاخد 8 مفرد أو 4 مزدوج','⌈'+u+' ÷ 8⌉ = '+cU,cU+' دايرة');
     if(va>0)addStep('دوائر البرايز بالـ VA','⌈'+f1(va)+' ÷ 2000⌉',cV+' دايرة');
     addStep('برايز القوى','كل واحد على دايرة منفصلة',pw+' دايرة');addStep('الراكات','دايرة منفصلة لكل راك',rk+' دايرة');
-    addStep('المجموع','',tot+' دايرة');addStep('مسارات اللوحة','دوائر + '+sp+' احتياطي/فاضي',ways+' مسار');
+    addStep('المجموع','',tot+' دايرة');addStep2('مسارات اللوحة','عدد الدوائر + احتياطي ومساحة فاضية',tot+' + '+sp+' = '+ways,ways+' مسار');
     if(pr>0)addStep('أقل عدد برايز للغرفة (تقدير)','⌈'+f1(pr)+' م ÷ 3.6 م⌉ (أقصى مسافة بين برايزتين 360 سم)',mn+' بريزة');
     $('kT').textContent=tot;$('kW').textContent=ways;$('kP').textContent='PP-'+fl;$('kM').textContent=pr>0?mn:'—';
     $('status').className='status-bar '+(ok?'ok':'bad');$('statusTxt').textContent='محتاج '+tot+' دايرة و'+ways+' مسار في اللوحة PP-'+fl+(ok?' (داخل 42 مسار).':' (أكبر من 42 مسار: قسّم على لوحتين).');
