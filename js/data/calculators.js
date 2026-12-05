@@ -117,6 +117,15 @@ const CALCULATORS = [
         externalUrl: "calculators/pump-pipe-sizing.html"
     },
     {
+        id: "npsh-available",
+        name: "NPSH المتاح للمضخة",
+        nameEn: "Pump NPSH Available",
+        category: "mep",
+        icon: "droplet",
+        desc: "الضغط المتاح عند فوهة السحب ومقارنته بـNPSH المطلوب من المصنع مع هامش الأمان.",
+        externalUrl: "calculators/npsh-available.html"
+    },
+    {
         id: "voltage-drop",
         name: "هبوط الجهد",
         nameEn: "Voltage Drop Calculator",
@@ -2138,6 +2147,7 @@ const CALC_IMAGES = {
     "water-tank-sizing": "assets/covers/v2/water-demand.webp",
     "fire-pump-nfpa20": "assets/covers/v2/fire-pump.webp",
     "pump-pipe-sizing": "assets/covers/v2/fire-pump.webp",
+    "npsh-available": "assets/covers/v2/fire-pump.webp",
     "water-demand": "assets/covers/v2/water-demand.webp",
     "short-circuit": "assets/covers/v2/panel-schedule.webp",
     "transformer-sizing": "assets/covers/v2/transformer-sizing.webp",
