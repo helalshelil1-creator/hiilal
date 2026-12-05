@@ -290,7 +290,7 @@ function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML
     if(vn<0||ve<0||vx<0||vb<0){$('status').className='status-bar bad';$('statusTxt').textContent='الأحمال لازم تكون صفر أو أكبر.';return}
     function cc(v){return v>0?Math.ceil(v/1200):0}
     var cN=cc(vn),cR=Math.ceil(rm/3),cNn=Math.max(cN,cR),cE=cc(ve),cX=cc(vx),cB=cc(vb),tot=cNn+cE+cX+cB+st,ways=tot+sp,ok=ways<=42,em=Math.ceil(nf*0.25);
-    addStep2('إنارة عادية (حد 1200 VA/دايرة)','عدد الدوائر من الحمل ÷ الحد الأقصى للدايرة، ومقارنة بعدد الغرف ÷ 3 (نأخذ الأكبر)',f1(vn)+' ÷ 1200 = '+cN+' ; '+rm+' ÷ 3 = '+cR,cNn+' دايرة');
+    addStep2('إنارة عادية (حد 1200 VA/دايرة)','عدد الدوائر من الحمل على الحد الأقصى للدايرة، ومقارنة بعدد الغرف، ونأخذ الأكبر',f1(vn)+' ÷ 1200 = '+cN+' ; '+rm+' ÷ 3 = '+cR,cNn+' دايرة');
     addStep('طوارئ (منفصلة)',f1(ve)+' ÷ 1200',cE+' دايرة');addStep('Exit (منفصلة)',f1(vx)+' ÷ 1200',cX+' دايرة');addStep('كشافات بطارية (منفصلة)',f1(vb)+' ÷ 1200',cB+' دايرة');
     addStep('السلالم','كل سلم على دايرة',st+' دايرة');addStep('المجموع','',tot+' دايرة');addStep('مسارات اللوحة','دوائر + '+sp+' احتياطي/فاضي',ways+' مسار');
     addStep2('كشافات الطوارئ','كشافات الطوارئ = ربع كشافات الإنارة العادية (قاعدة المحاضر)',nf+' × 0.25 = '+em,em+' كشاف');

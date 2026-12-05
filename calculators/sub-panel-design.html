@@ -276,7 +276,7 @@ function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML
     addStep('الحمل الكلي','مجموع الأحمال',f1(Math.round(tv))+' VA = '+f1(Math.round(tv/10)/100)+' kVA');
     var np=Math.ceil(tot/36),per=Math.ceil(tot/np),way=null;WAYS.forEach(function(w){if(way===null&&w>=per)way=w});
     addStep('حد عدد الدوائر','لا يزيد عدد الدوائر الفرعية في اللوحة الواحدة عن 36 دائرة (المحاضرة 7)'+(np>1?'، فنقسم على '+np+' لوحات':''),np+' لوحة × '+per+' موضع');
-    addStep2('حجم اللوحة','أقرب حجم قياسي ≥ المطلوب (الأحجام من ملخص MEP، مش كود)','≥ '+per+' → 6 … 42',way?way+' موضع':'—');
+    addStep2('حجم اللوحة','أقرب حجم قياسي ≥ المطلوب (الأحجام من ملخص MEP، مش كود)',per+' → '+way,way?way+' موضع':'—');
     var feed=ph==='3'?(tv<10000?'3 فاز (مسموح فاز واحد لأن الحمل أقل من 10 kVA)':'3 فاز'):(tv<10000?'فاز واحد مقبول (الحمل أقل من 10 kVA)':'مخالف: اللوحة تُغذى بكابل 3 فاز ما لم يكن الحمل أقل من 10 kVA');
     addStep('التغذية','اللوحة تغذى بكابل 3 فاز ما لم يكن الحمل الإجمالي أقل من 10 kVA (المحاضرة 7)',feed);
     var ls=L.slice().sort(function(a,b){return b-a}),P=[0,0,0],cnt=[0,0,0],m=ph==='3'?3:1;

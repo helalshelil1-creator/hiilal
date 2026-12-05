@@ -342,7 +342,7 @@ function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML
     if(!okf)return;if(!N)return bad('دخّل دوائر على الأقل.');
     var spare=Math.ceil(N*sp/100),space=Math.ceil(N*sq/100),tot=N+spare+space,np=Math.ceil(tot/36),per=Math.ceil(tot/np),way=null;WAYS.forEach(function(w){if(way===null&&w>=per)way=w});
     addStep2('عدد الدوائر','الدوائر مع الاحتياطي والمساحة الفاضية',N+' + '+spare+' + '+space+' = '+tot,tot+' موضع');
-    addStep2('حجم اللوحة','أقرب مقاس قياسي، والحد الأقصى للوحة الواحدة (المحاضرة 7)','6 / 12 / 18 / 24 / 30 / 36 / 42 — max 36',np>1?np+' لوحات × '+way:way+' موضع');
+    addStep2('حجم اللوحة','أقرب مقاس قياسي، والحد الأقصى للوحة الواحدة (المحاضرة 7)',tot+' → '+way,np>1?np+' لوحات × '+way:way+' موضع');
     var pfo=Sd>0?P/Sd:1;
     addStep2('الحمل','الحمل المتصل بعد معامل الطلب، ومعامل القدرة المرجح',R(Sc/1000)+' × DF = '+R(Sd/1000)+' kVA @ PF '+R(pfo),R(Sd/1000)+' kVA');
     var I=ph==='1'?Sd/220:Sd/(Math.sqrt(3)*380),Is=I*1.25,mc=nextCB(Is),mi=mc?mc/0.8:null,mcab=mi?cab(mi,ph):null;
