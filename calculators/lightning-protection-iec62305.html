@@ -283,7 +283,7 @@ function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML
     var c=CL.filter(function(x){return x[0]===lp})[0],E=1-nc/nd,cls,hi=Math.ceil(h-1e-9),li=['I','II','III','IV'].indexOf(lp),row=ANG[String(hi)],dist=row[2*li],an=row[2*li+1];
     cls=E>0.98?'I + إجراءات إضافية':E>0.95?'I':E>0.9?'II':E>0.8?'III':'IV';
     addStep('الكفاءة المطلوبة','E ≥ 1 − Nc ÷ Nd = 1 − '+nc+' ÷ '+nd,f1(Math.round(E*10000)/100)+'%');
-    addStep('المستوى المناسب','أكبر من 98% → I + إجراءات إضافية، 95% إلى 98% → I، 90% إلى 95% → II، 80% إلى 90% → III، وإلا IV (كفاءة المستويات: I 98%، II 95%، III 90%، IV 80%)',cls);
+    addStep2('المستوى المناسب','المستوى حسب كفاءة الحماية المطلوبة (كفاءة المستويات: I 98%، II 95%، III 90%، IV 80%)','E > 98% → I+ ; 95–98 → I ; 90–95 → II ; 80–90 → III ; else IV',cls);
     addStep('شبكة الالتقاط (mesh) لـ LPL '+lp,'جدول المحاضرة',c[2]+' × '+c[2]+' م');
     addStep('المسافة بين النازلات','LPL '+lp,c[3]+' م');
     addStep2('زاوية حماية القضيب','زاوية الحماية من جدول المحاضرة 15 عند ارتفاع القضيب والمستوى','h = '+hi+' , LPL '+lp,an+'°');

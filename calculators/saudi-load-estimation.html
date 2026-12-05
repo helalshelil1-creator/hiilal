@@ -280,14 +280,14 @@ function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML
     rows.forEach(function(r){r.querySelector('.a').style.display=mode!=='B'?'':'none';r.querySelector('.b').style.display=mode==='B'?'':'none'});
     var U=[],sum=0,N=0,ok=true,unit=mode==='A'?'kVA':'A',sys=$('sys').value;
     rows.forEach(function(r,i){var c=r.querySelector('.ty').value,q=Math.max(1,Math.round(parseFloat(r.querySelector('.q').value)||1)),dfv=DT.df[c],cl;
-      if(mode==='A'){var a=parseFloat(r.querySelector('.ar').value),dn=tbl[c];if(!(a>0)){ok=false;return}if(dn===undefined){ok=false;addStep('بند '+(i+1)+' '+c,'مفيش كثافة لهذا النوع في الجدول','—');return}cl=a*dn/1000;addStep('بند '+(i+1)+' '+c+' '+DT.names[c],f1(a)+' م² × '+dn+' VA/م² ÷ 1000 = '+f1(cl)+' kVA × '+q+' عداد × DF '+dfv,f1(cl*q*dfv))}
+      if(mode==='A'){var a=parseFloat(r.querySelector('.ar').value),dn=tbl[c];if(!(a>0)){ok=false;return}if(dn===undefined){ok=false;addStep('بند '+(i+1)+' '+c,'مفيش كثافة لهذا النوع في الجدول','—');return}cl=a*dn/1000;addStep2('بند '+(i+1)+' '+c+' '+DT.names[c],'المساحة × كثافة الحمل، مضروبة في عدد العدادات ومعامل الطلب',f1(a)+' × '+dn+' ÷ 1000 = '+f1(cl)+' kVA × '+q+' × DF '+dfv+' = '+f1(cl*q*dfv),f1(cl*q*dfv))}
       else if(mode==='C'){var a2=parseFloat(r.querySelector('.ar').value);if(!(a2>0)){ok=false;return}
         if(c!=='C1'&&c!=='C2'){ok=false;addStep('بند '+(i+1)+' '+c,'جداول 3-6 للسكني C1 والمحلات C2 بس. للباقي استخدم طريقة المساحة أو القاطع.','—');return}
         var tb=c==='C1'?(sys==='1'?'3':'4'):(sys==='1'?'5':'6'),bk=brk(tb,a2);
         if(!bk){ok=false;addStep('بند '+(i+1)+' '+c,'المساحة '+f1(a2)+' م² أكبر من آخر صف في جدول ('+tb+')','—');return}
         cl=bk.cbr;var kv=kva(tb,a2);
         addStep2('بند '+(i+1)+' '+c+' '+DT.names[c]+' (جدول '+tb+')','المساحة من الجدول → القاطع، مضروب في عدد العدادات ومعامل الطلب'+(bk.exact?'':' (المساحة بين كتلتين، اتاخد قاطع الصف التالي)')+(kv!==null?'، وحمل متصل '+f1(kv)+' kVA'+(T36[tb].k[a2]===undefined?' (استيفاء ص 21)':''):''),f1(a2)+' m² → CB '+cl+' A × '+q+' × DF '+dfv+' = '+f1(cl*q*dfv),f1(cl*q*dfv))}
-      else{cl=parseFloat(r.querySelector('.cb').value);if(!(cl>0)){ok=false;return}addStep('بند '+(i+1)+' '+c+' '+DT.names[c],'CBR '+f1(cl)+' A × '+q+' عداد × DF '+dfv,f1(cl*q*dfv))}
+      else{cl=parseFloat(r.querySelector('.cb').value);if(!(cl>0)){ok=false;return}addStep2('بند '+(i+1)+' '+c+' '+DT.names[c],'القاطع المُدخل × عدد العدادات × معامل الطلب','CBR '+f1(cl)+' A × '+q+' × DF '+dfv+' = '+f1(cl*q*dfv),f1(cl*q*dfv))}
       for(var z=0;z<q;z++)U.push({c:cl,v:cl*dfv,d:dfv})
       sum+=cl*q*dfv;N+=q});
     if(!ok||N<1){['sA','sN','sCF','sC'].forEach(function(i){$(i).textContent='—'});$('status').className='status-bar bad';$('statusTxt').textContent='دخّل مساحة (أو قاطع) أكبر من صفر لكل بند.';return}
