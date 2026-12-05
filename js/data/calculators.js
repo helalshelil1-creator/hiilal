@@ -135,6 +135,15 @@ const CALCULATORS = [
         externalUrl: "calculators/expansion-tank.html"
     },
     {
+        id: "garage-ventilation",
+        name: "تهوية الجراج — التصريف المطلوب",
+        nameEn: "Garage Ventilation Airflow",
+        category: "mep",
+        icon: "wind",
+        desc: "تصريف الهواء المطلوب لتهوية الجراج من حجمه وعدد مرات تغيير الهواء، بوحدات مختلفة وعلى المراوح.",
+        externalUrl: "calculators/garage-ventilation.html"
+    },
+    {
         id: "voltage-drop",
         name: "هبوط الجهد",
         nameEn: "Voltage Drop Calculator",
@@ -2158,6 +2167,7 @@ const CALC_IMAGES = {
     "pump-pipe-sizing": "assets/covers/v2/fire-pump.webp",
     "npsh-available": "assets/covers/v2/fire-pump.webp",
     "expansion-tank": "assets/covers/v2/water-demand.webp",
+    "garage-ventilation": "assets/covers/v2/cooling-load.webp",
     "water-demand": "assets/covers/v2/water-demand.webp",
     "short-circuit": "assets/covers/v2/panel-schedule.webp",
     "transformer-sizing": "assets/covers/v2/transformer-sizing.webp",
