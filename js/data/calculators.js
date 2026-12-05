@@ -90,6 +90,15 @@ const CALCULATORS = [
         externalUrl: "calculators/pump-sizing.html"
     },
     {
+        id: "water-tank-sizing",
+        name: "حجم خزان المياه وأبعاده",
+        nameEn: "Water Tank Volume and Dimensions",
+        category: "mep",
+        icon: "droplet",
+        desc: "الحجم المطلوب من الاستهلاك اليومي وأيام التخزين واحتياطي الحريق، والعمق من مساحة القاعدة.",
+        externalUrl: "calculators/water-tank-sizing.html"
+    },
+    {
         id: "voltage-drop",
         name: "هبوط الجهد",
         nameEn: "Voltage Drop Calculator",
@@ -2108,6 +2117,7 @@ const CALC_IMAGES = {
     "duct-sizing-detailed": "assets/covers/v2/duct-sizing.webp",
     "water-pipe-friction": "assets/covers/v2/water-demand.webp",
     "pump-sizing": "assets/covers/v2/fire-pump.webp",
+    "water-tank-sizing": "assets/covers/v2/water-demand.webp",
     "water-demand": "assets/covers/v2/water-demand.webp",
     "short-circuit": "assets/covers/v2/panel-schedule.webp",
     "transformer-sizing": "assets/covers/v2/transformer-sizing.webp",
