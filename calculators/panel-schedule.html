@@ -160,6 +160,7 @@
   footer .credit{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);}
   footer .credit strong{color:var(--amber-strong);}
   footer .credit a{color:var(--amber);text-decoration:none;font-weight:700;font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;}
+.f2{display:block;direction:ltr;unicode-bidi:isolate;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.93em;margin-top:5px;color:var(--muted,#6b7280)}
 </style>
 <link rel="stylesheet" href="../css/motion.css">
 <script src="../js/calc-actions.js" defer></script>
@@ -322,6 +323,7 @@ html body{font-weight:500}
   var TBL={};
 function bd(x){return /[\u0600-\u06FF]/.test(x)?'auto':'ltr'}
 function iso(x){return String(x).split(/([\u0600-\u06FF][\u0600-\u06FF\s،؛؟]*)/).map(function(seg,i){if(i%2===1)return seg;if(!/\d/.test(seg))return seg;var m=seg.match(/^(\s*)([\s\S]*?)(\s*)$/);return m[1]+'<bdi dir="ltr">'+m[2]+'</bdi>'+m[3]}).join('')}
+function addStep2(name,ar,f,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="auto">'+iso(ar)+(f?'<span class="f2" dir="ltr">'+iso(f)+'</span>':'')+'</td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
 function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+iso(calc)+'</td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
   var CB=[10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 400, 630, 800, 1000, 1250, 1600, 2000, 2500, 3200, 4000, 5000, 6300],CAB=[[1.5, 19.5, 17.5], [2.5, 27, 24], [4, 36, 32], [6, 46, 41], [10, 63, 57], [16, 85, 76], [25, 112, 96], [35, 138, 119], [50, 168, 144], [70, 213, 184], [95, 258, 223], [120, 299, 259], [150, 344, 299], [185, 392, 341], [240, 461, 403]],OD={"4": 6.5, "6": 7.0, "10": 7.7, "16": 8.7, "25": 10.0, "35": 11.1, "50": 12.6, "70": 14.4, "95": 16.1, "120": 17.7, "150": 19.7, "185": 21.8, "240": 24.6};
   function nextCB(i){for(var k=0;k<CB.length;k++)if(CB[k]>=i-1e-9)return CB[k];return null}
@@ -335,20 +337,20 @@ function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML
     T.forEach(function(t){var k=t[0],n=Math.max(0,Math.round(+$('n'+k).value||0)),v=+$('v'+k).value||0,d=+$('d'+k).value,pf=+$('p'+k).value;
       if(n===0)return;if(!(v>0&&d>0&&d<=1&&pf>0&&pf<=1)){bad('راجع '+t[1]+': الحمل أكبر من صفر وDF وPF بين 0 و1.');okf=0;return}
       var i=v/220,is=i*1.25,cb=nextCB(is),ic=cb?cb/0.8:null,c=ic?cab(ic,'1'):null;
-      addStep(t[1]+' ('+n+' دائرة)','I = '+v+' ÷ 220 = '+R(i)+' A، ×1.25 = '+R(is)+' A، قاطع '+(cb||'؟')+' A، سلك ≥ '+(ic?R(ic):'؟')+' A (÷0.8) ← '+(c?c[0]+' مم² (BS 7671 طريقة C)':'أكبر من الجدول')+'. الجدول الاسترشادي للمحاضرة: قاطع '+t[2]+'، سلك '+t[3]+'، ماسورة '+t[4],cb?cb+' A':'—');
+      addStep2(t[1]+' ('+n+' دائرة)','تيار الدائرة والقاطع والسلك (BS 7671 طريقة C). الجدول الاسترشادي للمحاضرة: قاطع '+t[2]+'، سلك '+t[3]+'، ماسورة '+t[4],'I = '+v+' ÷ 220 = '+R(i)+' A → ×1.25 = '+R(is)+' A → CB '+(cb||'?')+' A → cable ≥ '+(ic?R(ic):'?')+' A ÷0.8 → '+(c?c[0]+' mm²':'—'),cb?cb+' A':'—');
       N+=n;Sc+=n*v;Sd+=n*v*d;P+=n*v*d*pf;for(var q=0;q<n;q++)list.push(v*d)});
     if(!okf)return;if(!N)return bad('دخّل دوائر على الأقل.');
     var spare=Math.ceil(N*sp/100),space=Math.ceil(N*sq/100),tot=N+spare+space,np=Math.ceil(tot/36),per=Math.ceil(tot/np),way=null;WAYS.forEach(function(w){if(way===null&&w>=per)way=w});
-    addStep('عدد الدوائر','الدوائر + Spare + Space = '+N+' + '+spare+' + '+space,tot+' موضع');
-    addStep('حجم اللوحة','أقرب Standard (6 12 18 24 30 36 42)، وحد 36 دائرة للوحة (المحاضرة 7)',np>1?np+' لوحات × '+way:way+' موضع');
+    addStep2('عدد الدوائر','الدوائر مع الاحتياطي والمساحة الفاضية',N+' + '+spare+' + '+space+' = '+tot,tot+' موضع');
+    addStep2('حجم اللوحة','أقرب مقاس قياسي، والحد الأقصى للوحة الواحدة (المحاضرة 7)','6 / 12 / 18 / 24 / 30 / 36 / 42 — max 36',np>1?np+' لوحات × '+way:way+' موضع');
     var pfo=Sd>0?P/Sd:1;
-    addStep('الحمل','المتصل '+R(Sc/1000)+' kVA، بعد Demand Factor '+R(Sd/1000)+' kVA، PF مرجح '+R(pfo),R(Sd/1000)+' kVA');
+    addStep2('الحمل','الحمل المتصل بعد معامل الطلب، ومعامل القدرة المرجح',R(Sc/1000)+' × DF = '+R(Sd/1000)+' kVA @ PF '+R(pfo),R(Sd/1000)+' kVA');
     var I=ph==='1'?Sd/220:Sd/(Math.sqrt(3)*380),Is=I*1.25,mc=nextCB(Is),mi=mc?mc/0.8:null,mcab=mi?cab(mi,ph):null;
     addStep('تيار اللوحة',ph==='1'?'I = S ÷ 220':'I = S ÷ (√3 × 380)',R(I)+' A');
-    addStep('القاطع العمومي','I × 1.25 = '+R(Is)+' A ثم أقرب قاطع قياسي',mc?mc+' A':'أكبر من القائمة');
+    addStep2('القاطع العمومي','أقرب قاطع قياسي','I × 1.25 = '+R(Is)+' A → '+(mc?mc+' A':'—'),mc?mc+' A':'أكبر من القائمة');
     var cs='—',nz='—',ez='—';
     if(mcab){cs=mcab[0];var STD=[1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240];function nx(x){for(var j=0;j<STD.length;j++)if(STD[j]>=x-1e-9)return STD[j];return x}
-      addStep('كابل التغذية (BS 7671 طريقة C، مش جداول السويدي)','تيار الكابل = قاطع ÷ 0.8 = '+R(mi)+' A',cs+' مم²');
+      addStep2('كابل التغذية (BS 7671 طريقة C، مش جداول السويدي)','تيار الكابل المطلوب بعد القسمة على معامل الكابل','÷ 0.8 = '+R(mi)+' A',cs+' مم²');
       nz=cs>=16?nx(cs/2):cs;ez=cs>=35?nx(cs/2):cs;addStep('النيوترال والأرضي','نيوترال نصف الفاز من 16 مم²، أرضي نصف الفاز من 35 مم² (المحاضرة 8)',nz+' / '+ez+' مم²')}
     else addStep('كابل التغذية','التيار أكبر من جدول الكابل الأحادي في الأداة، استخدم كابلات متوازية (أداة كابلات الأحمال الكبيرة)','—');
     var un=0;
