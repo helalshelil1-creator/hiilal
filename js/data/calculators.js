@@ -162,6 +162,15 @@ const CALCULATORS = [
         externalUrl: "calculators/rainwater-drainage.html"
     },
     {
+        id: "sump-pump-storage",
+        name: "بيارة الصرف — حجم التخزين",
+        nameEn: "Sump Pump Storage Volume",
+        category: "mep",
+        icon: "droplet",
+        desc: "الحجم بين تشغيل وإيقاف مضخة البيارة من التصريف الداخل وتصريف المضخة وعدد مرات التشغيل.",
+        externalUrl: "calculators/sump-pump-storage.html"
+    },
+    {
         id: "voltage-drop",
         name: "هبوط الجهد",
         nameEn: "Voltage Drop Calculator",
@@ -2188,6 +2197,7 @@ const CALC_IMAGES = {
     "garage-ventilation": "assets/covers/v2/cooling-load.webp",
     "sprinkler-demand": "assets/covers/v2/fire-pump.webp",
     "rainwater-drainage": "assets/covers/v2/water-demand.webp",
+    "sump-pump-storage": "assets/covers/v2/water-demand.webp",
     "water-demand": "assets/covers/v2/water-demand.webp",
     "short-circuit": "assets/covers/v2/panel-schedule.webp",
     "transformer-sizing": "assets/covers/v2/transformer-sizing.webp",
