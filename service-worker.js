@@ -12,7 +12,7 @@
    
 ======================================== */
 
-const CACHE_VERSION = 'v3.5.246';
+const CACHE_VERSION = 'v3.5.247';
 const STATIC_CACHE = `eng-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `eng-runtime-${CACHE_VERSION}`;
 
@@ -138,6 +138,7 @@ const CORE_ASSETS = [
     "./calculators/voltage-drop-long.html",
     "./calculators/ups-battery.html",
     "./calculators/sprinkler-k-factor.html",
+    "./calculators/duct-size.html",
     "./calculators/manning-storm-drain.html",
     "./calculators/egypt-load-demand.html",
     "./calculators/split-ac-load.html",

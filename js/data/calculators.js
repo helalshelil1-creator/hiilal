@@ -72,6 +72,15 @@ const CALCULATORS = [
         externalUrl: "calculators/sprinkler-k-factor.html"
     },
     {
+        id: "duct-size",
+        name: "مقاسات دكت التكييف",
+        nameEn: "Duct Sizing",
+        category: "design",
+        icon: "wind",
+        desc: "قطر الدكت والمقاس المستطيل والقطر المكافئ وهبوط الضغط من التصرف والسرعة اللي بتختارها.",
+        externalUrl: "calculators/duct-size.html"
+    },
+    {
         id: "manning-storm-drain",
         name: "تصريف مياه الأمطار بمعادلة ماننج",
         nameEn: "Storm Drainage (Manning)",
