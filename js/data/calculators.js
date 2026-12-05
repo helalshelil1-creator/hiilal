@@ -513,17 +513,17 @@ const CALCULATORS = [
         inputs: [
             { id: "sArea", label: "بلاطة: المساحة", unit: "m²", type: "number", min: 0, help: "من المخطط الإنشائي. اترك الخانات الثلاث فارغة لو لا توجد بلاطة." },
             { id: "sT", label: "بلاطة: السمك (من التصميم)", unit: "cm", type: "number", min: 0 },
-            { id: "sRebar", label: "بلاطة: وزن الحديد لكل م³ خرسانة (من جدول الحديد)", unit: "kg/m³", type: "number", min: 0 },
+            { id: "sRebar", label: "بلاطة: وزن الحديد لكل م³ خرسانة (من جدول الحديد)", unit: "kg/m³", type: "number", min: 0, help: "القيمة من جدول حديد التصميم الإنشائي. الممارسة الشائعة في المباني السكنية بتقع في مدى 80–120 كجم/م³، والقيمة النهائية مسؤولية المصمم." },
             { id: "cN", label: "أعمدة: العدد", type: "number", min: 0, step: 1, help: "العدد من المخطط الإنشائي، وليس تقديراً من المساحة." },
             { id: "cW", label: "أعمدة: العرض", unit: "cm", type: "number", min: 0 },
             { id: "cD", label: "أعمدة: العمق", unit: "cm", type: "number", min: 0 },
             { id: "cH", label: "أعمدة: الارتفاع", unit: "m", type: "number", min: 0 },
-            { id: "cRebar", label: "أعمدة: وزن الحديد لكل م³ خرسانة", unit: "kg/m³", type: "number", min: 0 },
+            { id: "cRebar", label: "أعمدة: وزن الحديد لكل م³ خرسانة (من جدول الحديد)", unit: "kg/m³", type: "number", min: 0, help: "القيمة من جدول حديد التصميم الإنشائي. الممارسة الشائعة في المباني السكنية بتقع في مدى 80–120 كجم/م³، والقيمة النهائية مسؤولية المصمم." },
             { id: "fN", label: "قواعد: العدد", type: "number", min: 0, step: 1 },
             { id: "fL", label: "قواعد: الطول", unit: "m", type: "number", min: 0 },
             { id: "fW", label: "قواعد: العرض", unit: "m", type: "number", min: 0 },
             { id: "fT", label: "قواعد: السمك", unit: "cm", type: "number", min: 0 },
-            { id: "fRebar", label: "قواعد: وزن الحديد لكل م³ خرسانة", unit: "kg/m³", type: "number", min: 0 },
+            { id: "fRebar", label: "قواعد: وزن الحديد لكل م³ خرسانة (من جدول الحديد)", unit: "kg/m³", type: "number", min: 0, help: "القيمة من جدول حديد التصميم الإنشائي. الممارسة الشائعة في المباني السكنية بتقع في مدى 80–120 كجم/م³، والقيمة النهائية مسؤولية المصمم." },
             { id: "mixType", label: "مصدر الخرسانة", type: "select", options: [
                 { value: "site", label: "خلط بالموقع بنسبة حجمية (أسمنت : رمل : زلط)" },
                 { value: "ready", label: "خرسانة جاهزة (سعر المتر المكعب)" }
@@ -619,13 +619,14 @@ const CALCULATORS = [
                     ? `الأسعار المعبأة مسبقاً متوسط السوق المصري (القاهرة الكبرى) وهي استرشادية — آخر تحديث ${MARKET_PRICES.updated}، المصدر: ${MARKET_PRICES.source.name}. تختلف الأسعار حسب المحافظة والمورد والكمية، فعدّلها بأسعارك الفعلية قبل الاعتماد على الإجمالي.`
                     : "كل الأسعار من إدخالك. لم تُستخدم أسعار سوق.",
                 "الحجوم من الأبعاد الصافية ولا تخصم تداخل البلاطة مع الأعمدة أو الكمرات، ولا تشمل الكمرات والسلالم والأسقف الأخرى. اضفها كعناصر منفصلة من المهندس.",
-                "الخلط بالموقع: الأسمنت = (الحجم المطلوب × معامل الحجم الجاف ÷ مجموع النسب) × نسبة الأسمنت × كثافة الأسمنت. الرمل والزلط بنفس الطريقة بدون الكثافة. المعامل 1.54 والكثافة 1440 قيم شائعة من مصادر ثانوية (civilmath.com وconcretecivil.com وbuildnumerics.com) وتختلف مع المواد الفعلية. الخرسانة الإنشائية تُحدد بتصميم الخلطة وليس بنسبة عامة."
+                                "وزن الحديد لكل م³ بيتاخد من جدول حديد التصميم الإنشائي، ولو الرقم صغير جداً راجع الجدول: الشائع في المباني السكنية 80–120 كجم/م³ للخرسانة المسلحة.",
+"الخلط بالموقع: الأسمنت = (الحجم المطلوب × معامل الحجم الجاف ÷ مجموع النسب) × نسبة الأسمنت × كثافة الأسمنت. الرمل والزلط بنفس الطريقة بدون الكثافة. المعامل 1.54 والكثافة 1440 قيم شائعة من مصادر ثانوية (civilmath.com وconcretecivil.com وbuildnumerics.com) وتختلف مع المواد الفعلية. الخرسانة الإنشائية تُحدد بتصميم الخلطة وليس بنسبة عامة."
             ];
             if (!ready && partial) notes.unshift("بعض الأسعار غير مكتوبة، فالإجمالي جزئي وليس ميزانية كاملة.");
             return {
                 results: rows,
                 formula: "V = net dims | Qty = V × waste factor | Steel = V × kg/m³ | Cement = (Qty × dry factor ÷ ratio sum) × cement ratio × density",
-                steps: els.map(e => `${({ "البلاطة": "Slab", "الأعمدة": "Columns", "القواعد": "Footings" }[e.name] || "Item")}: ${e.vol.toFixed(3)} m³ × ${e.reb} kg/m³ = ${(e.vol * e.reb).toFixed(0)} kg`).concat([`Total concrete = ${totNet.toFixed(3)} × ${wc.toFixed(2)} = ${totOrder.toFixed(3)} m³`]),
+                steps: els.map(e => `${({ "البلاطة": "Slab", "الأعمدة": "Columns", "القواعد": "Footings" }[e.name] || "Item")}: ${e.vol.toFixed(3)} m³ × ${e.reb} kg/m³ = ${(e.vol * e.reb).toFixed(1)} kg`).concat([`Total concrete = ${totNet.toFixed(3)} × ${wc.toFixed(2)} = ${totOrder.toFixed(3)} m³`]),
                 notes,
                 references: ["معامل 1.54: civilmath.com/articles/cement-bags-per-cubic-meter-m15-m20-m25", "طريقة الحساب: concretecivil.com/calculation-of-materials-for-different-mix-ratio-of-concrete", "كثافة الأسمنت 1440 وشكارة 50 كجم: buildnumerics.com/calculators/cement-calculator"]
             };
