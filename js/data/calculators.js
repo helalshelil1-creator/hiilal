@@ -307,25 +307,30 @@ const CALCULATORS = [
             { id: "length", label: "الطول", unit: "m", type: "number", required: true, min: 0.01 },
             { id: "width", label: "العرض", unit: "m", type: "number", required: true, min: 0.01 },
             { id: "depth", label: "الارتفاع", unit: "m", type: "number", required: true, min: 0.01 },
-            { id: "count", label: "العدد", type: "number", default: 1, min: 1 }
+            { id: "count", label: "العدد", type: "number", default: 1, min: 1 },
+            { id: "cem", label: "أسمنت لكل م³ خرسانة (من تصميم الخلطة)", unit: "kg/m³", type: "number", default: 350, min: 50, help: "350 قيمة تقديرية شائعة. غيّرها لرقم تصميم الخلطة عندك." },
+            { id: "sand", label: "رمل لكل م³ خرسانة", unit: "m³", type: "number", default: 0.4, min: 0, step: 0.01 },
+            { id: "agg", label: "زلط لكل م³ خرسانة", unit: "m³", type: "number", default: 0.8, min: 0, step: 0.01 }
         ],
         calculate(v) {
             const L = Number(v.length);
             const W = Number(v.width);
             const D = Number(v.depth);
             const N = Number(v.count);
+            const cem = Number(v.cem), sand = Number(v.sand), agg = Number(v.agg);
             if (L <= 0 || W <= 0 || D <= 0) return { error: "تحقق" };
+            if (!(cem > 0) || !(sand >= 0) || !(agg >= 0)) return { error: "تحقق من كميات المواد لكل م³" };
             const V = L * W * D * N;
             return {
                 results: [
                     { label: "حجم الخرسانة", value: V.toFixed(2), unit: "m³" },
-                    { label: "الأسمنت (~350 kg/m³)", value: (V * 350).toFixed(0), unit: "kg" },
-                    { label: "الرمل", value: (V * 0.4).toFixed(2), unit: "m³" },
-                    { label: "السن", value: (V * 0.8).toFixed(2), unit: "m³" }
+                    { label: `الأسمنت (${cem} kg/m³)`, value: (V * cem).toFixed(0), unit: "kg" },
+                    { label: "الرمل", value: (V * sand).toFixed(2), unit: "m³" },
+                    { label: "السن", value: (V * agg).toFixed(2), unit: "m³" }
                 ],
                 formula: "V = L × W × D × N",
-                steps: [`V = ${V.toFixed(2)} m³`],
-                notes: ["نسب تقريبية لخرسانة 350 kg/m³"],
+                steps: [`V = ${V.toFixed(2)} m³`, `Cement = ${V.toFixed(2)} × ${cem} = ${(V * cem).toFixed(0)} kg`],
+                notes: ["القيم الافتراضية (أسمنت ورمل وزلط لكل م³) تقديرية وشائعة، وبتتغير حسب تصميم الخلطة والمواد. عدّلها من تصميم الخلطة عندك.", "مرجع تقديري لكمية الأسمنت: buildnumerics.com/calculators/cement-calculator"],
                 references: ["ECP", "ACI 211"]
             };
         }
@@ -620,7 +625,7 @@ const CALCULATORS = [
                     : "كل الأسعار من إدخالك. لم تُستخدم أسعار سوق.",
                 "الحجوم من الأبعاد الصافية ولا تخصم تداخل البلاطة مع الأعمدة أو الكمرات، ولا تشمل الكمرات والسلالم والأسقف الأخرى. اضفها كعناصر منفصلة من المهندس.",
                                 "وزن الحديد لكل م³ بيتاخد من جدول حديد التصميم الإنشائي، ولو الرقم صغير جداً راجع الجدول: الشائع في المباني السكنية 80–120 كجم/م³ للخرسانة المسلحة.",
-"الخلط بالموقع: الأسمنت = (الحجم المطلوب × معامل الحجم الجاف ÷ مجموع النسب) × نسبة الأسمنت × كثافة الأسمنت. الرمل والزلط بنفس الطريقة بدون الكثافة. المعامل 1.54 والكثافة 1440 قيم شائعة من مصادر ثانوية (civilmath.com وconcretecivil.com وbuildnumerics.com) وتختلف مع المواد الفعلية. الخرسانة الإنشائية تُحدد بتصميم الخلطة وليس بنسبة عامة."
+"الخلط بالموقع: الأسمنت = (الحجم المطلوب × معامل الحجم الجاف ÷ مجموع النسب) × نسبة الأسمنت × كثافة الأسمنت. الرمل والزلط بنفس الطريقة بدون الكثافة. المعامل 1.54 والكثافة 1440 قيم شائعة من مصادر ثانوية وتختلف مع المواد الفعلية. الخرسانة الإنشائية تُحدد بتصميم الخلطة وليس بنسبة عامة."
             ];
             if (!ready && partial) notes.unshift("بعض الأسعار غير مكتوبة، فالإجمالي جزئي وليس ميزانية كاملة.");
             return {
