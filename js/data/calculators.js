@@ -81,6 +81,15 @@ const CALCULATORS = [
         externalUrl: "calculators/water-pipe-friction.html"
     },
     {
+        id: "pump-sizing",
+        name: "قدرة المضخة وعمود الضخ",
+        nameEn: "Pump Total Head and Power",
+        category: "mep",
+        icon: "droplet",
+        desc: "عمود الضخ الكلي من الارتفاع الساكن والفقد في الماسورة، وقدرة المضخة والموتور اللي محتاجها.",
+        externalUrl: "calculators/pump-sizing.html"
+    },
+    {
         id: "voltage-drop",
         name: "هبوط الجهد",
         nameEn: "Voltage Drop Calculator",
@@ -2098,6 +2107,7 @@ const CALC_IMAGES = {
     "duct-sizing": "assets/covers/v2/duct-sizing.webp",
     "duct-sizing-detailed": "assets/covers/v2/duct-sizing.webp",
     "water-pipe-friction": "assets/covers/v2/water-demand.webp",
+    "pump-sizing": "assets/covers/v2/fire-pump.webp",
     "water-demand": "assets/covers/v2/water-demand.webp",
     "short-circuit": "assets/covers/v2/panel-schedule.webp",
     "transformer-sizing": "assets/covers/v2/transformer-sizing.webp",
