@@ -344,7 +344,8 @@ const CALCULATORS = [
             { id: "kw", label: "القدرة", unit: "kW", type: "number", required: true, min: 0.01 },
             { id: "voltage", label: "الجهد", unit: "V", type: "number", required: true, min: 1, default: 380 },
             { id: "pf", label: "PF", type: "number", required: true, min: 0.1, max: 1, default: 0.85, step: 0.01 },
-            { id: "eff", label: "الكفاءة", unit: "%", type: "number", required: true, min: 1, max: 100, default: 90 }
+            { id: "eff", label: "الكفاءة", unit: "%", type: "number", required: true, min: 1, max: 100, default: 90 },
+            { id: "start", label: "طريقة البدء", type: "select", options: [{ value: "dol", label: "مباشر DOL — 6×" }, { value: "yd", label: "نجمة/دلتا — 2.5×" }, { value: "ss", label: "سوفت ستارت — 3×" }] }
         ],
         calculate(v) {
             const P = Number(v.kw) * 1000;
@@ -353,15 +354,20 @@ const CALCULATORS = [
             const eff = Number(v.eff) / 100;
             if (P <= 0 || V <= 0 || PF <= 0 || PF > 1 || eff <= 0 || eff > 1) return { error: "تحقق" };
             const I = P / (Math.sqrt(3) * V * PF * eff);
+            const mult = v.start === "yd" ? 2.5 : v.start === "ss" ? 3 : 6;
+            const startName = v.start === "yd" ? "نجمة/دلتا" : v.start === "ss" ? "سوفت ستارت" : "مباشر DOL";
+            const ist = I * mult;
+            const ir = I * 1.25;
             return {
                 results: [
                     { label: "FLC", value: I.toFixed(2), unit: "A" },
-                    { label: "تيار البدء (تقديري)", value: (I * 6).toFixed(1), unit: "A" },
-                    { label: "القاطع المقترح", value: Math.ceil(I * 1.25), unit: "A" }
+                    { label: "تيار البدء (" + startName + " ×" + mult + ")", value: ist.toFixed(1), unit: "A" },
+                    { label: "الحمل الحراري Ir (1.25 × FLC)", value: ir.toFixed(1), unit: "A" },
+                    { label: "أقل ضبط مغناطيسي (≥ تيار البدء)", value: String(Math.ceil(ist)), unit: "A" }
                 ],
-                formula: "I = P / (√3 × V × PF × η)",
-                steps: [`I = ${I.toFixed(2)} A`],
-                notes: ["تيار البدء عادة ⁦6-8⁩ أضعاف FLC.", "القاطع = 1.25 × FLC"],
+                formula: "I = P / (√3 × V × PF × η) — Istart = mult × I — Ir = 1.25 × I",
+                steps: [`I = ${I.toFixed(2)} A`, `Istart = ${mult} × ${I.toFixed(2)} = ${ist.toFixed(1)} A`, `Ir = 1.25 × ${I.toFixed(2)} = ${ir.toFixed(1)} A`],
+                notes: ["طريقة البدء بتحدد معامل تيار البدء: مباشر DOL = 6×، نجمة/دلتا = 2.5×، سوفت ستارت = 3×.", "الحمل الحراري Ir = 1.25 × FLC هو أساس اختيار الكابل وضبط الحماية الحرارية، والضبط المغناطيسي لازم يكون أعلى من تيار البدء وإلا هيقطع لحظة التشغيل."],
                 references: ["IEC ⁦60034-1⁩"]
             };
         }
@@ -1006,12 +1012,13 @@ const CALCULATORS = [
             const k = isAl ? (v.insul === "xlpe" ? 94 : 76) : (v.insul === "xlpe" ? 143 : 115);
             if (!(Sn > 0 && uk > 0 && U > 0 && S > 0 && L > 0 && t > 0)) return { error: "تحقق من القيم المدخلة" };
             const Zt = (U * U * uk) / Sn;
-            const rho = isAl ? 0.036 : 0.0225;
+            const rho = isAl ? 0.036 : 0.017241;
+            const cF = 1.05;
             const Rc = (rho * L) / S;
             const Xc = 0.00008 * L;
-            const Zc = Math.sqrt(Rc * Rc + Xc * Xc);
-            const IscPanel = U / (Math.sqrt(3) * Zt) / 1000;
-            const IscEnd = U / (Math.sqrt(3) * (Zt + Zc)) / 1000;
+            const Z = Math.sqrt(Rc * Rc + (Zt + Xc) * (Zt + Xc));
+            const IscPanel = (cF * U) / (Math.sqrt(3) * Zt) / 1000;
+            const IscEnd = (cF * U) / (Math.sqrt(3) * Z) / 1000;
             const minS = (IscEnd * 1000 * Math.sqrt(t)) / k;
             const icuList = [4, 6, 10, 15, 20, 25, 36, 50, 65, 85, 100];
             const icu = icuList.find(x => x >= IscPanel);
@@ -1024,14 +1031,15 @@ const CALCULATORS = [
                     { label: "أقل مقطع للتحمل الحراري", value: minS.toFixed(1), unit: "mm²" },
                     { label: "حالة المقطع الحالي", value: thermalOK ? "كافٍ ✓" : "غير كافٍ ✗", unit: "" }
                 ],
-                formula: "Isc = U / (√3 × Z) — Z = Zt + Zc — S ≥ Isc·√t / k",
+                formula: "Isc = c·U / (√3 × Z) — Z = √(R² + (Zt + Xc)²) — S ≥ Isc·√t / k",
                 steps: [
                     "Zt = (U² × uk) / Sn = " + Zt.toFixed(4) + " Ω",
-                    "Zc = " + Zc.toFixed(4) + " Ω (R=" + Rc.toFixed(4) + "، X=" + Xc.toFixed(4) + ")",
-                    "Isc = " + U + " / (√3 × " + (Zt + Zc).toFixed(4) + ") = " + (IscEnd * 1000).toFixed(0) + " A",
+                    "R = " + Rc.toFixed(4) + " Ω ، X = Zt + Xc = " + (Zt + Xc).toFixed(4) + " Ω ، Z = " + Z.toFixed(4) + " Ω",
+                    "Isc = " + cF + " × " + U + " / (√3 × " + Z.toFixed(4) + ") = " + (IscEnd * 1000).toFixed(0) + " A",
                     "k²S² = " + Math.pow(k * S, 2).toExponential(2) + " ≥ I²t = " + (Math.pow(IscEnd * 1000, 2) * t).toExponential(2)
                 ],
                 notes: [
+                    "تحديث: المعاوقة بقت بتتجمع جمع اتجاهي √(R² + (Zt+Xc)²) بدل الجمع العددي، والمقاومية 0.017241 أوم·مم²/م عند 20°م، ومضاف معامل الجهد c = 1.05 وفق IEC 60909. القيم القديمة كانت أقل من الحقيقي بنسبة كبيرة، فمينفعش تعتمد على أرقام محفوظة من قبل التحديث.",
                     "حساب مبسّط وفق IEC 60909: لا يشمل مساهمة الموتورات ولا مقاومة شبكة التغذية، ومناسب للتقدير واختيار Icu المبدئي.",
                     "تيار القصر في الواقع قد يزيد ⁦10–20%⁩ في الكابلات الكبيرة بسبب نسبة X/R؛ استخدم برنامج الحساب في التصميم النهائي.",
                     "قدرة القطع Icu للقاطع يجب أن تكون ≥ تيار القصر عند نقطة التركيب، وتحقق كذلك من Ics (قدرة القطع التشغيلية) وIcm (التحمل الديناميكي).",
@@ -1067,7 +1075,7 @@ const CALCULATORS = [
             if (!(load > 0 && df > 0 && pf > 0 && U > 0 && uk > 0)) return { error: "تحقق من القيم المدخلة" };
             const demand = load * df;
             const kva = (demand / pf) * (1 + growth);
-            const ratings = [100, 160, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500];
+            const ratings = [100, 160, 250, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150, 4000, 5000];
             const chosen = ratings.find(r => r >= kva);
             const loading = chosen ? (kva / chosen) * 100 : 0;
             const IFL = chosen ? (chosen * 1000) / (Math.sqrt(3) * U) : 0;
