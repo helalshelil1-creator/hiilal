@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script>(function(){try{var k="hilal_visit_theme",n=performance.getEntriesByType("navigation")[0],ok=false;if(n&&n.type!=="reload"&&document.referrer&&new URL(document.referrer).origin===location.origin)ok=true;if(!ok)sessionStorage.removeItem(k);window.__hilalTheme=sessionStorage.getItem(k)||"dark"}catch(e){window.__hilalTheme="dark"}if(window.__hilalTheme==="dark")document.documentElement.setAttribute("data-theme","dark")})()</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<title>التنسيق الانتقائي بين القواطع | Eng. Helal Shelil</title>
+<meta name="description" content="فحص التنسيق الانتقائي بين القاطع الرئيسي والفرعي من نسبة التيارات وضبط الفصل اللحظي وتيار القصر عند القاطع الفرعي.">
+<link rel="icon" type="image/png" href="../images/icon-192.png">
+
+
+
+<style>
+  :root{
+    --bg: #EDE7DA;
+    --bg-grid: #E3DCC9;
+    --panel: #FFFFFF;
+    --panel-2: #F6F1E6;
+    --panel-3: #EFE9DA;
+    --ink: #1B2430;
+    --ink-dim: #5B6472;
+    --line: #D8D0BC;
+    --line-strong:#C2B89E;
+    --amber: #B4720A;
+    --amber-strong:#8A5808;
+    --amber-soft:#F3E3C4;
+    --ok: #1B7A43;
+    --ok-bg:#E3F3E8;
+    --bad: #B23A2E;
+    --bad-bg:#FBE7E4;
+    --shadow: 0 1px 2px rgba(27,36,48,.06);
+    --shadow-lg: 0 6px 20px rgba(27,36,48,.10);
+    --body-plastic:#3A3F46;
+    --body-plastic-2:#4A5058;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0D1117; --bg-grid:#131B24; --panel:#161F2B; --panel-2:#1B2530; --panel-3:#202B38;
+      --ink:#EDEFF2; --ink-dim:#9AA5B1; --line:#2A3543; --line-strong:#3A4759;
+      --amber:#F0A93B; --amber-strong:#F7C066; --amber-soft:#3A2E14;
+      --ok:#3ECB78; --ok-bg:#123322; --bad:#FF6B5E; --bad-bg:#3A1A18;
+      --shadow: 0 1px 2px rgba(0,0,0,.4); --shadow-lg:0 10px 30px rgba(0,0,0,.45);
+      --body-plastic:#20242B; --body-plastic-2:#2C3239;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0D1117; --bg-grid:#131B24; --panel:#161F2B; --panel-2:#1B2530; --panel-3:#202B38;
+    --ink:#EDEFF2; --ink-dim:#9AA5B1; --line:#2A3543; --line-strong:#3A4759;
+    --amber:#F0A93B; --amber-strong:#F7C066; --amber-soft:#3A2E14;
+    --ok:#3ECB78; --ok-bg:#123322; --bad:#FF6B5E; --bad-bg:#3A1A18;
+    --shadow: 0 1px 2px rgba(0,0,0,.4); --shadow-lg:0 10px 30px rgba(0,0,0,.45);
+    --body-plastic:#20242B; --body-plastic-2:#2C3239;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      linear-gradient(var(--bg-grid) 1px, transparent 1px) 0 0/100% 28px,
+      linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px) 0 0/28px 100%,
+      var(--bg);
+    color:var(--ink);
+    font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;
+    min-height:100vh;
+    padding:18px 14px 60px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:640px;margin:0 auto;}
+
+  .back-link{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:9px 16px;margin-bottom:14px;
+    background:var(--panel);border:1px solid var(--line);
+    border-radius:9px;color:var(--ink);
+    text-decoration:none;font-weight:700;font-size:13px;
+    box-shadow:var(--shadow);
+  }
+  .back-link:hover{background:var(--panel-2);border-color:var(--amber);color:var(--amber-strong);}
+
+  header{margin-bottom:18px;}
+  .eyebrow{
+    display:flex;align-items:center;gap:8px;
+    font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;
+    font-size:12px;color:var(--amber);
+    letter-spacing:.02em;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px color-mix(in srgb, var(--amber) 25%, transparent);}
+  h1{ font-size:26px;font-weight:900;margin:6px 0 2px;line-height:1.25; }
+  .sub{color:var(--ink-dim);font-size:13.5px;line-height:1.6;max-width:52ch;}
+
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    box-shadow:var(--shadow); margin-bottom:14px; overflow:hidden;
+  }
+  .card-head{
+    padding:12px 16px;border-bottom:1px solid var(--line);
+    font-weight:700;font-size:14px;
+    display:flex;align-items:center;justify-content:space-between;
+    background:var(--panel-2);
+  }
+  .card-head span.tag{ font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;font-size:11px;color:var(--ink-dim);font-weight:500; }
+  .card-body{padding:14px 16px 16px;}
+
+  .field{margin-bottom:13px;}
+  .field:last-child{margin-bottom:0;}
+  label{ display:block;font-size:12.5px;color:var(--ink-dim);margin-bottom:5px;font-weight:500; }
+  label .hint{font-size:11px;opacity:.75;}
+  input[type=number], select{
+    width:100%; background:var(--bg); border:1px solid var(--line); color:var(--ink);
+    border-radius:7px; padding:10px 11px; font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;
+    font-size:14.5px; font-weight:500; -moz-appearance:textfield;
+  }
+  select{font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;font-weight:500;}
+  input:focus, select:focus{ outline:2px solid var(--amber);outline-offset:1px;border-color:var(--amber); }
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+
+  .hero{ display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 16px 6px; }
+  .stat{ background:var(--panel-2);border:1px solid var(--line);border-radius:9px; padding:12px 12px;text-align:center; }
+  .stat .k{font-size:11px;color:var(--ink-dim);margin-bottom:6px;font-weight:500;}
+  .stat .v{font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;font-weight:700;font-size:20px;color:var(--ink);}
+  .stat .v small{font-size:12px;font-weight:500;color:var(--ink-dim);}
+  .stat.accent .v{color:var(--amber-strong);}
+
+  .status-bar{
+    margin:12px 16px 0;padding:11px 13px;border-radius:8px;
+    font-size:13px;font-weight:700;display:flex;align-items:center;gap:9px;
+  }
+  .status-bar.ok{background:var(--ok-bg);color:var(--ok);}
+  .status-bar.bad{background:var(--bad-bg);color:var(--bad);}
+  .status-bar .ico{font-size:15px;}
+
+  .plates{ display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:16px; }
+  @media (max-width:400px){ .plates{grid-template-columns:1fr;} }
+  .plate{
+    background:var(--panel-3); border:1px solid var(--line-strong); border-radius:10px;
+    padding:10px 10px 12px; text-align:center;
+  }
+  .plate .plate-label{
+    font-size:11px; color:var(--ink-dim); font-weight:700; margin-bottom:8px;
+    font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;
+  }
+  .plate svg{ width:100%; height:auto; display:block; }
+  .plate .plate-caption{
+    margin-top:8px; font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif; font-size:12px;
+    color:var(--ink); font-weight:600; line-height:1.6;
+  }
+  .plate .plate-caption b{color:var(--amber-strong);}
+
+  table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  th,td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line);}
+  th{ font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;font-weight:500;font-size:10.5px; color:var(--ink-dim);background:var(--panel-2); }
+  td{font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;}
+  tr.recommended td{background:var(--ok-bg);color:var(--ok);font-weight:700;}
+  .badge{display:inline-block;padding:2px 7px;border-radius:20px;font-size:11px;font-weight:700;}
+  .badge.yes{background:var(--ok-bg);color:var(--ok);}
+  .badge.no{background:var(--bad-bg);color:var(--bad);}
+  .table-scroll{overflow-x:auto;}
+
+  footer{ text-align:center;color:var(--ink-dim);font-size:12.5px;line-height:1.75;margin-top:8px;padding:0 10px; }
+  .f1{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;margin:0 0 5px;color:var(--ink-dim);font-size:12.5px;line-height:1.75}
+  .f3{display:block;unicode-bidi:isolate;text-align:start}
+  footer .credit{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);}
+  footer .credit strong{color:var(--amber-strong);}
+  footer .credit a{color:var(--amber);text-decoration:none;font-weight:700;font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;}
+</style>
+<link rel="stylesheet" href="../css/motion.css">
+<script src="../js/calc-actions.js" defer></script>
+<script src="../js/motion.js" defer></script>
+<style id="hiilal-fonts">
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-0.woff2) format('woff2');unicode-range:U+1f1e6-1f1ff;}
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-1.woff2) format('woff2');unicode-range:U+200d, U+2620, U+26a7, U+fe0f, U+1f308, U+1f38c, U+1f3c1, U+1f3f3-1f3f4, U+1f6a9, U+e0062-e0063, U+e0065, U+e0067, U+e006c, U+e006e, U+e0073-e0074, U+e0077, U+e007f;}
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-2.woff2) format('woff2');unicode-range:U+23, U+2a, U+30-39, U+a9, U+ae, U+200d, U+203c, U+2049, U+20e3, U+2122, U+2139, U+2194-2199, U+21a9-21aa, U+23cf, U+23e9-23ef, U+23f8-23fa, U+24c2, U+25aa-25ab, U+25b6, U+25c0, U+25fb-25fe, U+2611, U+2622-2623, U+2626, U+262a, U+262e-262f, U+2638, U+2640, U+2642, U+2648-2653, U+2660, U+2663, U+2665-2666, U+2668, U+267b, U+267e-267f, U+2695, U+269b-269c, U+26a0, U+26a7, U+26aa-26ab, U+26ce, U+26d4, U+2705, U+2714, U+2716, U+271d, U+2721, U+2733-2734, U+2747, U+274c, U+274e, U+2753-2755, U+2757, U+2764, U+2795-2797, U+27a1, U+27b0, U+27bf, U+2934-2935, U+2b05-2b07, U+2b1b-2b1c, U+2b55, U+3030, U+303d, U+3297, U+3299, U+fe0f, U+1f170-1f171, U+1f17e-1f17f, U+1f18e, U+1f191-1f19a, U+1f201-1f202, U+1f21a, U+1f22f, U+1f232-1f23a, U+1f250-1f251, U+1f310, U+1f3a6, U+1f3b5-1f3b6, U+1f3bc, U+1f3e7, U+1f441, U+1f499-1f49c, U+1f49f-1f4a0, U+1f4ac-1f4ad, U+1f4b1-1f4b2, U+1f4b9, U+1f4db, U+1f4f2-1f4f6, U+1f500-1f507, U+1f515, U+1f518-1f524, U+1f52f-1f53d, U+1f549, U+1f54e, U+1f5a4, U+1f5e8, U+1f5ef, U+1f6ab, U+1f6ad-1f6b1, U+1f6b3, U+1f6b7-1f6bc, U+1f6be, U+1f6c2-1f6c5, U+1f6d0-1f6d1, U+1f6d7, U+1f6dc, U+1f7e0-1f7eb, U+1f7f0, U+1f90d-1f90e, U+1f9d1-1f9d2, U+1f9e1, U+1fa75-1fa77, U+1faaf;}
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-3.woff2) format('woff2');unicode-range:U+200d, U+231a-231b, U+2328, U+23f0-23f3, U+2602, U+260e, U+2692, U+2694, U+2696-2697, U+2699, U+26b0-26b1, U+26cf, U+26d1, U+26d3, U+2702, U+2709, U+270f, U+2712, U+fe0f, U+1f302, U+1f321, U+1f392-1f393, U+1f3a9, U+1f3bd, U+1f3ee, U+1f3f7, U+1f3fa, U+1f451-1f462, U+1f484, U+1f489-1f48a, U+1f48c-1f48e, U+1f4a1, U+1f4a3, U+1f4a5, U+1f4b0, U+1f4b3-1f4b8, U+1f4bb-1f4da, U+1f4dc-1f4f1, U+1f4ff, U+1f508-1f514, U+1f516-1f517, U+1f526-1f529, U+1f52c-1f52e, U+1f550-1f567, U+1f56f-1f570, U+1f576, U+1f587, U+1f58a-1f58d, U+1f5a5, U+1f5a8, U+1f5b1-1f5b2, U+1f5c2-1f5c4, U+1f5d1-1f5d3, U+1f5dc-1f5de, U+1f5e1, U+1f5f3, U+1f6aa, U+1f6ac, U+1f6bd, U+1f6bf, U+1f6c1, U+1f6cb, U+1f6cd-1f6cf, U+1f6d2, U+1f6e0-1f6e1, U+1f6f0, U+1f97b-1f97f, U+1f9af, U+1f9ba, U+1f9e2-1f9e6, U+1f9ea-1f9ec, U+1f9ee-1f9f4, U+1f9f7-1f9ff, U+1fa71-1fa74, U+1fa79-1fa7b, U+1fa86, U+1fa8e-1fa8f, U+1fa91-1fa93, U+1fa96, U+1fa99-1faa0, U+1faa2-1faa7, U+1faaa-1faae;}
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-4.woff2) format('woff2');unicode-range:U+265f, U+26bd-26be, U+26f3, U+26f8, U+fe0f, U+1f004, U+1f0cf, U+1f380-1f384, U+1f386-1f38b, U+1f38d-1f391, U+1f396-1f397, U+1f399-1f39b, U+1f39e-1f39f, U+1f3a3-1f3a5, U+1f3a7-1f3a9, U+1f3ab-1f3b4, U+1f3b7-1f3bb, U+1f3bd-1f3c0, U+1f3c5-1f3c6, U+1f3c8-1f3c9, U+1f3cf-1f3d3, U+1f3f8-1f3f9, U+1f47e, U+1f4e2, U+1f4f7-1f4fd, U+1f52b, U+1f579, U+1f58c-1f58d, U+1f5bc, U+1f6f7, U+1f6f9, U+1f6fc, U+1f93f, U+1f941, U+1f945, U+1f947-1f94f, U+1f9e7-1f9e9, U+1f9f5-1f9f6, U+1fa70-1fa71, U+1fa80-1fa81, U+1fa83-1fa85, U+1fa87-1fa8a, U+1fa94-1fa95, U+1fa97-1fa98, U+1faa1, U+1faa9, U+1fadf;}
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-5.woff2) format('woff2');unicode-range:U+2693, U+26e9-26ea, U+26f1-26f2, U+26f4-26f5, U+26fa, U+26fd, U+2708, U+fe0f, U+1f301, U+1f303, U+1f306-1f307, U+1f309, U+1f310, U+1f3a0-1f3a2, U+1f3aa, U+1f3cd-1f3ce, U+1f3d5, U+1f3d7-1f3db, U+1f3df-1f3e6, U+1f3e8-1f3ed, U+1f3ef-1f3f0, U+1f488, U+1f492, U+1f4ba, U+1f54b-1f54d, U+1f5fa-1f5ff, U+1f680-1f6a2, U+1f6a4-1f6a8, U+1f6b2, U+1f6d1, U+1f6d5-1f6d6, U+1f6dd-1f6df, U+1f6e2-1f6e5, U+1f6e9, U+1f6eb-1f6ec, U+1f6f3-1f6f6, U+1f6f8, U+1f6fa-1f6fb, U+1f9bc-1f9bd, U+1f9ed, U+1f9f3, U+1fa7c;}
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-6.woff2) format('woff2');unicode-range:U+200d, U+2615, U+fe0f, U+1f32d-1f330, U+1f336, U+1f33d, U+1f344-1f37f, U+1f382, U+1f52a, U+1f7e9, U+1f7eb, U+1f942-1f944, U+1f950-1f96f, U+1f99e, U+1f9aa, U+1f9c0-1f9cb, U+1fad0-1fadc;}
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-7.woff2) format('woff2');unicode-range:U+200d, U+2600-2601, U+2603-2604, U+2614, U+2618, U+26a1, U+26c4-26c5, U+26c8, U+26f0, U+2728, U+2744, U+2b1b, U+2b50, U+fe0f, U+1f300, U+1f304-1f305, U+1f308, U+1f30a-1f30f, U+1f311-1f321, U+1f324-1f32c, U+1f331-1f335, U+1f337-1f33c, U+1f33e-1f344, U+1f3d4, U+1f3d6, U+1f3dc-1f3de, U+1f3f5, U+1f400-1f43f, U+1f490, U+1f4a7, U+1f4ae, U+1f525, U+1f54a, U+1f573, U+1f577-1f578, U+1f648-1f64a, U+1f6d8, U+1f940, U+1f980-1f9ae, U+1f9ba, U+1fa90, U+1faa8, U+1fab0-1fabf, U+1facd-1facf, U+1fae7;}
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-8.woff2) format('woff2');unicode-range:U+200d, U+2640, U+2642, U+2695-2696, U+26f7, U+26f9, U+2708, U+2764, U+27a1, U+fe0f, U+1f33e, U+1f373, U+1f37c, U+1f384-1f385, U+1f393, U+1f3a4, U+1f3a8, U+1f3c2-1f3c4, U+1f3c7, U+1f3ca-1f3cc, U+1f3eb, U+1f3ed, U+1f3fb-1f3ff, U+1f430, U+1f466-1f469, U+1f46b-1f478, U+1f47c, U+1f481-1f483, U+1f486-1f487, U+1f48b, U+1f48f, U+1f491, U+1f4bb-1f4bc, U+1f527, U+1f52c, U+1f574-1f575, U+1f57a, U+1f645-1f647, U+1f64b, U+1f64d-1f64e, U+1f680, U+1f692, U+1f6a3, U+1f6b4-1f6b6, U+1f6c0, U+1f6cc, U+1f91d, U+1f926, U+1f930-1f931, U+1f934-1f93a, U+1f93c-1f93e, U+1f977, U+1f9af-1f9b3, U+1f9b8-1f9b9, U+1f9bc-1f9bd, U+1f9cc-1f9cf, U+1f9d1-1f9df, U+1fa70, U+1fa82, U+1fac3-1fac5, U+1fac8, U+1faef;}
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-9.woff2) format('woff2');unicode-range:U+200d, U+2194-2195, U+2603, U+261d, U+2620, U+2639-263a, U+2665, U+26a1, U+26c4, U+270a-270d, U+2728, U+2763-2764, U+2b50, U+fe0f, U+1f31a-1f31f, U+1f32b, U+1f389-1f38a, U+1f3fb-1f3ff, U+1f440-1f450, U+1f463-1f465, U+1f479-1f47b, U+1f47d-1f480, U+1f485, U+1f48b-1f48c, U+1f493-1f49f, U+1f4a2, U+1f4a4-1f4a6, U+1f4a8-1f4ab, U+1f4af, U+1f525, U+1f573, U+1f590, U+1f595-1f596, U+1f5a4, U+1f5e3, U+1f600-1f644, U+1f648-1f64a, U+1f64c, U+1f64f, U+1f90c-1f925, U+1f927-1f92f, U+1f932-1f933, U+1f970-1f976, U+1f978-1f97a, U+1f9a0, U+1f9b4-1f9b7, U+1f9bb, U+1f9be-1f9bf, U+1f9d0, U+1f9e0-1f9e1, U+1fa75-1fa79, U+1fac0-1fac2, U+1fac6, U+1fae0-1fae6, U+1fae8-1faea, U+1faef-1fafa;}
+@font-face{font-family:'Noto Color Emoji';font-weight:400;font-display:swap;src:url(../fonts/emoji/ne-10.woff2) format('woff2');unicode-range:U+1f6d9, U+1fa8b-1fa8d, U+1facc, U+1fadd, U+1faeb;}
+@font-face{font-family:'Amiri';font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/amiri-400.woff2) format('woff2')}
+@font-face{font-family:'Amiri';font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/amiri-700.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-weight:400 700;font-style:normal;font-display:swap;src:url(../fonts/lora.woff2) format('woff2')}
+:root{--font-display:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;--font-body:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif}
+html body,html body *{font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif !important}
+html body{font-weight:500}
+</style>
+<style>
+  .crow{border:1px solid var(--line);border-radius:9px;padding:10px 10px 2px;margin-bottom:10px;background:var(--panel-2)}
+  .crow .cn{font-size:12px;font-weight:700;color:var(--amber-strong);margin-bottom:6px}
+  .hint-box{font-size:12px;color:var(--ink-dim);line-height:1.7;margin-top:8px}
+  .steps-title{font-weight:700;font-size:13px;margin-bottom:8px}
+  .sumline{background:var(--panel-3);border:1px solid var(--line-strong);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.9;word-break:break-word}
+  .note{font-size:12px;color:var(--ink-dim);line-height:1.7;margin-top:10px}
+  td:first-child{text-align:right}
+</style>
+<link rel="stylesheet" href="../css/calc-full.css">
+<link rel="stylesheet" href="../css/print.css" media="print">
+</head>
+<body>
+<div class="wrap">
+
+  <a href="../calculators.html" class="back-link">← كل الحاسبات</a>
+
+  <header>
+    <div class="eyebrow"><span class="dot"></span>ELECTRICAL · SELECTIVITY</div>
+    <h1>التنسيق الانتقائي بين القواطع</h1>
+    <p class="sub">فحص انتقائية القاطع الرئيسي والفرعي من نسبة التيارات وضبط الفصل اللحظي وتيار القصر عند القاطع الفرعي</p>
+  </header>
+
+  <div class="card">
+    <div class="card-head">المدخلات<span class="tag">INPUT</span></div>
+    <div class="card-body">
+      <div class="row2">
+        <div class="field">
+          <label>تيار القاطع الرئيسي (A) <span class="hint">— التيار المقنن للقاطع الأعلى</span></label>
+          <input type="number" id="im" step="any" inputmode="decimal" placeholder="مثال: 250">
+        </div>
+        <div class="field">
+          <label>تيار القاطع الفرعي (A) <span class="hint">— التيار المقنن للقاطع الأقل</span></label>
+          <input type="number" id="ib" step="any" inputmode="decimal" placeholder="مثال: 100">
+        </div>
+      </div>
+      <div class="field">
+        <label>أقل نسبة مسموحة بين القاطعين <span class="hint">— القاعدة الشائعة 1.6 لقاطع MCCB / MCB، وبترتفع لو الشركة بتطلب أكتر</span></label>
+        <input type="number" id="rn" step="any" inputmode="decimal" placeholder="مثال: 1.6">
+      </div>
+      <div class="field">
+        <label>تيار القصر المتوقع عند القاطع الفرعي (kA) <span class="hint">— قيمة العطل عند طرف القاطع الفرعي من حسابات القصر</span></label>
+        <input type="number" id="isc" step="any" inputmode="decimal" placeholder="مثال: 6">
+      </div>
+      <div class="field">
+        <label>ضبط الفصل اللحظي للقاطع الرئيسي (kA) <span class="hint">— من جدول ضبط القاطع، الشائع 8 إلى 12 ضعف التيار المقنن</span></label>
+        <input type="number" id="ii" step="any" inputmode="decimal" placeholder="مثال: 10">
+      </div>
+      <div class="field">
+        <label>معامل الأمان لضبط الفصل اللحظي <span class="hint">— الشائع 1.5، وبيزيد حسب جدول انتقائية الشركة</span></label>
+        <input type="number" id="mm" step="any" inputmode="decimal" placeholder="مثال: 1.5">
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="resCard">
+    <div class="card-head">النتيجة<span class="tag">RESULT</span></div>
+    <div class="hero" style="flex-wrap:wrap"><div class="stat accent"><div class="k">الحالة</div><div class="v" id="rOk">—</div></div><div class="stat"><div class="k">نسبة التيارات</div><div class="v" id="rR">—</div></div><div class="stat"><div class="k">هامش الانتقائية</div><div class="v" id="rK">—</div></div><div class="stat"><div class="k">ضبط الفصل المطلوب (kA)</div><div class="v" id="rI">—</div></div></div>
+    <div class="status-bar ok" id="status"><span class="ico" style="display:inline-flex"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span id="statusTxt"></span></div>
+    <div class="card-body">
+      <div class="table-scroll"><table><thead><tr><th>البند</th><th>الحساب</th><th>القيمة</th></tr></thead><tbody id="steps"></tbody></table></div>
+    </div>
+  </div>
+
+  <div class="card" id="explain">
+    <div class="card-head">شرح الأداة<span class="tag">GUIDE</span></div>
+    <div class="card-body" style="font-size:14px"><p style="margin:0 0 12px;line-height:1.95">الانتقائية معناها إن العطل في الفرع يفصل القاطع الفرعي لوحده والرئيسي مايفصلش معاه. الأداة بتفحص حاجتين: نسبة التيار المقنن بين القاطعين، وإن ضبط الفصل اللحظي للقاطع الرئيسي أعلى من تيار القصر اللي بيشوفه عند القاطع الفرعي بمعامل أمان.</p><p style="margin:0;line-height:1.95">النسبة والضبط والمعامل كلهم من إدخالك من كتالوج القاطع أو جدول انتقائية الشركة. الأداة مش بتعرف منحنى الفصل الزمني ومش بديل عن جدول الانتقائية المعتمد من المصنّع.</p></div>
+  </div>
+
+  <footer>
+    المصدر: قواعد الانتقائية الشائعة في كتالوجات القواطع — نسبة تيار لا تقل عن 1.6 بين القاطع الأعلى والأقل، وضبط الفصل اللحظي للقاطع الأعلى أعلى من تيار القصر عند القاطع الأقل بمعامل أمان. النسبة والمعامل والضبط من إدخالك.
+    المعادلات: نسبة التيارات = تيار الرئيسي ÷ تيار الفرعي ، ضبط الفصل المطلوب = معامل الأمان × تيار القصر عند الفرعي ، هامش الانتقائية = ضبط الفصل الفعلي ÷ تيار القصر عند الفرعي.
+    الحدود: الفحص ده تقريبي على أساس التيار المقنن وضبط الفصل اللحظي، ومش داخل فيه منحنى الفصل الزمني ولا الطاقة المحدودة ولا انتقائية الأرضي. الانتقائية الكاملة بتتأكد من جدول انتقائية المصنّع لنفس الموديلين، والفحص هنا للاسترشاد السريع قبل الرجوع للجدول.
+    <div class="credit">
+      © 2026 <strong>هلال شليل</strong> </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id)};
+  function f(x,d){var m=Math.pow(10,d==null?2:d);return (Math.round(x*m)/m).toString()}
+  function bd(x){return /[\u0600-\u06FF]/.test(x)?'auto':'ltr'}
+  function iso(x){return String(x).split(/([\u0600-\u06FF][\u0600-\u06FF\s،؛؟]*)/).map(function(seg,i){if(i%2===1)return seg;if(!/\d/.test(seg))return seg;var m=seg.match(/^(\s*)([\s\S]*?)(\s*)$/);return m[1]+'<bdi dir="ltr">'+m[2]+'</bdi>'+m[3]}).join('')}
+  function dirn(x){var m=String(x).match(/[A-Za-z\u0600-\u06FF]/);return m&&/[\u0600-\u06FF]/.test(m[0])?'rtl':'ltr'}
+  function addStep2(name,ar,form,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="auto"><span class="f1" dir="rtl">'+iso(ar)+'</span><span class="f3" dir="'+dirn(form)+'">'+iso(form)+'</span></td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
+  function icon(ok){var ic=$('status').querySelector('.ico');if(ic)ic.style.opacity=ok?'1':'.35'}
+  function reset(msg){['rOk','rR','rK','rI'].forEach(function(k){$(k).textContent='—'});$('status').className='status-bar bad';icon(false);$('statusTxt').textContent=msg}
+  function calc(){
+    $('steps').innerHTML='';
+    var im=+$('im').value,ib=+$('ib').value,rn=+$('rn').value,isc=+$('isc').value,ii=+$('ii').value,mm=+$('mm').value;
+    if(!(im>0&&ib>0&&rn>0&&isc>0&&ii>0&&mm>0)){reset('دخّل تيار القاطعين والنسبة والحد الأدنى وتيار القصر وضبط الفصل والمعامل، وكلهم لازم أكبر من صفر.');return}
+    if(im<=ib){reset('تيار القاطع الرئيسي لازم يكون أكبر من تيار القاطع الفرعي.');return}
+    var r=im/ib;
+    addStep2('نسبة التيارات','نسبة التيار = تيار الرئيسي ÷ تيار الفرعي','ratio = '+f(im,1)+' ÷ '+f(ib,1)+' = '+f(r,2),f(r,2));
+    var okR=r>=rn-1e-9;
+    addStep2('فحص نسبة التيار','النسبة أكبر من أو تساوي الحد الأدنى','ratio = '+f(r,2)+' ≥ '+f(rn,2),okR?'ناجح':'فاشل');
+    var need=mm*isc;
+    addStep2('ضبط الفصل المطلوب','المطلوب = معامل الأمان × تيار القصر عند الفرعي','Ireq = '+f(mm,2)+' × '+f(isc,2)+' = '+f(need,2),f(need,2)+' kA');
+    var k=ii/isc;
+    addStep2('هامش الانتقائية','الهامش = ضبط الفصل الفعلي ÷ تيار القصر','k = '+f(ii,2)+' ÷ '+f(isc,2)+' = '+f(k,2),f(k,2));
+    var okK=ii>=need-1e-9;
+    addStep2('فحص هامش الانتقائية','الهامش الفعلي أكبر من أو يساوي معامل الأمان','k = '+f(k,2)+' ≥ '+f(mm,2),okK?'ناجح':'فاشل');
+    var ok=okR&&okK;
+    addStep2('نتيجة التنسيق','التنسيق ناجح لو الفحصين ناجحين','ratio ok AND k ok',ok?'ناجح':'فاشل');
+    $('rR').textContent=f(r,2);$('rK').textContent=f(k,2);$('rI').textContent=f(need,2);$('rOk').textContent=ok?'ناجح':'فاشل';
+    var base='التنسيق بين '+f(im,0)+'A و'+f(ib,0)+'A: نسبة التيارات '+f(r,2)+' وهامش الانتقائية '+f(k,2)+'.';
+    if(ok){$('status').className='status-bar ok';icon(true);$('statusTxt').textContent=base+' مطابق للفحص السريع.'}
+    else{var bad=[];if(!okR)bad.push('نسبة التيار '+f(r,2)+' أقل من الحد '+f(rn,2)+'، يعني القاطعين قريبين من بعض');if(!okK)bad.push('ضبط الفصل اللحظي '+f(ii,2)+' kA أقل من المطلوب '+f(need,2)+' kA، فالرئيسي ممكن يفصل مع الفرعي');$('status').className='status-bar bad';icon(false);$('statusTxt').textContent=base+' مش مطابق: '+bad.join('، ')+'. راجع جدول انتقائية المصنّع.'}
+  }
+  ['im','ib','rn','isc','ii','mm'].forEach(function(id){$(id).addEventListener('input',calc)});
+  calc();
+})();
+</script>
+</body>
+</html>

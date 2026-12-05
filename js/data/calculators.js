@@ -225,6 +225,15 @@ const CALCULATORS = [
         externalUrl: "calculators/water-heater-capacity.html"
     },
     {
+        id: "breaker-selectivity",
+        name: "التنسيق الانتقائي بين القواطع",
+        nameEn: "Breaker Selectivity Check",
+        category: "mep",
+        icon: "plug",
+        desc: "فحص انتقائية القاطع الرئيسي والفرعي من نسبة التيارات وضبط الفصل اللحظي وتيار القصر عند القاطع الفرعي.",
+        externalUrl: "calculators/breaker-selectivity.html"
+    },
+    {
         id: "fire-alarm-detector-spacing",
         name: "تغطية كواشف إنذار الحريق",
         nameEn: "Fire Alarm Detector Spacing",
@@ -2278,6 +2287,7 @@ const CALC_IMAGES = {
     "water-heater-capacity": "assets/covers/v2/water-demand.webp",
     "septic-tank-sizing": "assets/covers/v2/water-demand.webp",
     "fire-alarm-detector-spacing": "assets/covers/v2/fire-alarm.webp",
+    "breaker-selectivity": "assets/covers/v2/panel-schedule.webp",
     "water-demand": "assets/covers/v2/water-demand.webp",
     "short-circuit": "assets/covers/v2/panel-schedule.webp",
     "transformer-sizing": "assets/covers/v2/transformer-sizing.webp",
