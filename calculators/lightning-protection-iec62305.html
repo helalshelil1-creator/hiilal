@@ -160,6 +160,7 @@
   footer .credit{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);}
   footer .credit strong{color:var(--amber-strong);}
   footer .credit a{color:var(--amber);text-decoration:none;font-weight:700;font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;}
+.f2{display:block;direction:ltr;unicode-bidi:isolate;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.93em;margin-top:5px;color:var(--muted,#6b7280)}
 </style>
 <link rel="stylesheet" href="../css/motion.css">
 <script src="../js/calc-actions.js" defer></script>
@@ -270,6 +271,7 @@ html body{font-weight:500}
   var TBL={};
 function bd(x){return /[\u0600-\u06FF]/.test(x)?'auto':'ltr'}
 function iso(x){return String(x).split(/([\u0600-\u06FF][\u0600-\u06FF\s،؛؟]*)/).map(function(seg,i){if(i%2===1)return seg;if(!/\d/.test(seg))return seg;var m=seg.match(/^(\s*)([\s\S]*?)(\s*)$/);return m[1]+'<bdi dir="ltr">'+m[2]+'</bdi>'+m[3]}).join('')}
+function addStep2(name,ar,f,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="auto">'+iso(ar)+(f?'<span class="f2" dir="ltr">'+iso(f)+'</span>':'')+'</td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
 function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+iso(calc)+'</td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
   var CL=[["I", 98, 5, 10], ["II", 95, 10, 10], ["III", 90, 15, 15], ["IV", 80, 20, 20]],MT=[["\u0646\u062d\u0627\u0633 \u0623\u0648 \u0646\u062d\u0627\u0633 \u0645\u0642\u0644\u0641\u0646 (\u0634\u0631\u064a\u0637 \u0623\u0648 \u0645\u0635\u0645\u062a \u0623\u0648 \u0645\u062c\u062f\u0648\u0644)", 50], ["\u0623\u0644\u0648\u0645\u0646\u064a\u0648\u0645 \u0634\u0631\u064a\u0637", 70], ["\u0623\u0644\u0648\u0645\u0646\u064a\u0648\u0645 \u0645\u0635\u0645\u062a", 50], ["\u0623\u0644\u0648\u0645\u0646\u064a\u0648\u0645 \u0645\u062c\u062f\u0648\u0644", 50], ["\u0635\u0644\u0628 \u0645\u062c\u0644\u0641\u0646", 50], ["\u0633\u062a\u0627\u0646\u0644\u0633 \u0633\u062a\u064a\u0644 (50 \u0623\u0648 70 \u0623\u0648 176 \u062d\u0633\u0628 \u0627\u0644\u062a\u0634\u0643\u064a\u0644\u060c \u0627\u0644\u062a\u0648\u0632\u064a\u0639 \u063a\u064a\u0631 \u0645\u062d\u062f\u062f)", null]],ER=[["\u062a\u064a\u0627\u0631 \u062e\u0641\u064a\u0641", 0.5, 1], ["\u062c\u0647\u062f \u0645\u0646\u062e\u0641\u0636", 5, 5], ["\u062c\u0647\u062f \u0645\u062a\u0648\u0633\u0637", 2.5, 2.5], ["\u062c\u0647\u062f \u0639\u0627\u0644\u064a", 0.5, 0.5], ["\u062d\u0645\u0627\u064a\u0629 \u0645\u0646 \u0627\u0644\u0635\u0648\u0627\u0639\u0642", 10, 10]],ANG={"1": [2.75, 70, 3.27, 73, 4.01, 76, 4.7, 78], "2": [5.49, 70, 6.54, 73, 8.02, 76, 9.41, 78], "3": [7.07, 67, 8.71, 71, 10.46, 74, 12.99, 77], "4": [7.52, 62, 9.42, 67, 12.31, 72, 13.95, 74], "5": [8.32, 59, 10.25, 64, 14.52, 71, 16.35, 73], "6": [8.57, 55, 10.82, 61, 14.14, 67, 17.43, 71], "7": [9.29, 53, 11.65, 59, 15.72, 66, 18.24, 69], "8": [9.53, 50, 12.32, 57, 16.4, 64, 18.85, 67], "9": [9.65, 47, 12.85, 55, 16.93, 62, 20.21, 66], "10": [10.0, 45, 13.27, 53, 17.32, 60, 20.5, 64], "11": [9.9, 42, 14.08, 52, 19.05, 60, 19.84, 61], "12": [10.07, 40, 14.3, 50, 19.2, 58, 20.78, 60], "13": [10.16, 38, 14.44, 48, 19.27, 56, 21.64, 59], "14": [9.8, 35, 14.5, 46, 19.27, 54, 22.4, 58], "15": [9.74, 33, 15.0, 45, 19.91, 53, 23.1, 57], "16": [9.61, 31, 14.92, 43, 20.48, 52, 22.85, 55], "17": [9.04, 28, 15.31, 42, 20.99, 51, 23.4, 54], "18": [8.78, 26, 15.65, 41, 21.45, 50, 23.89, 53], "19": [8.86, 25, 15.94, 40, 21.86, 49, 25.21, 53], "20": [7.68, 21, 15.07, 37, 21.45, 47, 25.6, 52]};
   function calc(){
@@ -284,7 +286,7 @@ function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML
     addStep('المستوى المناسب','أكبر من 98% → I + إجراءات إضافية، 95% إلى 98% → I، 90% إلى 95% → II، 80% إلى 90% → III، وإلا IV (كفاءة المستويات: I 98%، II 95%، III 90%، IV 80%)',cls);
     addStep('شبكة الالتقاط (mesh) لـ LPL '+lp,'جدول المحاضرة',c[2]+' × '+c[2]+' م');
     addStep('المسافة بين النازلات','LPL '+lp,c[3]+' م');
-    addStep('زاوية حماية القضيب','جدول المحاضرة 15 عند h = '+hi+' م وLPL '+lp,an+'°');
+    addStep2('زاوية حماية القضيب','زاوية الحماية من جدول المحاضرة 15 عند ارتفاع القضيب والمستوى','h = '+hi+' , LPL '+lp,an+'°');
     addStep('نصف قطر الحماية','المسافة من الجدول (= h × tan الزاوية)',f1(dist)+' م');
     addStep('أقل مقطع للموصل',m[0],m[1]?m[1]+' مم²':'50 أو 70 أو 176 مم²');
     addStep('الأرضي الموصى به',er[0],er[1]===er[2]?er[1]+' Ω':er[1]+' إلى '+er[2]+' Ω');
