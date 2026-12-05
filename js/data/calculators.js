@@ -1312,6 +1312,130 @@ const CALCULATORS = [
         }
     }
     ,{
+        id: "fan-power",
+        name: "قدرة المروحة",
+        nameEn: "Fan Power",
+        category: "mep",
+        icon: "wind",
+        desc: "قدرة المروحة من التصرف وفرق الضغط وكفاءة المروحة، والقدرة الكهربائية بعد كفاءة الموتور والنقل.",
+        inputs: [
+            { id: "q", label: "تصرف الهواء", unit: "m³/s", type: "number", required: true, min: 0.001 },
+            { id: "dp", label: "فرق الضغط الكلي", unit: "Pa", type: "number", required: true, min: 1 },
+            { id: "eff", label: "كفاءة المروحة (من كتالوج المروحة)", unit: "", type: "number", required: true, min: 0.1, max: 1, step: 0.01 },
+            { id: "meff", label: "كفاءة الموتور والنقل", unit: "", type: "number", required: true, min: 0.1, max: 1, step: 0.01 }
+        ],
+        calculate(v) {
+            const Q = Number(v.q), dp = Number(v.dp), e = Number(v.eff), me = Number(v.meff);
+            if (!(Q > 0 && dp > 0 && e > 0 && e <= 1 && me > 0 && me <= 1)) return { error: "تحقق من القيم" };
+            const pair = Q * dp;
+            const shaft = pair / e;
+            const elec = shaft / me;
+            return {
+                results: [
+                    { label: "قدرة الهواء", value: pair.toFixed(0), unit: "W" },
+                    { label: "قدرة عمود المروحة", value: (shaft / 1000).toFixed(3), unit: "kW" },
+                    { label: "القدرة الكهربائية", value: (elec / 1000).toFixed(3), unit: "kW" }
+                ],
+                formula: "P = Q · Δp / η",
+                steps: [
+                    `P_air = ${Q} × ${dp} = ${pair.toFixed(0)} W`,
+                    `P_shaft = ${pair.toFixed(0)} / ${e} = ${(shaft / 1000).toFixed(3)} kW`,
+                    `P_elec = ${(shaft / 1000).toFixed(3)} / ${me} = ${(elec / 1000).toFixed(3)} kW`
+                ],
+                notes: [
+                    "فرق الضغط هنا الضغط الكلي للمروحة (ساكن + ديناميكي) من كتالوج المروحة، مش الضغط الساكن بس.",
+                    "الكفاءة بتتغير مع نقطة التشغيل، فخدها من منحنى المروحة عند التصرف الفعلي مش قيمة ثابتة."
+                ],
+                references: ["P = Q·Δp / η"]
+            };
+        }
+    }
+    ,{
+        id: "cable-short-circuit-withstand",
+        name: "تحمّل الكابل لتيار القصر",
+        nameEn: "Cable Short-Circuit Withstand",
+        category: "mep",
+        icon: "zap",
+        desc: "أقل مقطع كابل يستحمل تيار قصر لمدة معينة، أو أقصى تيار قصر لمقطع موجود، بمعامل k اللي بتديه من المواصفة.",
+        inputs: [
+            { id: "mode", label: "المطلوب", type: "select", options: [{ value: "s", label: "المقطع اللازم من التيار والمدة" }, { value: "i", label: "أقصى تيار قصر لمقطع موجود" }] },
+            { id: "val", label: "تيار القصر (A) أو مقطع الكابل (mm²) حسب المطلوب", unit: "", type: "number", required: true, min: 0.001 },
+            { id: "t", label: "مدة القصر", unit: "s", type: "number", required: true, min: 0.001 },
+            { id: "k", label: "معامل k للموصل (من جدول المواصفة)", unit: "A·√s/mm²", type: "number", required: true, min: 1 }
+        ],
+        calculate(v) {
+            const x = Number(v.val), t = Number(v.t), k = Number(v.k);
+            if (!(x > 0 && t > 0 && k > 0)) return { error: "تحقق من القيم" };
+            const notes = [
+                "الطريقة الأدياباتي بتفترض إن كل الحرارة تفضل في الموصل من غير تبريد خلال مدة القصر، ومدة القصر لازم تكون قصيرة (في حدود زمن فصل الحماية).",
+                "معامل k بيعتمد على مادة الموصل ونوع العزل ودرجة الحرارة الابتدائية والنهائية، وخده من جدول المواصفة اللي شغال عليها. الحاسبة مش بتديه."
+            ];
+            if (v.mode === "i") {
+                const imax = x * k / Math.sqrt(t);
+                return {
+                    results: [
+                        { label: "أقصى تيار قصر مسموح", value: imax.toFixed(0), unit: "A" },
+                        { label: "أقصى تيار قصر مسموح", value: (imax / 1000).toFixed(2), unit: "kA" }
+                    ],
+                    formula: "I = S · k / √t",
+                    steps: [`I = ${x} × ${k} / √${t} = ${imax.toFixed(0)} A`],
+                    notes,
+                    references: ["S = √(I²·t) / k"]
+                };
+            }
+            const s = x * Math.sqrt(t) / k;
+            return {
+                results: [{ label: "أقل مقطع مطلوب", value: s.toFixed(1), unit: "mm²" }],
+                formula: "S = I · √t / k",
+                steps: [`S = ${x} × √${t} / ${k} = ${s.toFixed(1)} mm²`],
+                notes,
+                references: ["S = √(I²·t) / k"]
+            };
+        }
+    }
+    ,{
+        id: "heat-exchanger-lmtd",
+        name: "فرق الحرارة اللوغاريتمي ومساحة المبادل",
+        nameEn: "LMTD and Heat Exchanger Area",
+        category: "mep",
+        icon: "thermometer",
+        desc: "فرق الحرارة اللوغاريتمي من درجات حرارة الطرفين في التدفق المعاكس، والمساحة اللازمة لحمل معين ومعامل انتقال حرارة U.",
+        inputs: [
+            { id: "thi", label: "دخول السائل الساخن", unit: "°C", type: "number", required: true },
+            { id: "tho", label: "خروج السائل الساخن", unit: "°C", type: "number", required: true },
+            { id: "tci", label: "دخول السائل البارد", unit: "°C", type: "number", required: true },
+            { id: "tco", label: "خروج السائل البارد", unit: "°C", type: "number", required: true },
+            { id: "q", label: "الحمل الحراري", unit: "kW", type: "number", required: true, min: 0.001 },
+            { id: "u", label: "معامل انتقال الحرارة الكلي U", unit: "W/m²·K", type: "number", required: true, min: 1 }
+        ],
+        calculate(v) {
+            const thi = Number(v.thi), tho = Number(v.tho), tci = Number(v.tci), tco = Number(v.tco), q = Number(v.q), u = Number(v.u);
+            if (![thi, tho, tci, tco, q, u].every(n => isFinite(n)) || q <= 0 || u <= 0) return { error: "تحقق من القيم" };
+            const d1 = thi - tco, d2 = tho - tci;
+            if (!(d1 > 0 && d2 > 0)) return { error: "درجات الحرارة مش متسقة مع التدفق المعاكس" };
+            const lmtd = Math.abs(d1 - d2) < 1e-9 ? d1 : (d1 - d2) / Math.log(d1 / d2);
+            const area = q * 1000 / (u * lmtd);
+            return {
+                results: [
+                    { label: "فرق الحرارة اللوغاريتمي", value: lmtd.toFixed(2), unit: "K" },
+                    { label: "المساحة اللازمة", value: area.toFixed(2), unit: "m²" }
+                ],
+                formula: "LMTD = (ΔT1 − ΔT2) / ln(ΔT1/ΔT2)",
+                steps: [
+                    `ΔT1 = ${thi} − ${tco} = ${d1} K`,
+                    `ΔT2 = ${tho} − ${tci} = ${d2} K`,
+                    `LMTD = (${d1} − ${d2}) / ln(${d1}/${d2}) = ${lmtd.toFixed(2)} K`,
+                    `A = ${q} × 1000 / (${u} × ${lmtd.toFixed(2)}) = ${area.toFixed(2)} m²`
+                ],
+                notes: [
+                    "الحساب على تدفق معاكس (Counterflow). التدفق المتوازي بيدي فرق حرارة أقل لنفس درجات الحرارة.",
+                    "لو المبادل مش تدفق معاكس تماماً، النتيجة بتتضرب في معامل تصحيح F من جداول المواصفة، والحاسبة مش بتحسبه."
+                ],
+                references: ["Q = U·A·LMTD"]
+            };
+        }
+    }
+    ,{
         id: "chilled-water-flow",
         name: "تصرف المياه المثلجة من حمل التبريد",
         nameEn: "Chilled Water Flow from Cooling Load",
