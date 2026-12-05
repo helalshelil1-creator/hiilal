@@ -1265,6 +1265,53 @@ const CALCULATORS = [
         }
     }
     ,{
+        id: "pipe-diameter-velocity",
+        name: "قطر الماسورة من التصرف والسرعة",
+        nameEn: "Pipe Diameter from Flow & Velocity",
+        category: "mep",
+        icon: "droplet",
+        desc: "القطر الداخلي اللازم من التصرف والسرعة اللي بتختارها، أو السرعة الفعلية في قطر داخلي بتدخله (معادلة الاستمرارية).",
+        inputs: [
+            { id: "q", label: "التصرف", unit: "L/s", type: "number", required: true, min: 0.001 },
+            { id: "v", label: "السرعة المختارة (حسب الكود أو المصمم)", unit: "m/s", type: "number", required: true, min: 0.01 },
+            { id: "di", label: "القطر الداخلي الفعلي للماسورة المختارة (اختياري)", unit: "mm", type: "number", required: false, min: 0 }
+        ],
+        calculate(v) {
+            const Q = Number(v.q) / 1000, V = Number(v.v), di = Number(v.di);
+            if (!(Q > 0 && V > 0)) return { error: "تحقق من القيم" };
+            const A = Q / V, D = Math.sqrt(4 * A / Math.PI) * 1000;
+            const res = [{ label: "المساحة اللازمة", value: (A * 1e6).toFixed(0), unit: "mm²" }, { label: "القطر الداخلي اللازم", value: D.toFixed(1), unit: "mm" }];
+            const steps = [`A = ${Q.toFixed(5)} / ${V} = ${A.toFixed(6)} m²`, `D = sqrt(4 × A / π) = ${D.toFixed(1)} mm`];
+            if (di > 0) { const va = Q / (Math.PI * Math.pow(di / 1000, 2) / 4); res.push({ label: "السرعة الفعلية في القطر المختار", value: va.toFixed(2), unit: "m/s" }); steps.push(`v = Q / A = ${va.toFixed(2)} m/s`); }
+            return { results: res, formula: "Q = v · A", steps: steps, notes: ["السرعة المناسبة بتتحدد من الكود أو المواصفة. اختار أقرب قطر داخلي تجاري من كتالوج الماسورة."], references: ["Continuity equation"] };
+        }
+    }
+    ,{
+        id: "air-sensible-heat",
+        name: "الحرارة المحسوسة لتصرف هواء",
+        nameEn: "Sensible Heat of an Airflow",
+        category: "mep",
+        icon: "thermometer",
+        desc: "الحرارة اللي بيشيلها أو بيضيفها تصرف هواء لفرق حرارة معين، أو التصرف اللازم لشيل حمل محسوس.",
+        inputs: [
+            { id: "mode", label: "المطلوب", type: "select", options: [{ value: "q", label: "الحرارة من التصرف وفرق الحرارة" }, { value: "f", label: "التصرف من الحمل وفرق الحرارة" }] },
+            { id: "val", label: "التصرف (L/s) أو الحمل المحسوس (kW) حسب المطلوب", unit: "", type: "number", required: true, min: 0.001 },
+            { id: "dt", label: "فرق الحرارة ΔT", unit: "K", type: "number", required: true, min: 0.1 },
+            { id: "rho", label: "كثافة الهواء", unit: "kg/m³", type: "number", required: true, min: 0.01 },
+            { id: "cp", label: "الحرارة النوعية للهواء", unit: "kJ/kg·K", type: "number", required: true, min: 0.01 }
+        ],
+        calculate(v) {
+            const x = Number(v.val), dT = Number(v.dt), rho = Number(v.rho), cp = Number(v.cp);
+            if (!(x > 0 && dT > 0 && rho > 0 && cp > 0)) return { error: "تحقق من القيم" };
+            if (v.mode === "f") {
+                const m = x / (cp * dT), ls = m / rho * 1000;
+                return { results: [{ label: "التصرف", value: ls.toFixed(1), unit: "L/s" }, { label: "التصرف", value: (ls * 3.6).toFixed(0), unit: "m³/h" }], formula: "V = Q / (ρ · cp · ΔT)", steps: [`m = ${x} / (${cp} × ${dT}) = ${m.toFixed(4)} kg/s`, `V = ${m.toFixed(4)} / ${rho} = ${ls.toFixed(1)} L/s`], notes: ["حرارة محسوسة فقط، من غير الحرارة الكامنة (الرطوبة)."], references: ["Q = m·cp·ΔT"] };
+            }
+            const m = rho * x / 1000, q = m * cp * dT;
+            return { results: [{ label: "الحرارة المحسوسة", value: q.toFixed(2), unit: "kW" }, { label: "الحرارة المحسوسة", value: (q * 1000).toFixed(0), unit: "W" }], formula: "Q = ρ · V · cp · ΔT", steps: [`m = ${rho} × ${x} / 1000 = ${m.toFixed(4)} kg/s`, `Q = ${m.toFixed(4)} × ${cp} × ${dT} = ${q.toFixed(2)} kW`], notes: ["حرارة محسوسة فقط، من غير الحرارة الكامنة (الرطوبة)."], references: ["Q = m·cp·ΔT"] };
+        }
+    }
+    ,{
         id: "chilled-water-flow",
         name: "تصرف المياه المثلجة من حمل التبريد",
         nameEn: "Chilled Water Flow from Cooling Load",
