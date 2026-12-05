@@ -160,6 +160,7 @@
   footer .credit{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);}
   footer .credit strong{color:var(--amber-strong);}
   footer .credit a{color:var(--amber);text-decoration:none;font-weight:700;font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;}
+.f2{display:block;direction:ltr;unicode-bidi:isolate;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.93em;margin-top:5px;color:var(--muted,#6b7280)}
 </style>
 <link rel="stylesheet" href="../css/motion.css">
 <script src="../js/calc-actions.js" defer></script>
@@ -262,6 +263,7 @@ html body{font-weight:500}
   var TBL={};
 function bd(x){return /[\u0600-\u06FF]/.test(x)?'auto':'ltr'}
 function iso(x){return String(x).split(/([\u0600-\u06FF][\u0600-\u06FF\s،؛؟]*)/).map(function(seg,i){if(i%2===1)return seg;if(!/\d/.test(seg))return seg;var m=seg.match(/^(\s*)([\s\S]*?)(\s*)$/);return m[1]+'<bdi dir="ltr">'+m[2]+'</bdi>'+m[3]}).join('')}
+function addStep2(name,ar,f,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="auto">'+iso(ar)+(f?'<span class="f2" dir="ltr">'+iso(f)+'</span>':'')+'</td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
 function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+iso(calc)+'</td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
   function calc(){
     $('steps').innerHTML='';var w=+$('w').value,h=+$('h').value,fl=+$('fl').value,isl=$('isl').value==='1';
@@ -274,10 +276,10 @@ function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML
     var lo,hi;if(fl<3000)return bad('فيض أقل من 3000 لومن خارج جدول EGY LUX المتاح.');
     if(fl<=10000){lo=6;hi=8}else if(fl<=20000){lo=8;hi=10}else if(fl<=40000){lo=10;hi=12}else{lo=12;hi=null}
     addStep('مدى المسافة من جدول EGY LUX','فيض '+fl+' لومن',hi?lo+' إلى '+hi+' م':'أكتر من '+lo+' م');
-    addStep('الحد الأقصى للمسافة','4 إلى 5 × الارتفاع',f1(4*h)+' إلى '+f1(5*h)+' م');
+    addStep2('الحد الأقصى للمسافة','الحد الأقصى للمسافة بين الأعمدة = من 4 إلى 5 أمثال ارتفاع العمود','4 × '+h+' … 5 × '+h,f1(4*h)+' إلى '+f1(5*h)+' م');
     var mx=hi?Math.min(hi,5*h):5*h,ok=lo<=mx;
-    addStep('عند التقاطع','المسافة حوالي S ÷ 2 و S ÷ 3 (قاعدة المحاضرة)',ok?f1(Math.round(lo/2*10)/10)+' إلى '+f1(Math.round(mx/2*10)/10)+' م (÷2)، '+f1(Math.round(lo/3*10)/10)+' إلى '+f1(Math.round(mx/3*10)/10)+' م (÷3)':'—');
-    addStep('الارتفاع المناسب لعرض '+w+' م','جانب واحد: H > W، متبادل: W÷1.5 ≤ H ≤ W، متقابل: H < W÷1.5',f1(Math.round(w*10)/10)+' م فأكتر (جانب)، '+f1(Math.round(w/1.5*10)/10)+' إلى '+f1(w)+' م (متبادل)، أقل من '+f1(Math.round(w/1.5*10)/10)+' م (متقابل)');
+    addStep2('عند التقاطع','عند التقاطع المسافة حوالي نص أو تلث المسافة بين الأعمدة (قاعدة المحاضرة)','S ÷ 2 , S ÷ 3',ok?f1(Math.round(lo/2*10)/10)+' إلى '+f1(Math.round(mx/2*10)/10)+' م (÷2)، '+f1(Math.round(lo/3*10)/10)+' إلى '+f1(Math.round(mx/3*10)/10)+' م (÷3)':'—');
+    addStep2('الارتفاع المناسب لعرض '+w+' م','الترتيب حسب نسبة عرض الطريق للارتفاع (قاعدة المحاضرة)','H > W ; W/1.5 ≤ H ≤ W ; H < W/1.5',f1(Math.round(w*10)/10)+' م فأكتر (جانب)، '+f1(Math.round(w/1.5*10)/10)+' إلى '+f1(w)+' م (متبادل)، أقل من '+f1(Math.round(w/1.5*10)/10)+' م (متقابل)');
     $('sA').textContent=ar;$('sB').textContent=ok?lo+' إلى '+f1(Math.round(mx*10)/10)+' م':'تعارض';$('sC').textContent=f1(4*h)+'-'+f1(5*h)+' م';$('sD').textContent=h+' م';
     $('status').className='status-bar '+(ok?'ok':'bad');$('statusTxt').textContent=ok?'الترتيب '+ar+'، والمسافة بين الأعمدة من '+lo+' لـ '+f1(Math.round(mx*10)/10)+' م.':'مدى EGY LUX ('+lo+' م فأكتر) أكبر من الحد الأقصى بالارتفاع ('+f1(5*h)+' م): غيّر الارتفاع أو الفيض.';
   }
