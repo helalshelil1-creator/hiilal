@@ -160,6 +160,7 @@
   footer .credit{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);}
   footer .credit strong{color:var(--amber-strong);}
   footer .credit a{color:var(--amber);text-decoration:none;font-weight:700;font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;}
+.f2{display:block;direction:ltr;unicode-bidi:isolate;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.93em;margin-top:5px;color:var(--muted,#6b7280)}
 </style>
 <link rel="stylesheet" href="../css/motion.css">
 <script src="../js/calc-actions.js" defer></script>
@@ -358,6 +359,7 @@ html body{font-weight:500}
   var TBL={};
 function bd(x){return /[\u0600-\u06FF]/.test(x)?'auto':'ltr'}
 function iso(x){return String(x).split(/([\u0600-\u06FF][\u0600-\u06FF\s،؛؟]*)/).map(function(seg,i){if(i%2===1)return seg;if(!/\d/.test(seg))return seg;var m=seg.match(/^(\s*)([\s\S]*?)(\s*)$/);return m[1]+'<bdi dir="ltr">'+m[2]+'</bdi>'+m[3]}).join('')}
+function addStep2(name,ar,f,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="auto">'+iso(ar)+(f?'<span class="f2" dir="ltr">'+iso(f)+'</span>':'')+'</td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
 function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+iso(calc)+'</td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
   var PFT=[[0.8,1],[0.7,0.97],[0.6,0.91],[0.5,0.89],[0.4,0.87]];
   function calc(){
@@ -366,7 +368,7 @@ function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML
     function bad(t){$('status').className='status-bar bad';$('statusTxt').textContent=t}
     function R(x){return f1(Math.round(x*10)/10)}
     if(md==='meas'){var pk=+$('pk').value,ph=$('mp').value;if(!(pk>0))return bad('دخّل ذروة أكبر من صفر.');
-      var lo=ph==='1'?1.1:1.2,hi=ph==='1'?1.2:1.25;addStep('قاعدة التقدير (Part 14)',ph==='1'?'فاز واحد: أعلى الذروة المقاسة بـ 10 إلى 20%':'3 فاز: أعلى الذروة المقاسة بـ 20 إلى 25%',R(pk*lo)+' إلى '+R(pk*hi)+' kW');
+      var lo=ph==='1'?1.1:1.2,hi=ph==='1'?1.2:1.25;addStep2('قاعدة التقدير (Part 14)',ph==='1'?'فاز واحد: أعلى الذروة المقاسة':'3 فاز: أعلى الذروة المقاسة',R(pk*lo)+' إلى '+R(pk*hi)+' kW',R(pk*lo)+' إلى '+R(pk*hi)+' kW');
       $('rA').textContent=R(pk*hi)+' kW';$('rE').textContent=R(pk)+' kW';$('rV').textContent=R(pk*hi/0.8)+' kVA';$('status').className='status-bar ok';$('statusTxt').textContent='نختار أقرب حجم قياسي من الكتالوج فوق '+R(pk*hi)+' kW (نستخدم الحد الأعلى للأمان). قاعدة تقدير مش كود.';return}
     if(md==='sum'){var x=+$('sx').value||0,y=+$('sy').value||0,z=+$('sz').value||0,a=+$('st').value;if(!(x+y+z>0))return bad('دخّل الأحمال.');
       var t=x+y+z;addStep('الحمل الكلي','X + Y + Z = '+R(x)+' + '+R(y)+' + '+R(z),R(t)+' kW');addStep('الإضافة (Part 14)',a===0.25?'تجاري 20 إلى 25%، نستخدم 25%':'سكني 10 إلى 20%، نستخدم 20%',R(t*(1+a))+' kW');
@@ -375,8 +377,8 @@ function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML
     if(!(dv>0&&pf>0&&pf<=1&&gp>0&&gp<=1&&ks>0&&d1>0&&d3>0))return bad('راجع المعاملات: التنوع وPF والطلب أكبر من صفر وPF ≤ 1.');
     var e1=c1*d1/dv,e2=c2/dv,e3=c3*d3/dv,e4=c4*k1/dv,e5=c5*k2/dv,E=e1+e2+e3+e4+e5;
     if(!(E>0))return bad('دخّل حمل واحد على الأقل.');
-    addStep('الحمل الفعال (Part 12 خطوة 6)','kW = معامل الطلب × الحمل ÷ التنوع لكل فئة: خطية '+R(e1)+' + أكبر محرك '+R(e2)+' + محركات '+R(e3)+' + UPS (×'+k1+') '+R(e4)+' + سوفت (×'+k2+') '+R(e5),R(E)+' kW');
-    addStep('kVA الفعال','kW ÷ PF الكلي = '+R(E)+' ÷ '+pf,R(E/pf)+' kVA');
+    addStep2('الحمل الفعال (Part 12 خطوة 6)','معامل الطلب × الحمل ÷ التنوع لكل فئة: خطية، أكبر محرك، محركات، UPS، سوفت ستارتر',R(e1)+' + '+R(e2)+' + '+R(e3)+' + '+R(e4)+' + '+R(e5)+' = '+R(E)+' kW',R(E)+' kW');
+    addStep2('kVA الفعال','القدرة الفعالة ÷ معامل القدرة الكلي',R(E)+' ÷ '+pf+' = '+R(E/pf)+' kVA',R(E/pf)+' kVA');
     var pre=ov>0?ov:E,sk=hp*kh,dip=null,acc=pre;
     if(sk>0&&xd>0){var rk=pre/gp;dip=100*xd/(xd+rk/sk);addStep('هبوط جهد البدء (Part 13 خطوة 7)','%dip = 100·X\'d ÷ (X\'d + kVA المولد ÷ kVA البدء) = 100×'+xd+' ÷ ('+xd+' + '+R(rk)+' ÷ '+R(sk)+')، kVA البدء = '+hp+' × '+kh,R(dip)+'% '+(dip<=mx?'(مقبول)':'(أكبر من '+mx+'%)'));
       if(dip>mx){var rr=sk*(100*xd/mx-xd);acc=rr*gp;addStep('تكبير المولد لتحقيق حد الهبوط','kVA ≥ kVA البدء × (100·X\'d ÷ الحد − X\'d) = '+R(sk)+' × ('+R(100*xd/mx)+' − '+xd+')',R(rr)+' kVA = '+R(acc)+' kW')}}
@@ -388,8 +390,8 @@ function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML
     var Kp=1/pk2;
     addStep('تخفيض الوقود والارتفاع (خطوة 9)','K = 1 ÷ (1 − نسبة × الارتفاع ÷ 1000) = 1 ÷ (1 − '+fu+' × '+al+' ÷ 1000) (طريقة الضرب مفترضة، المصدر ما حددش المعادلة)',String(Math.round(Kf*1000)/1000));
     addStep('الموقع والحرارة (خطوة 8)','معامل من منحنى المصنع (مش في المصدر)',String(ks));
-    addStep('النمو المستقبلي (خطوة 10)','1 + '+gr+'%'+(gr<10?' (أقل من 10% الموصى بها كحد أدنى)':''),String(Math.round(Kg*1000)/1000));
-    addStep('معامل القدرة (خطوة 11)','جدول Siemens 1FC6: عند PF '+pf+' عامل التخفيض '+pk2+'، نقسم عليه (نأخذ العامل عند أقرب PF أقل في الجدول للأمان)',String(Math.round(Kp*1000)/1000));
+    addStep2('النمو المستقبلي (خطوة 10)','نمو الحمل المستقبلي'+(gr<10?' (أقل من النسبة الموصى بها كحد أدنى)':''),'1 + '+gr+'% = '+String(Math.round(Kg*1000)/1000),String(Math.round(Kg*1000)/1000));
+    addStep2('معامل القدرة (خطوة 11)','جدول Siemens 1FC6: عامل التخفيض حسب معامل القدرة، ونقسم عليه (نأخذ العامل عند أقرب معامل قدرة أقل في الجدول للأمان)','÷ '+pk2+' = '+String(Math.round(Kp*1000)/1000),String(Math.round(Kp*1000)/1000));
     var A=acc*ks*Kf*Kg*Kp;
     addStep('المولد المعدّل (خطوة 12)','kW × K الموقع × K الوقود × K النمو × K القدرة = '+R(acc)+' × '+ks+' × '+Math.round(Kf*1000)/1000+' × '+Math.round(Kg*1000)/1000+' × '+Math.round(Kp*1000)/1000,R(A)+' kW');
     addStep('خطوة 13','اختار أقرب حجم قياسي فوق القيمة من كتالوج المصنع، وتأكد من اختلال الأوجه ≤ 2% وأحمال الفاز الواحد ≤ 10% من kVA المولد (3 فاز). جدول الأحجام القياسية مش في المصدر.','—');
