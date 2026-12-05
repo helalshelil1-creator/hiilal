@@ -207,6 +207,15 @@ const CALCULATORS = [
         externalUrl: "calculators/condensate-drain.html"
     },
     {
+        id: "gas-pipe-sizing",
+        name: "تحجيم مواسير الغاز الطبيعي",
+        nameEn: "Natural Gas Pipe Sizing",
+        category: "mep",
+        icon: "flame",
+        desc: "السرعة وهبوط الضغط في ماسورة الغاز، وأصغر مقاس قياسي يحقق الهبوط المسموح.",
+        externalUrl: "calculators/gas-pipe-sizing.html"
+    },
+    {
         id: "voltage-drop",
         name: "هبوط الجهد",
         nameEn: "Voltage Drop Calculator",
@@ -2238,6 +2247,7 @@ const CALC_IMAGES = {
     "fuel-tank-sizing": "assets/covers/v2/generator-sizing.webp",
     "mccb-acb-selection": "assets/covers/v2/panel-schedule.webp",
     "condensate-drain": "assets/covers/v2/cooling-load.webp",
+    "gas-pipe-sizing": "assets/covers/v2/water-demand.webp",
     "water-demand": "assets/covers/v2/water-demand.webp",
     "short-circuit": "assets/covers/v2/panel-schedule.webp",
     "transformer-sizing": "assets/covers/v2/transformer-sizing.webp",
