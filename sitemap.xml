@@ -326,6 +326,11 @@
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
+    <url>
+        <loc>https://hiilal.vercel.app/calculators/manning-storm-drain.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
 
     <url>
         <loc>https://hiilal.vercel.app/calculators/egypt-load-demand.html</loc>

@@ -54,6 +54,15 @@ const CALCULATORS = [
         externalUrl: "calculators/voltage-drop-long.html"
     },
     {
+        id: "manning-storm-drain",
+        name: "تصريف مياه الأمطار بمعادلة ماننج",
+        nameEn: "Storm Drainage (Manning)",
+        category: "design",
+        icon: "droplet",
+        desc: "سعة ماسورة أو قناة بمعامل خشونة وميل تدخلهم، ومقارنتها بالتصريف من الطريقة المنطقية.",
+        externalUrl: "calculators/manning-storm-drain.html"
+    },
+    {
         id: "voltage-drop",
         name: "هبوط الجهد",
         nameEn: "Voltage Drop Calculator",
