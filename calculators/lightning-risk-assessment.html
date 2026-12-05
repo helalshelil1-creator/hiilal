@@ -160,7 +160,7 @@
   footer .credit{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);}
   footer .credit strong{color:var(--amber-strong);}
   footer .credit a{color:var(--amber);text-decoration:none;font-weight:700;font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;}
-.f1{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;margin:0 0 5px;color:var(--muted,#6b7280);font-size:.95em;line-height:1.75}.f3{display:block;text-align:start}
+.f1{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;margin:0 0 5px;color:var(--muted,#6b7280);font-size:.95em;line-height:1.75}.f3{display:block;unicode-bidi:isolate;text-align:start}
 </style>
 <link rel="stylesheet" href="../css/motion.css">
 <script src="../js/calc-actions.js" defer></script>
@@ -284,7 +284,8 @@ html body{font-weight:500}
 function bd(x){return /[\u0600-\u06FF]/.test(x)?'auto':'ltr'}
 function iso(x){return String(x).split(/([\u0600-\u06FF][\u0600-\u06FF\s،؛؟]*)/).map(function(seg,i){if(i%2===1)return seg;if(!/\d/.test(seg))return seg;var m=seg.match(/^(\s*)([\s\S]*?)(\s*)$/);return m[1]+'<bdi dir="ltr">'+m[2]+'</bdi>'+m[3]}).join('')}
 function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+iso(calc)+'</td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
-function addStepE(name,ar,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="auto">'+(ar?'<span class="f1" dir="rtl">'+iso(ar)+'</span>':'')+'<span class="f3" dir="'+bd(calc)+'">'+iso(calc)+'</span></td>'+'<td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
+function dirn(x){var m=String(x).match(/[A-Za-z\u0600-\u06FF]/);return m&&/[\u0600-\u06FF]/.test(m[0])?'rtl':'ltr'}
+function addStepE(name,ar,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="auto">'+(ar?'<span class="f1" dir="rtl">'+iso(ar)+'</span>':'')+'<span class="f3" dir="'+dirn(calc)+'">'+iso(calc)+'</span></td>'+'<td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
   function calc(){
     $('steps').innerHTML='';var L=+$('L').value,W=+$('W').value,H=+$('H').value,ng=+$('ng').value,c1=+$('c1').value,c2=parseFloat($('c2').value),c3=+$('c3').value,c4=+$('c4').value,c5=+$('c5').value;
     ['xA','xB','xC','xD'].forEach(function(k){$(k).textContent='—'});
