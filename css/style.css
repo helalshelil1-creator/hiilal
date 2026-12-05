@@ -2245,6 +2245,12 @@ html body,html body *,html body *::before,html body *::after,html body input,htm
   .section{padding-top:24px;padding-bottom:24px}
   table{font-size:12.5px;line-height:1.6}
   th,td{padding:8px}
+  /* small labels: keep Arabic legible (>=11.5px) */
+  .tool-card-footer .tool-tag{font-size:11.5px;padding:3px 8px}
+  .section-head a{font-size:12px;min-height:40px;display:inline-flex;align-items:center}
+  .lib-link-desc{font-size:12.5px;line-height:1.65}
+  .footer-contact small, footer small{font-size:11.5px;line-height:1.6}
+  .bottom-nav-item span{font-size:10.5px}
 }
 
 /* FAB SCROLL HIDE CSS */
