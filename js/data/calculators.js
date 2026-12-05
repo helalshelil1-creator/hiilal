@@ -1522,7 +1522,7 @@ const CALCULATORS = [
                 ],
                 formula: "COP = 3.517 / (kW/TR)",
                 steps: [
-                    `طن تبريد واحد = 3.517 kW`,
+                    `1 TR = 3.517 kW`,
                     v.mode === "cop" ? `kW/TR = 3.517 / ${x} = ${kwtr.toFixed(3)}` : `COP = 3.517 / ${x} = ${cop.toFixed(2)}`,
                     `EER = ${cop.toFixed(2)} × 3.412 = ${eer.toFixed(2)}`
                 ],
@@ -1557,7 +1557,7 @@ const CALCULATORS = [
             if (tank > 0) results.push({ label: "زمن الخزان عند الحمل ده", value: (tank / lph).toFixed(1), unit: "h" });
             return {
                 results,
-                formula: "الاستهلاك = القدرة × SFC",
+                formula: "L/h = kW × SFC",
                 steps: [`L/h = ${kw} × ${sfc} = ${lph.toFixed(1)}`],
                 notes: [
                     "SFC بيتغير مع نسبة التحميل: عند الأحمال الجزئية الاستهلاك لكل kWh بيزيد. خد الرقم من منحنى الكتالوج عند نفس نسبة التحميل.",
@@ -1590,10 +1590,10 @@ const CALCULATORS = [
                     { label: "المجال (Range)", value: range.toFixed(1), unit: "K" },
                     { label: "الأبروتش (Approach)", value: app.toFixed(1), unit: "K" }
                 ],
-                formula: "الأبروتش = مياه الخروج − البولب الرطب",
+                formula: "Approach = T_out − T_wb",
                 steps: [
-                    `المجال = ${tin} − ${tout} = ${range.toFixed(1)} K`,
-                    `الأبروتش = ${tout} − ${twb} = ${app.toFixed(1)} K`
+                    `Range = ${tin} − ${tout} = ${range.toFixed(1)} K`,
+                    `Approach = ${tout} − ${twb} = ${app.toFixed(1)} K`
                 ],
                 notes: [
                     "الأبروتش هو الفرق بين مياه الخروج والبولب الرطب. كل ما يقل الأبروتش التصميمي يكبر حجم البرج وتزيد التكلفة، والقيمة التصميمية بتتحدد من ظروف الموقع والمالك.",
@@ -1667,8 +1667,8 @@ const CALCULATORS = [
                 ],
                 formula: "N = E / (P_panel × PSH × η)",
                 steps: [
-                    `إنتاج اللوح = ${pw} / 1000 × ${psh} × ${k.toFixed(2)} = ${perPanel.toFixed(3)} kWh`,
-                    `عدد الألواح = ${e} / ${perPanel.toFixed(3)} = ${(e / perPanel).toFixed(2)} → ${n}`
+                    `P_panel = ${pw} / 1000 × ${psh} × ${k.toFixed(2)} = ${perPanel.toFixed(3)} kWh`,
+                    `N = ${e} / ${perPanel.toFixed(3)} = ${(e / perPanel).toFixed(2)} -> ${n}`
                 ],
                 notes: [
                     "ساعات الشمس الفعلية (PSH) بتتاخد من بيانات الموقع، والفقد بيتقدر حسب طول الكابلات ونوع الانفرتر. الرقمين دول بتدخلهم إنت، مش من الحاسبة.",
@@ -1738,10 +1738,10 @@ const CALCULATORS = [
                     { label: "المقارنة بالحد", value: ok ? "مطابق" : "أعلى من الحد", unit: "" },
                     { label: "الفرق عن الحد", value: (lpd - lim).toFixed(2), unit: "W/m²" }
                 ],
-                formula: "LPD = إجمالي القدرة / المساحة",
+                formula: "LPD = W / A",
                 steps: [
                     `LPD = ${w} / ${a} = ${lpd.toFixed(2)} W/m²`,
-                    `الحد = ${lim} W/m² → ${ok ? "مطابق" : "أعلى"}`
+                    `LPD ${lpd.toFixed(2)} ${ok ? "<=" : ">"} ${lim} W/m²`
                 ],
                 notes: [
                     "الحد المسموح بيختلف حسب نوع المكان والكود اللي بتشتغل بيه، فبتدخله إنت من جدول الكود.",
