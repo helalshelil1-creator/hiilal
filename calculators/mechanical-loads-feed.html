@@ -264,7 +264,8 @@ html body{font-weight:500}
   function cm(mm){return f1(mm/10)+' سم <small>('+f1(mm)+' مم)</small>'}
   // only verified values from the cited source go in tables here; never fill a gap with an estimate
   var TBL={};
-  function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td>'+calc+'</td><td>'+val+'</td>';$('steps').appendChild(tr)}
+function bd(x){return /[\u0600-\u06FF]/.test(x)?'auto':'ltr'}
+  function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+calc+'</td><td dir="'+bd(val)+'">'+val+'</td>';$('steps').appendChild(tr)}
   var CB=[10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 400, 630, 800, 1000, 1250, 1600, 2000, 2500, 3200, 4000, 5000, 6300],CAB=[[1.5, 19.5, 17.5], [2.5, 27, 24], [4, 36, 32], [6, 46, 41], [10, 63, 57], [16, 85, 76], [25, 112, 96], [35, 138, 119], [50, 168, 144], [70, 213, 184], [95, 258, 223], [120, 299, 259], [150, 344, 299], [185, 392, 341], [240, 461, 403]],OD={"4": 6.5, "6": 7.0, "10": 7.7, "16": 8.7, "25": 10.0, "35": 11.1, "50": 12.6, "70": 14.4, "95": 16.1, "120": 17.7, "150": 19.7, "185": 21.8, "240": 24.6};
   function nextCB(i){for(var k=0;k<CB.length;k++)if(CB[k]>=i-1e-9)return CB[k];return null}
   function cab(i,ph){for(var k=0;k<CAB.length;k++)if(CAB[k][ph==='3'?2:1]>=i-1e-9)return CAB[k];return null}

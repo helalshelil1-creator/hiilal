@@ -341,7 +341,7 @@ html body{font-weight:500}
   </div>
 
   <footer>
-    المصدر: سلسلة Generators Sizing Calculations (Parts 10 إلى 14، Eng. Ahmed Fathy): الحمل الفعال = معامل الطلب × الحمل ÷ التنوع لكل فئة، %dip = 100·X'd ÷ (X'd + kVA المولد ÷ kVA البدء) والحد 30% (المعادلة مستنتجة من المثال المحلول لأنها صورة في المقال ومطابقة للمثال 23.4%)، تخفيض الوقود 2 إلى 3% لكل 1000 قدم (ديزل وبنزين وLPG) و5% للغاز الطبيعي، النمو المستقبلي لا يقل عن 10%، تخفيض PF من جدول Siemens 1FC6 (0.8 إلى 1 = 1، 0.7 = 0.97، 0.6 = 0.91، 0.5 = 0.89، 0.4 = 0.87، وقيمة 0.3 غير متحققة فلا تُستخدم). حرف الكود افتراضه F = 5.6 kVA/HP كما في مثال المصدر (الجدول الكامل مش موجود). منحنيات الحرارة والارتفاع والتوافقيات وBMEP صور بلا بيانات في المصدر: المعامل بيتدخل يدويا من كتالوج المصنع. معادلة تطبيق التخفيض (الضرب بـ 1/(1−x)) مفترضة. قواعد التقدير للمنشأ القائم من Part 14 وهي مش كود. جدول الأحجام القياسية غير موجود: اختار من كتالوج المصنع.
+    المصدر: سلسلة <bdi dir="ltr">Generators Sizing Calculations</bdi> (الأجزاء 10 إلى 14، م. أحمد فتحي): الحمل الفعال = معامل الطلب × الحمل ÷ التنوع لكل فئة، %dip = 100·X'd ÷ (X'd + kVA المولد ÷ kVA البدء) والحد 30% (المعادلة مستنتجة من المثال المحلول لأنها صورة في المقال ومطابقة للمثال 23.4%)، تخفيض الوقود 2 إلى 3% لكل 1000 قدم (ديزل وبنزين وLPG) و5% للغاز الطبيعي، النمو المستقبلي لا يقل عن 10%، تخفيض PF من جدول Siemens 1FC6 (0.8 إلى 1 = 1، 0.7 = 0.97، 0.6 = 0.91، 0.5 = 0.89، 0.4 = 0.87، وقيمة 0.3 غير متحققة فلا تُستخدم). حرف الكود افتراضه F = 5.6 kVA/HP كما في مثال المصدر (الجدول الكامل مش موجود). منحنيات الحرارة والارتفاع والتوافقيات وBMEP صور بلا بيانات في المصدر: المعامل بيتدخل يدويا من كتالوج المصنع. معادلة تطبيق التخفيض (الضرب بـ 1/(1−x)) مفترضة. قواعد التقدير للمنشأ القائم من Part 14 وهي مش كود. جدول الأحجام القياسية غير موجود: اختار من كتالوج المصنع.
     <div class="credit">
       © 2026 <strong>هلال شليل</strong> — </div>
   </footer>
@@ -356,7 +356,8 @@ html body{font-weight:500}
   function cm(mm){return f1(mm/10)+' سم <small>('+f1(mm)+' مم)</small>'}
   // only verified values from the cited source go in tables here; never fill a gap with an estimate
   var TBL={};
-  function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td>'+calc+'</td><td>'+val+'</td>';$('steps').appendChild(tr)}
+  function bd(x){return /[\u0600-\u06FF]/.test(x)?'auto':'ltr'}
+function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+calc+'</td><td dir="'+bd(val)+'">'+val+'</td>';$('steps').appendChild(tr)}
   var PFT=[[0.8,1],[0.7,0.97],[0.6,0.91],[0.5,0.89],[0.4,0.87]];
   function calc(){
     $('steps').innerHTML='';var md=$('md').value;['new','meas','sum'].forEach(function(k){$('g_'+k).style.display=md===k?'':'none'});

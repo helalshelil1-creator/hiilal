@@ -274,7 +274,8 @@ html body{font-weight:500}
   'use strict';
   var $=function(id){return document.getElementById(id)};
   function f(x,d){var m=Math.pow(10,d==null?2:d);return (Math.round(x*m)/m).toString()}
-  function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td><span style="direction:ltr;unicode-bidi:isolate;display:inline-block;text-align:left">'+calc+'</span></td><td><span style="direction:ltr;unicode-bidi:plaintext;display:inline-block">'+val+'</span></td>';$('steps').appendChild(tr)}
+function bd(x){return /[\u0600-\u06FF]/.test(x)?'auto':'ltr'}
+function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+calc+'</td><td dir="'+bd(val)+'">'+val+'</td>';$('steps').appendChild(tr)}
   function reset(msg){['vdV','vdP','vdX','vdL'].forEach(function(k){$(k).textContent='—'});$('status').className='status-bar bad';$('statusTxt').textContent=msg}
   function calc(){
     $('steps').innerHTML='';

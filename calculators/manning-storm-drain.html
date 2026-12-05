@@ -280,7 +280,8 @@ html body{font-weight:500}
   var $=function(id){return document.getElementById(id)};
   function f(x,d){var m=Math.pow(10,d==null?3:d);return (Math.round(x*m)/m).toString()}
   var LTR='direction:ltr;unicode-bidi:isolate;display:inline-block;text-align:left';
-  function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td><span style="'+LTR+'">'+calc+'</span></td><td><span style="direction:ltr;unicode-bidi:plaintext;display:inline-block">'+val+'</span></td>';$('steps').appendChild(tr)}
+function bd(x){return /[\u0600-\u06FF]/.test(x)?'auto':'ltr'}
+function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+calc+'</td><td dir="'+bd(val)+'">'+val+'</td>';$('steps').appendChild(tr)}
   function icon(ok){var ic=$('status').querySelector('.ico');if(ic)ic.innerHTML=ok?'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'}
   function reset(msg){['rQ','rL','rV','rR'].forEach(function(k){$(k).textContent='—'});$('status').className='status-bar bad';icon(false);$('statusTxt').textContent=msg}
   function show(){var sh=$('sh').value,rm=$('rm').value==='1';

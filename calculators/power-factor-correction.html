@@ -260,7 +260,8 @@ html body{font-weight:500}
   function cm(mm){return f1(mm/10)+' سم <small>('+f1(mm)+' مم)</small>'}
   // only verified values from the cited source go in tables here; never fill a gap with an estimate
   var TBL={};
-  function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td>'+calc+'</td><td>'+val+'</td>';$('steps').appendChild(tr)}
+function bd(x){return /[\u0600-\u06FF]/.test(x)?'auto':'ltr'}
+  function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+calc+'</td><td dir="'+bd(val)+'">'+val+'</td>';$('steps').appendChild(tr)}
   function calc(){
     $('steps').innerHTML='';var S=parseFloat($('s').value),a=parseFloat($('pf1').value),b=parseFloat($('pf2').value),n=Math.max(1,Math.round(parseFloat($('stp').value)||1));
     if(!(S>0)||!(a>0&&a<=1)||!(b>0&&b<=1)||!(b>a)){['pQ','pE','pP','pS'].forEach(function(i){$(i).textContent='—'});$('status').className='status-bar bad';$('statusTxt').textContent='دخّل S أكبر من صفر، و PF2 أكبر من PF1 (كلاهما بين 0 و1).';return}

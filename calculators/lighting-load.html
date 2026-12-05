@@ -263,7 +263,8 @@ html body{font-weight:500}
   function cm(mm){return f1(mm/10)+' سم <small>('+f1(mm)+' مم)</small>'}
   // only verified values from the cited source go in tables here; never fill a gap with an estimate
   var TBL={};
-  function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td>'+calc+'</td><td>'+val+'</td>';$('steps').appendChild(tr)}
+function bd(x){return /[\u0600-\u06FF]/.test(x)?'auto':'ltr'}
+  function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+calc+'</td><td dir="'+bd(val)+'">'+val+'</td>';$('steps').appendChild(tr)}
   function calc(){
     $('steps').innerHTML='';var a=parseFloat($('a').value),r=$('oc').value.split('|'),lo=+r[0],hi=+r[1];
     if(!(a>0)){$('lL').textContent='—';$('lH').textContent='—';$('status').className='status-bar bad';$('statusTxt').textContent='دخّل مساحة أكبر من صفر.';return}

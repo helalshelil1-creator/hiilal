@@ -260,7 +260,8 @@ html body{font-weight:500}
   function cm(mm){return f1(mm/10)+' سم <small>('+f1(mm)+' مم)</small>'}
   // only verified values from the cited source go in tables here; never fill a gap with an estimate
   var TBL={};
-  function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td>'+calc+'</td><td>'+val+'</td>';$('steps').appendChild(tr)}
+function bd(x){return /[\u0600-\u06FF]/.test(x)?'auto':'ltr'}
+  function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+calc+'</td><td dir="'+bd(val)+'">'+val+'</td>';$('steps').appendChild(tr)}
   function calc(){
     $('steps').innerHTML='';var S=parseFloat($('s').value),df=parseFloat($('df').value),v=parseFloat($('v').value),rt=parseFloat($('rt').value);
     if(!(S>0)||!(df>0&&df<=1)||!(v>0)){['tS','tI','tB','tL'].forEach(function(i){$(i).textContent='—'});$('status').className='status-bar bad';$('statusTxt').textContent='دخّل الأحمال والجهد، ومعامل التنوع بين 0 و1.';return}

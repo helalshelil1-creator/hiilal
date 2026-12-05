@@ -272,7 +272,8 @@ html body{font-weight:500}
   function cm(mm){return f1(mm/10)+' سم <small>('+f1(mm)+' مم)</small>'}
   // only verified values from the cited source go in tables here; never fill a gap with an estimate
   var TBL={};
-  function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td>'+calc+'</td><td>'+val+'</td>';$('steps').appendChild(tr)}
+function bd(x){return /[\u0600-\u06FF]/.test(x)?'auto':'ltr'}
+  function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+calc+'</td><td dir="'+bd(val)+'">'+val+'</td>';$('steps').appendChild(tr)}
   function calc(){
     $('steps').innerHTML='';var ns=Math.max(0,Math.round(+$('ns').value||0)),nm=Math.max(0,Math.round(+$('nm').value||0)),nd=Math.max(0,Math.round(+$('nd').value||0)),wd=+$('wd').value||0,rs=Math.max(0,Math.round(+$('rs').value||0)),tf=+$('tf').value>0?+$('tf').value:1,len=+$('len').value||0;
     if(wd<0||wd>300){$('status').className='status-bar bad';$('statusTxt').textContent='عرض لوحة MDB في المحاضرة لحد 300 سم.';return}
