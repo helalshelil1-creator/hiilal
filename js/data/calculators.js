@@ -54,6 +54,15 @@ const CALCULATORS = [
         externalUrl: "calculators/voltage-drop-long.html"
     },
     {
+        id: "ups-battery",
+        name: "سعة بطاريات UPS",
+        nameEn: "UPS Battery Bank",
+        category: "design",
+        icon: "battery",
+        desc: "الطاقة والأمبير-ساعة وعدد البطاريات من الحمل ومدة التشغيل وبيانات بنك البطاريات اللي بتدخلها.",
+        externalUrl: "calculators/ups-battery.html"
+    },
+    {
         id: "manning-storm-drain",
         name: "تصريف مياه الأمطار بمعادلة ماننج",
         nameEn: "Storm Drainage (Manning)",
