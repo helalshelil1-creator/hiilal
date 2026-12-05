@@ -1995,6 +1995,8 @@ window.hubSysBlock=function(p){
   .content p{line-height:1.7}
   /* export buttons: equal 3-column grid */
   .export-bar, .export-row{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px;align-items:stretch}
+  .export-bar>.label{grid-column:1/3;grid-row:1;align-self:center;margin:0}
+  .export-bar>.live-dot{grid-column:3/4;grid-row:1;justify-self:end;align-self:center;margin:0}
   .export-btn{width:100%!important;min-height:44px;justify-content:center;font-size:12.5px;padding:0 8px}
   /* calculator chips: equal columns, 44px tall */
   .calc-tabs{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
