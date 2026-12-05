@@ -681,7 +681,7 @@ const CalcEngine = {
             : "";
 
         const refs = (res.references && res.references.length)
-            ? `<div class="ref-box"><strong>${ic("book-open", 16)} المراجع</strong>${res.references.map(r => `<div>• ${this.escape(r)}</div>`).join("")}</div>`
+            ? `<div class="ref-box"><strong>${ic("book-open", 16)} المراجع</strong>${res.references.map(r => `<div>• ${this.escape(r).replace(/(https?:\/\/[^\s]+|[a-z0-9][a-z0-9.-]+\.(?:com|org|net|edu|gov|io|hk|eg)(?:\/[^\s]*)?)/gi, '<bdi dir="ltr">$1</bdi>')}</div>`).join("")}</div>`
             : "";
 
         return `

@@ -499,7 +499,7 @@ const CALCULATORS = [
                     "الطوب الأحمر والأبيض الجيري هنا بنفس المقاس 25×12×6 سم، فالفرق في السعر والوزن لا في العدد. للبلوك أو السيبوركس اختر مقاس آخر واكتب أبعاد المورد (السيبوركس بمونة رقيقة جداً).",
                     "الكمية للتقدير. اطلب حصراً نهائياً من المهندس أو المقاول قبل الشراء."
                 ]))),
-                references: ["مقاسات الطوب: alamarmasr.com/brick-standard-sizes-egypt-guide", "55 و110 طوبة/م²: elbashmadni.com/2026/10/bricks-per-square-meter.html", "هالك ⁦5-10%⁩: alamarmasr.com/brick-quantity-calculation-guide"]
+                references: ["مقاسات الطوب: alamarmasr.com/brick-standard-sizes-egypt-guide", "عدد الطوب للمتر المربع بيتحسب من أبعاد الوحدة وسماكة المونة، والحاسبة بتعمله من الأرقام اللي بتدخلها.", "هالك ⁦5-10%⁩: alamarmasr.com/brick-quantity-calculation-guide"]
             };
         }
     },
@@ -628,7 +628,7 @@ const CALCULATORS = [
                 formula: "V = net dims | Qty = V × waste factor | Steel = V × kg/m³ | Cement = (Qty × dry factor ÷ ratio sum) × cement ratio × density",
                 steps: els.map(e => `${({ "البلاطة": "Slab", "الأعمدة": "Columns", "القواعد": "Footings" }[e.name] || "Item")}: ${e.vol.toFixed(3)} m³ × ${e.reb} kg/m³ = ${(e.vol * e.reb).toFixed(1)} kg`).concat([`Total concrete = ${totNet.toFixed(3)} × ${wc.toFixed(2)} = ${totOrder.toFixed(3)} m³`]),
                 notes,
-                references: ["معامل 1.54: civilmath.com/articles/cement-bags-per-cubic-meter-m15-m20-m25", "طريقة الحساب: concretecivil.com/calculation-of-materials-for-different-mix-ratio-of-concrete", "كثافة الأسمنت 1440 وشكارة 50 كجم: buildnumerics.com/calculators/cement-calculator"]
+                references: ["معامل الحجم الجاف 1.54 قيمة شائعة في المصادر الثانوية؛ غيّرها لو المصمم أو المورد حدد غيرها.", "طريقة الحساب: الحجم المطلوب × معامل الحجم الجاف ÷ مجموع النسب × نسبة الأسمنت × كثافة الأسمنت.", "كثافة الأسمنت 1440 وشكارة 50 كجم: buildnumerics.com/calculators/cement-calculator"]
             };
         }
     },
