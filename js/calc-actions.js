@@ -76,24 +76,41 @@
   };
   function ic(n) { return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[n] + '</svg>'; }
   function toImage() {
-    var s = snapshot(), rows = [], W = 900, P = 40, LH = 38;
-    inputLines().forEach(function (l) { rows.push(['i', l]); });
-    s.lines.forEach(function (l) { rows.push(['r', l]); });
+    var s = snapshot(), rows = [], P = 36, LH = 38, SC = 3, MAXW = 760, MINW = 420;
+    var ff = '"Noto Naskh Arabic","Amiri","Lora",serif';
+    function clean(t) { return '\u200F' + t.replace(/\s*\(([^()]*)\)/g, ' \u2013 $1'); }
+    inputLines().forEach(function (l) { rows.push(['i', clean(l)]); });
+    s.lines.forEach(function (l) { rows.push(['r', clean(l)]); });
+    var ttl = title();
+    var m = document.createElement('canvas').getContext('2d'), mw = 0;
+    function fnt(r) { return r === 'h' ? '800 30px ' + ff : r === 'r' ? '700 20px ' + ff : '500 20px ' + ff; }
+    var wrapped = [];
+    rows.forEach(function (r) {
+      m.font = fnt(r[0]);
+      var words = r[1].replace('\u200F', '').split(' '), cur = '';
+      words.forEach(function (w) {
+        var t = cur ? cur + ' ' + w : w;
+        if (cur && m.measureText(t).width > MAXW - P * 2) { wrapped.push([r[0], '\u200F' + cur]); cur = w; } else cur = t;
+      });
+      if (cur) wrapped.push([r[0], '\u200F' + cur]);
+    });
+    rows = wrapped;
+    m.font = fnt('h'); mw = m.measureText(ttl).width;
+    rows.forEach(function (r) { m.font = fnt(r[0]); mw = Math.max(mw, m.measureText(r[1]).width); });
+    var W = Math.max(MINW, Math.min(MAXW, Math.ceil(mw) + P * 2));
+    var H = P + 20 + 54 + (rows.length + 2) * LH + 70;
     var c = document.createElement('canvas'), x = c.getContext('2d');
-    var H = P * 2 + 90 + (rows.length + 2) * LH + 50;
-    c.width = W * 2; c.height = H * 2; x.scale(2, 2);
+    c.width = W * SC; c.height = H * SC; x.scale(SC, SC);
     x.fillStyle = '#0b1626'; x.fillRect(0, 0, W, H);
     x.fillStyle = '#22d3ee'; x.fillRect(0, 0, W, 6);
     x.direction = 'rtl'; x.textAlign = 'right'; x.textBaseline = 'middle';
-    var ff = '"Noto Naskh Arabic","Amiri","Lora",serif';
     var y = P + 20;
-    x.fillStyle = '#ffffff'; x.font = '800 30px ' + ff; x.fillText(title(), W - P, y); y += 54;
+    x.fillStyle = '#ffffff'; x.font = fnt('h'); x.fillText(ttl, W - P, y, W - P * 2); y += 54;
     var sec = '';
     rows.forEach(function (r) {
       if (r[0] !== sec) { sec = r[0]; x.fillStyle = '#22d3ee'; x.font = '800 22px ' + ff; x.fillText(sec === 'i' ? 'المدخلات' : 'النتائج', W - P, y); y += LH; }
-      x.fillStyle = r[0] === 'r' ? '#ffffff' : '#cbd5e1'; x.font = (r[0] === 'r' ? '700 ' : '500 ') + '20px ' + ff;
-      var t = r[1]; while (x.measureText(t).width > W - P * 2 && t.length > 4) t = t.slice(0, -2);
-      x.fillText('\u200F' + t.replace(/\s*\(([^()]*)\)/g, ' \u2013 $1'), W - P, y); y += LH;
+      x.fillStyle = r[0] === 'r' ? '#ffffff' : '#cbd5e1'; x.font = fnt(r[0]);
+      x.fillText(r[1], W - P, y, W - P * 2); y += LH;
     });
     x.fillStyle = '#64748b'; x.font = '500 16px ' + ff; x.textAlign = 'left'; x.direction = 'ltr';
     x.fillText('hiilal.vercel.app', P, H - 30);
