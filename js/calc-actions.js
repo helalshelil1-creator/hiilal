@@ -71,9 +71,40 @@
     save: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
     copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
     print: '<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+    img: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',
     list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'
   };
   function ic(n) { return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[n] + '</svg>'; }
+  function toImage() {
+    var s = snapshot(), rows = [], W = 900, P = 40, LH = 38;
+    inputLines().forEach(function (l) { rows.push(['i', l]); });
+    s.lines.forEach(function (l) { rows.push(['r', l]); });
+    var c = document.createElement('canvas'), x = c.getContext('2d');
+    var H = P * 2 + 90 + (rows.length + 2) * LH + 50;
+    c.width = W * 2; c.height = H * 2; x.scale(2, 2);
+    x.fillStyle = '#0b1626'; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#22d3ee'; x.fillRect(0, 0, W, 6);
+    x.direction = 'rtl'; x.textAlign = 'right'; x.textBaseline = 'middle';
+    var ff = '"Noto Naskh Arabic","Amiri","Lora",serif';
+    var y = P + 20;
+    x.fillStyle = '#ffffff'; x.font = '800 30px ' + ff; x.fillText(title(), W - P, y); y += 54;
+    var sec = '';
+    rows.forEach(function (r) {
+      if (r[0] !== sec) { sec = r[0]; x.fillStyle = '#22d3ee'; x.font = '800 22px ' + ff; x.fillText(sec === 'i' ? 'المدخلات' : 'النتائج', W - P, y); y += LH; }
+      x.fillStyle = r[0] === 'r' ? '#ffffff' : '#cbd5e1'; x.font = (r[0] === 'r' ? '700 ' : '500 ') + '20px ' + ff;
+      var t = r[1]; while (x.measureText(t).width > W - P * 2 && t.length > 4) t = t.slice(0, -2);
+      x.fillText('\u200F' + t.replace(/\s*\(([^()]*)\)/g, ' \u2013 $1'), W - P, y); y += LH;
+    });
+    x.fillStyle = '#64748b'; x.font = '500 16px ' + ff; x.textAlign = 'left'; x.direction = 'ltr';
+    x.fillText('hiilal.vercel.app', P, H - 30);
+    c.toBlob(function (b) {
+      if (!b) { toast('تعذر إنشاء الصورة'); return; }
+      var a = document.createElement('a'); a.href = URL.createObjectURL(b);
+      a.download = (location.pathname.split('/').pop().replace('.html', '') || 'calc') + '.png';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      toast('تم حفظ الصورة');
+    }, 'image/png');
+  }
   var bar, panel;
   function badge() { var b = $('.hl-ca-n'); if (b) { var n = load().length; b.textContent = n; b.style.display = n ? '' : 'none'; } }
   function openPanel() {
@@ -98,13 +129,13 @@
       '.hl-ca-i{padding:10px 0;border-top:1px solid rgba(148,163,184,.2)}.hl-ca-t{font-weight:800;font-size:14px}.hl-ca-d{font-size:11.5px;color:#94a3b8;margin:2px 0}.hl-ca-s{font-size:12.5px;color:#cbd5e1;line-height:1.7;margin:4px 0}' +
       '.hl-ca-b{display:flex;gap:8px;margin-top:6px}.hl-ca-e{color:#94a3b8;font-size:13px;line-height:1.8}' +
       '.hl-ca-toast{position:fixed;inset-inline:0;top:14px;margin:auto;width:max-content;max-width:90%;z-index:1100;background:#22d3ee;color:#041626;font-weight:800;font-size:13px;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s}.hl-ca-toast.on{opacity:1}' +
-      'body{padding-bottom:84px!important}@media print{.hl-ca{display:none!important}body{padding-bottom:0!important}}';
+      '@media(max-width:480px){.hl-ca-bar{gap:5px;padding-inline:6px}.hl-ca-bar button{padding:0 8px;font-size:12px;gap:4px}.hl-ca-bar svg{width:16px;height:16px}}body{padding-bottom:84px!important}@media print{.hl-ca{display:none!important}body{padding-bottom:0!important}}';
     document.head.appendChild(st);
     bar = document.createElement('div'); bar.className = 'hl-ca hl-ca-bar'; bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'أدوات الحساب');
-    bar.innerHTML = '<button type="button" data-a="save">' + ic('save') + 'حفظ</button><button type="button" data-a="copy">' + ic('copy') + 'نسخ</button><button type="button" data-a="print">' + ic('print') + 'طباعة / PDF</button><button type="button" data-a="list">' + ic('list') + 'المحفوظة <span class="hl-ca-n"></span></button>';
+    bar.innerHTML = '<button type="button" data-a="save">' + ic('save') + 'حفظ</button><button type="button" data-a="copy">' + ic('copy') + 'نسخ</button><button type="button" data-a="print">' + ic('print') + 'PDF</button><button type="button" data-a="img">' + ic('img') + 'صورة</button><button type="button" data-a="list">' + ic('list') + 'المحفوظة <span class="hl-ca-n"></span></button>';
     document.body.appendChild(bar);
     panel = document.createElement('div'); panel.className = 'hl-ca hl-ca-p'; document.body.appendChild(panel);
-    bar.addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (!b) return; var a = b.getAttribute('data-a'); if (a === 'save') save(); else if (a === 'copy') copy(); else if (a === 'print') window.print(); else openPanel(); });
+    bar.addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (!b) return; var a = b.getAttribute('data-a'); if (a === 'save') save(); else if (a === 'copy') copy(); else if (a === 'print') window.print(); else if (a === 'img') toImage(); else openPanel(); });
     panel.addEventListener('click', function (e) {
       if (e.target === panel || e.target.closest('[data-x]')) return closePanel();
       var d = e.target.closest('[data-del]'), o = e.target.closest('[data-open]');
