@@ -1179,6 +1179,92 @@ const CALCULATORS = [
         }
     }
     ,{
+        id: "water-tank-capacity",
+        name: "سعة خزان المياه ومدة التخزين",
+        nameEn: "Water Tank Capacity & Storage Days",
+        category: "mep",
+        icon: "droplet",
+        desc: "حجم الخزان المستطيل أو الدائري بعمق المياه الفعلي، وعدد أيام التخزين من الاستهلاك اليومي اللي بتدخله.",
+        inputs: [
+            { id: "shape", label: "شكل الخزان", type: "select", options: [{ value: "rect", label: "مستطيل" }, { value: "cyl", label: "أسطواني" }] },
+            { id: "a", label: "الطول (للمستطيل) أو القطر الداخلي (للأسطواني)", unit: "m", type: "number", required: true, min: 0.01 },
+            { id: "b", label: "العرض (للمستطيل فقط، سيبه فاضي للأسطواني)", unit: "m", type: "number", required: false, min: 0 },
+            { id: "h", label: "عمق المياه الفعلي", unit: "m", type: "number", required: true, min: 0.01 },
+            { id: "d", label: "الاستهلاك اليومي (اختياري)", unit: "L/day", type: "number", required: false, min: 0 }
+        ],
+        calculate(v) {
+            const a = Number(v.a), b = Number(v.b), h = Number(v.h), d = Number(v.d);
+            if (!(a > 0 && h > 0)) return { error: "تحقق من القيم" };
+            let vol, step;
+            if (v.shape === "cyl") { vol = Math.PI * a * a / 4 * h; step = `V = π × ${a}² / 4 × ${h} = ${vol.toFixed(3)} m³`; }
+            else { if (!(b > 0)) return { error: "دخّل العرض للخزان المستطيل" }; vol = a * b * h; step = `V = ${a} × ${b} × ${h} = ${vol.toFixed(3)} m³`; }
+            const res = [{ label: "حجم المياه", value: vol.toFixed(3), unit: "m³" }, { label: "الحجم باللتر", value: (vol * 1000).toFixed(0), unit: "L" }];
+            const steps = [step];
+            if (d > 0) { const days = vol * 1000 / d; res.push({ label: "مدة التخزين", value: days.toFixed(2), unit: "يوم" }); steps.push(`Days = ${(vol * 1000).toFixed(0)} L / ${d} L/day = ${days.toFixed(2)}`); }
+            return { results: res, formula: "V = A × h", steps: steps, notes: ["العمق هو عمق المياه الفعلي تحت منسوب الطفاية، مش ارتفاع الخزان. حجم التخزين المطلوب بيتحدد من كود المشروع."], references: ["V = A·h"] };
+        }
+    }
+    ,{
+        id: "pipe-insulation-heat-loss",
+        name: "فقد الحرارة وسمك العزل للمواسير",
+        nameEn: "Insulated Pipe Heat Loss & Thickness",
+        category: "mep",
+        icon: "thermometer",
+        desc: "فقد الحرارة لكل متر ماسورة معزولة من التوصيل الحراري، أو سمك العزل اللازم لفقد مسموح بتحدده.",
+        inputs: [
+            { id: "mode", label: "المطلوب", type: "select", options: [{ value: "q", label: "الفقد من سمك عزل معروف" }, { value: "t", label: "السمك من فقد مسموح" }] },
+            { id: "d", label: "القطر الخارجي للماسورة", unit: "mm", type: "number", required: true, min: 1 },
+            { id: "k", label: "التوصيل الحراري للعزل k (من كتالوج العزل)", unit: "W/m·K", type: "number", required: true, min: 0.001 },
+            { id: "ti", label: "حرارة سطح الماسورة", unit: "°C", type: "number", required: true },
+            { id: "to", label: "حرارة الجو المحيط", unit: "°C", type: "number", required: true },
+            { id: "len", label: "طول الماسورة", unit: "m", type: "number", required: true, min: 0.01 },
+            { id: "val", label: "سمك العزل (mm) أو الفقد المسموح (W/m) حسب المطلوب", unit: "", type: "number", required: true, min: 0.001 }
+        ],
+        calculate(v) {
+            const d = Number(v.d) / 1000, k = Number(v.k), ti = Number(v.ti), to = Number(v.to), L = Number(v.len), x = Number(v.val);
+            const dT = Math.abs(ti - to);
+            if (!(d > 0 && k > 0 && L > 0 && x > 0 && dT > 0)) return { error: "تحقق من القيم (لازم فرق حرارة)" };
+            const ri = d / 2;
+            if (v.mode === "t") {
+                const ro = ri * Math.exp(2 * Math.PI * k * dT / x), t = (ro - ri) * 1000;
+                return { results: [{ label: "سمك العزل المطلوب", value: t.toFixed(1), unit: "mm" }, { label: "الفقد الكلي", value: (x * L).toFixed(1), unit: "W" }], formula: "ro = ri · exp(2π·k·ΔT / q)", steps: [`ΔT = ${dT.toFixed(1)} K`, `ro = ${(ri * 1000).toFixed(1)} × exp(2π × ${k} × ${dT.toFixed(1)} / ${x}) = ${(ro * 1000).toFixed(1)} mm`, `السمك = ${t.toFixed(1)} mm`], notes: ["الحساب بتوصيل حراري فقط ومن غير مقاومة السطح الخارجي، فالسمك الفعلي ممكن يكون أقل شوية. k بتتاخد عند متوسط الحرارة."], references: ["Radial conduction"] };
+            }
+            const ro = ri + x / 1000, q = 2 * Math.PI * k * dT / Math.log(ro / ri);
+            return { results: [{ label: "الفقد لكل متر", value: q.toFixed(2), unit: "W/m" }, { label: "الفقد الكلي", value: (q * L).toFixed(1), unit: "W" }, { label: "الفقد الكلي", value: (q * L / 1000).toFixed(3), unit: "kW" }], formula: "q = 2π·k·ΔT / ln(ro/ri)", steps: [`ro = ${(ri * 1000).toFixed(1)} + ${x} = ${(ro * 1000).toFixed(1)} mm`, `q = 2π × ${k} × ${dT.toFixed(1)} / ln(${(ro * 1000).toFixed(1)} / ${(ri * 1000).toFixed(1)}) = ${q.toFixed(2)} W/m`], notes: ["الحساب بتوصيل حراري فقط ومن غير مقاومة السطح الخارجي، فالفقد الفعلي أقل شوية. k بتتاخد عند متوسط الحرارة."], references: ["Radial conduction"] };
+        }
+    }
+    ,{
+        id: "duct-insulation-heat-gain",
+        name: "فقد أو اكتساب الحرارة في الدكت المعزول",
+        nameEn: "Insulated Duct Heat Loss / Gain",
+        category: "mep",
+        icon: "thermometer",
+        desc: "الحرارة اللي بتعدي من جدار دكت مستطيل معزول بالتوصيل، وتغير حرارة الهواء بين أول الدكت وآخره.",
+        inputs: [
+            { id: "w", label: "عرض الدكت", unit: "mm", type: "number", required: true, min: 1 },
+            { id: "h", label: "ارتفاع الدكت", unit: "mm", type: "number", required: true, min: 1 },
+            { id: "len", label: "طول الدكت", unit: "m", type: "number", required: true, min: 0.01 },
+            { id: "t", label: "سمك العزل", unit: "mm", type: "number", required: true, min: 0.1 },
+            { id: "k", label: "التوصيل الحراري للعزل k (من كتالوج العزل)", unit: "W/m·K", type: "number", required: true, min: 0.001 },
+            { id: "ta", label: "حرارة الهواء داخل الدكت", unit: "°C", type: "number", required: true },
+            { id: "to", label: "حرارة الجو حوالين الدكت", unit: "°C", type: "number", required: true },
+            { id: "q", label: "تصرف الهواء (اختياري)", unit: "L/s", type: "number", required: false, min: 0 },
+            { id: "rho", label: "كثافة الهواء", unit: "kg/m³", type: "number", required: false, min: 0 },
+            { id: "cp", label: "الحرارة النوعية للهواء (اختياري)", unit: "J/kg·K", type: "number", required: false, min: 0 }
+        ],
+        calculate(v) {
+            const w = Number(v.w) / 1000, h = Number(v.h) / 1000, L = Number(v.len), t = Number(v.t) / 1000, k = Number(v.k), ta = Number(v.ta), to = Number(v.to);
+            const dT = to - ta;
+            if (!(w > 0 && h > 0 && L > 0 && t > 0 && k > 0 && dT !== 0)) return { error: "تحقق من القيم (لازم فرق حرارة)" };
+            const A = 2 * (w + h) * L, Q = k * A * Math.abs(dT) / t;
+            const res = [{ label: "مساحة الجدار", value: A.toFixed(2), unit: "m²" }, { label: dT > 0 ? "اكتساب حرارة" : "فقد حرارة", value: Q.toFixed(1), unit: "W" }];
+            const steps = [`A = 2 × (${w} + ${h}) × ${L} = ${A.toFixed(2)} m²`, `Q = ${k} × ${A.toFixed(2)} × ${Math.abs(dT).toFixed(1)} / ${t} = ${Q.toFixed(1)} W`];
+            const q = Number(v.q), rho = Number(v.rho), cp = Number(v.cp);
+            if (q > 0 && rho > 0 && cp > 0) { const m = rho * q / 1000, d2 = Q / (m * cp); res.push({ label: "تغير حرارة الهواء", value: d2.toFixed(2), unit: "K" }); steps.push(`ΔTair = ${Q.toFixed(1)} / (${m.toFixed(4)} × ${cp}) = ${d2.toFixed(2)} K`); }
+            return { results: res, formula: "Q = k · A · ΔT / t", steps: steps, notes: ["الحساب بتوصيل حراري عبر العزل فقط من غير مقاومة الهواء داخل وخارج الدكت وبدون تسريب، فالقيمة الفعلية أقل شوية."], references: ["Q = k·A·ΔT/t"] };
+        }
+    }
+    ,{
         id: "chilled-water-flow",
         name: "تصرف المياه المثلجة من حمل التبريد",
         nameEn: "Chilled Water Flow from Cooling Load",
