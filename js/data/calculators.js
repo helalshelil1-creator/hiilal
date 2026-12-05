@@ -126,6 +126,15 @@ const CALCULATORS = [
         externalUrl: "calculators/npsh-available.html"
     },
     {
+        id: "expansion-tank",
+        name: "حجم خزان التمدد",
+        nameEn: "Expansion Tank Volume",
+        category: "mep",
+        icon: "droplet",
+        desc: "حجم خزان التمدد في نظام مغلق من حجم النظام ومعامل التمدد وضغط التعبئة وأقصى ضغط تشغيل.",
+        externalUrl: "calculators/expansion-tank.html"
+    },
+    {
         id: "voltage-drop",
         name: "هبوط الجهد",
         nameEn: "Voltage Drop Calculator",
@@ -2148,6 +2157,7 @@ const CALC_IMAGES = {
     "fire-pump-nfpa20": "assets/covers/v2/fire-pump.webp",
     "pump-pipe-sizing": "assets/covers/v2/fire-pump.webp",
     "npsh-available": "assets/covers/v2/fire-pump.webp",
+    "expansion-tank": "assets/covers/v2/water-demand.webp",
     "water-demand": "assets/covers/v2/water-demand.webp",
     "short-circuit": "assets/covers/v2/panel-schedule.webp",
     "transformer-sizing": "assets/covers/v2/transformer-sizing.webp",
