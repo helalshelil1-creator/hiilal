@@ -1969,6 +1969,17 @@ window.hubSysBlock=function(p){
 </script>
 <link rel="stylesheet" href="../css/fullwidth.css">
 <link rel="stylesheet" href="../css/print.css" media="print">
+<style id="hub-tabbar-fix">
+#quickBar.quick-bar{padding-inline-start:16px!important;padding-inline-end:16px!important}
+.quick-bar, .tab-bar, .calc-tabs, .calc-tabs-scroll{
+  scrollbar-width:none; -ms-overflow-style:none;
+  padding-inline-start:16px; padding-inline-end:16px;
+  scroll-padding-inline-start:16px;
+}
+.quick-bar::-webkit-scrollbar, .tab-bar::-webkit-scrollbar, .calc-tabs::-webkit-scrollbar, .calc-tabs-scroll::-webkit-scrollbar{
+  display:none!important; width:0!important; height:0!important;
+}
+</style>
 </head>
 <body data-theme="dark">
 
@@ -13262,12 +13273,12 @@ console.log('Additions: Admin Dashboard ✓ · Load/Cable Schedule Builders · F
 
 /* ============ MULTI-TAB BAR ============ */
 .tab-bar{
-  display:flex;gap:2px;padding:0 12px;
+  display:flex;gap:2px;padding:0 16px;
   background:var(--bg2);border-bottom:1px solid var(--border);
-  overflow-x:auto;scrollbar-width:thin;
+  overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;scroll-padding-inline-start:16px;
   position:sticky;top:66px;z-index:45;
 }
-.tab-bar::-webkit-scrollbar{height:3px}
+.tab-bar::-webkit-scrollbar{height:0;width:0;display:none}
 .tab-chip{
   display:flex;align-items:center;gap:8px;
   padding:8px 14px;font-size:12px;
@@ -31328,8 +31339,7 @@ console.log('%c🎯 جرّب: انقر على "هبوط الجهد" → صفحة
   gap:6px;padding:0 20px;
   overflow-x:auto;
   scrollbar-width:none;
-  transition:transform .3s;
-}
+  transition:transform .3s;padding-inline-start:16px;scrollbar-width:none;}
 .quick-bar::-webkit-scrollbar{display:none}
 .quick-bar.hidden{transform:translateY(-46px)}
 .quick-bar .label{

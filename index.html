@@ -354,6 +354,14 @@
 
 <link rel="stylesheet" href="css/fullwidth.css">
 <link rel="stylesheet" href="css/print.css" media="print">
+<style id="fab-scroll-hide">
+@media (max-width:700px){
+  body.fab-hidden .chatbot-toggle, body.fab-hidden #back-to-top{opacity:0!important;pointer-events:none!important;transform:translateY(12px)!important;transition:opacity .18s ease,transform .18s ease}
+  .chatbot-toggle, #back-to-top{transition:opacity .18s ease,transform .18s ease}
+  body{padding-bottom:calc(78px + 8px)}
+  main, .page-main, .content{scroll-margin-bottom:96px}
+}
+</style>
 </head>
 <body data-page="index">
 
@@ -1008,5 +1016,19 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 
 <script src="js/card-covers.js" defer></script>
+<script>
+/* hide floating buttons while scrolling down on mobile so they stop covering cards */
+(function(){
+  var last=window.scrollY||0,t=null;
+  function setHidden(h){document.body.classList.toggle('fab-hidden',h)}
+  window.addEventListener('scroll',function(){
+    if(window.innerWidth>700){setHidden(false);return}
+    var y=window.scrollY||0;
+    if(y>last+6){setHidden(true)} else if(y<last-6){setHidden(false)}
+    last=y;
+    clearTimeout(t);t=setTimeout(function(){setHidden(false)},900);
+  },{passive:true});
+})();
+</script>
 </body>
 </html>
