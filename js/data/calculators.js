@@ -54,33 +54,6 @@ const CALCULATORS = [
         externalUrl: "calculators/voltage-drop-long.html"
     },
     {
-        id: "ups-battery",
-        name: "سعة بطاريات UPS",
-        nameEn: "UPS Battery Bank",
-        category: "design",
-        icon: "battery",
-        desc: "الطاقة والأمبير-ساعة وعدد البطاريات من الحمل ومدة التشغيل وبيانات بنك البطاريات اللي بتدخلها.",
-        externalUrl: "calculators/ups-battery.html"
-    },
-    {
-        id: "sprinkler-k-factor",
-        name: "تصرف رشاش الحريق K-factor",
-        nameEn: "Sprinkler K-Factor Flow",
-        category: "design",
-        icon: "flame",
-        desc: "تصرف الرشاش Q = K√P والضغط اللازم وكثافة الرش من معامل K اللي بتدخله.",
-        externalUrl: "calculators/sprinkler-k-factor.html"
-    },
-    {
-        id: "duct-size",
-        name: "مقاسات دكت التكييف",
-        nameEn: "Duct Sizing",
-        category: "design",
-        icon: "wind",
-        desc: "قطر الدكت والمقاس المستطيل والقطر المكافئ وهبوط الضغط من التصرف والسرعة اللي بتختارها.",
-        externalUrl: "calculators/duct-size.html"
-    },
-    {
         id: "manning-storm-drain",
         name: "تصريف مياه الأمطار بمعادلة ماننج",
         nameEn: "Storm Drainage (Manning)",
