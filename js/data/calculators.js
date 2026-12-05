@@ -63,6 +63,15 @@ const CALCULATORS = [
         externalUrl: "calculators/ups-battery.html"
     },
     {
+        id: "sprinkler-k-factor",
+        name: "تصرف رشاش الحريق K-factor",
+        nameEn: "Sprinkler K-Factor Flow",
+        category: "design",
+        icon: "flame",
+        desc: "تصرف الرشاش Q = K√P والضغط اللازم وكثافة الرش من معامل K اللي بتدخله.",
+        externalUrl: "calculators/sprinkler-k-factor.html"
+    },
+    {
         id: "manning-storm-drain",
         name: "تصريف مياه الأمطار بمعادلة ماننج",
         nameEn: "Storm Drainage (Manning)",
