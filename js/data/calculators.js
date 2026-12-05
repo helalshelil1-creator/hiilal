@@ -216,6 +216,15 @@ const CALCULATORS = [
         externalUrl: "calculators/gas-pipe-sizing.html"
     },
     {
+        id: "water-heater-capacity",
+        name: "قدرة سخان المياه",
+        nameEn: "Water Heater Capacity",
+        category: "mep",
+        icon: "flame",
+        desc: "القدرة المطلوبة لتسخين الكمية المطلوبة في وقت الذروة من فرق الحرارة ووقت التسخين والكفاءة.",
+        externalUrl: "calculators/water-heater-capacity.html"
+    },
+    {
         id: "voltage-drop",
         name: "هبوط الجهد",
         nameEn: "Voltage Drop Calculator",
@@ -2248,6 +2257,7 @@ const CALC_IMAGES = {
     "mccb-acb-selection": "assets/covers/v2/panel-schedule.webp",
     "condensate-drain": "assets/covers/v2/cooling-load.webp",
     "gas-pipe-sizing": "assets/covers/v2/water-demand.webp",
+    "water-heater-capacity": "assets/covers/v2/water-demand.webp",
     "water-demand": "assets/covers/v2/water-demand.webp",
     "short-circuit": "assets/covers/v2/panel-schedule.webp",
     "transformer-sizing": "assets/covers/v2/transformer-sizing.webp",
