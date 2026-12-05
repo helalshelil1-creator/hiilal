@@ -160,6 +160,7 @@
   footer .credit{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);}
   footer .credit strong{color:var(--amber-strong);}
   footer .credit a{color:var(--amber);text-decoration:none;font-weight:700;font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;}
+.f2{display:block;direction:ltr;unicode-bidi:isolate;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.93em;margin-top:5px;color:var(--muted,#6b7280)}
 </style>
 <link rel="stylesheet" href="../css/motion.css">
 <script src="../js/calc-actions.js" defer></script>
@@ -265,11 +266,12 @@ html body{font-weight:500}
   var TBL={};
 function bd(x){return /[\u0600-\u06FF]/.test(x)?'auto':'ltr'}
 function iso(x){return String(x).split(/([\u0600-\u06FF][\u0600-\u06FF\s،؛؟]*)/).map(function(seg,i){if(i%2===1)return seg;if(!/\d/.test(seg))return seg;var m=seg.match(/^(\s*)([\s\S]*?)(\s*)$/);return m[1]+'<bdi dir="ltr">'+m[2]+'</bdi>'+m[3]}).join('')}
+function addStep2(name,ar,f,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="auto">'+iso(ar)+(f?'<span class="f2" dir="ltr">'+iso(f)+'</span>':'')+'</td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
 function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+iso(calc)+'</td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
   function calc(){
     $('steps').innerHTML='';var a=parseFloat($('a').value),r=$('oc').value.split('|'),lo=+r[0],hi=+r[1];
     if(!(a>0)){$('lL').textContent='—';$('lH').textContent='—';$('status').className='status-bar bad';$('statusTxt').textContent='دخّل مساحة أكبر من صفر.';return}
-    addStep('الحد الأدنى',f1(a)+' م² × '+lo+' واط/م²',f1(a*lo/1000)+' kVA');addStep('الحد الأعلى',f1(a)+' م² × '+hi+' واط/م²',f1(a*hi/1000)+' kVA');
+    addStep2('الحد الأدنى','الحد الأدنى = المساحة × أقل واط للمتر المربع',f1(a)+' × '+lo+' = '+f1(a*lo/1000)+' kVA',f1(a*lo/1000)+' kVA');addStep2('الحد الأعلى','الحد الأعلى = المساحة × أعلى واط للمتر المربع',f1(a)+' × '+hi+' = '+f1(a*hi/1000)+' kVA',f1(a*hi/1000)+' kVA');
     $('lL').textContent=f1(a*lo/1000);$('lH').textContent=f1(a*hi/1000);$('status').className='status-bar ok';$('statusTxt').textContent='حمل الإنارة من '+f1(a*lo/1000)+' إلى '+f1(a*hi/1000)+' kVA.';
   }
   ['a','oc'].forEach(function(i){$(i).addEventListener('input',calc)});
