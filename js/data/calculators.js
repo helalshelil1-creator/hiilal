@@ -225,6 +225,15 @@ const CALCULATORS = [
         externalUrl: "calculators/water-heater-capacity.html"
     },
     {
+        id: "trench-excavation-quantities",
+        name: "كميات الحفر والردم للخنادق",
+        nameEn: "Trench Excavation Quantities",
+        category: "mep",
+        icon: "package",
+        desc: "حجم حفر الخندق وحجم الرمل والردم وحجم التراب المفكوك وعدد القلابات من أبعاد الخندق.",
+        externalUrl: "calculators/trench-excavation-quantities.html"
+    },
+    {
         id: "breaker-selectivity",
         name: "التنسيق الانتقائي بين القواطع",
         nameEn: "Breaker Selectivity Check",
@@ -2288,6 +2297,7 @@ const CALC_IMAGES = {
     "septic-tank-sizing": "assets/covers/v2/water-demand.webp",
     "fire-alarm-detector-spacing": "assets/covers/v2/fire-alarm.webp",
     "breaker-selectivity": "assets/covers/v2/panel-schedule.webp",
+    "trench-excavation-quantities": "assets/covers/v2/site-inspection.webp",
     "water-demand": "assets/covers/v2/water-demand.webp",
     "short-circuit": "assets/covers/v2/panel-schedule.webp",
     "transformer-sizing": "assets/covers/v2/transformer-sizing.webp",
