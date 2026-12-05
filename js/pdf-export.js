@@ -7,14 +7,14 @@ const PDFExport = {
     exportElement(elementId, filename = "eng-result") {
         const el = document.getElementById(elementId);
         if (!el) {
-            if (typeof toast === "function") toast("❌ العنصر غير موجود", "error");
+            if (typeof toast === "function") toast("العنصر غير موجود", "error");
             return;
         }
 
         // إنشاء نافذة طباعة
         const printWindow = window.open("", "_blank", "width=900,height=700");
         if (!printWindow) {
-            if (typeof toast === "function") toast("⚠️ الرجاء السماح بالنوافذ المنبثقة", "warning");
+            if (typeof toast === "function") toast("الرجاء السماح بالنوافذ المنبثقة", "warning");
             return;
         }
 
@@ -105,14 +105,14 @@ const PDFExport = {
 
         printWindow.document.close();
 
-        if (typeof toast === "function") toast("📄 جاهز للطباعة/الحفظ PDF", "success");
+        if (typeof toast === "function") toast("جاهز للطباعة/الحفظ PDF", "success");
     },
 
     /* تصدير نتيجة حاسبة */
     exportCalcResult(calcName) {
         const resultEl = document.getElementById("calcResult");
         if (!resultEl || !resultEl.innerHTML.trim()) {
-            if (typeof toast === "function") toast("⚠️ لا توجد نتيجة للتصدير", "warning");
+            if (typeof toast === "function") toast("لا توجد نتيجة للتصدير", "warning");
             return;
         }
         this.exportElement("calcResult", `calc-${Date.now()}`);
@@ -122,7 +122,7 @@ const PDFExport = {
     exportTable(tableId, title = "Schedule") {
         const table = document.getElementById(tableId);
         if (!table) {
-            if (typeof toast === "function") toast("❌ الجدول غير موجود", "error");
+            if (typeof toast === "function") toast("الجدول غير موجود", "error");
             return;
         }
         const wrapper = table.closest(".sch-wrap") || table.parentElement;

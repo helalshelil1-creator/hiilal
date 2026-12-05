@@ -75,12 +75,12 @@ function toast(msg, type = "success") {
 ======================================== */
 function toggleTheme() {
     const next = ThemeManager.toggle();
-    toast(next === "dark" ? "🌙 الوضع الليلي" : "☀️ الوضع النهاري", "info");
+    toast(next === "dark" ? "الوضع الليلي" : "الوضع النهاري", "info");
 }
 
 function toggleColor() {
     const next = ColorManager.toggle();
-    toast(next === "purple" ? "🟣 البنفسجي" : "🔵 الأزرق السماوي", "info");
+    toast(next === "purple" ? "البنفسجي" : "الأزرق السماوي", "info");
 }
 
 function toggleLanguage() {

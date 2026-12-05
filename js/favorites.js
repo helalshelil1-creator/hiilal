@@ -48,7 +48,7 @@ const Favorites = {
             const added = this.toggle(id);
             el.classList.toggle("active", added);
             if (typeof toast === "function") {
-                toast(added ? "❤️ تمت الإضافة للمفضلة" : "💔 تم الحذف", added ? "success" : "info");
+                toast(added ? "تمت الإضافة للمفضلة" : "تم الحذف", added ? "success" : "info");
             }
         };
     }
@@ -62,7 +62,7 @@ function toggleFav(el, id) {
     const added = Favorites.toggle(id);
     el.classList.toggle("active", added);
     if (typeof toast === "function") {
-        toast(added ? "❤️ تمت الإضافة للمفضلة" : "💔 تم الحذف", added ? "success" : "info");
+        toast(added ? "تمت الإضافة للمفضلة" : "تم الحذف", added ? "success" : "info");
     }
 }
 

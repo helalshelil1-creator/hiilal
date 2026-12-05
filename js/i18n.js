@@ -344,7 +344,7 @@ const I18N = {
         if (typeof renderAllContent === "function") renderAllContent();
 
         if (typeof toast === "function") {
-            toast(this.current === "ar" ? "🇪🇬 العربية" : "🇬🇧 English", "info");
+            toast(this.current === "ar" ? "العربية" : "English", "info");
         }
     },
 
