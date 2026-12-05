@@ -160,6 +160,7 @@
   footer .credit{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);}
   footer .credit strong{color:var(--amber-strong);}
   footer .credit a{color:var(--amber);text-decoration:none;font-weight:700;font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;}
+.f2{display:block;direction:ltr;unicode-bidi:isolate;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.93em;margin-top:5px;color:var(--muted,#6b7280)}
 </style>
 <link rel="stylesheet" href="../css/motion.css">
 <script src="../js/calc-actions.js" defer></script>
@@ -268,6 +269,7 @@ html body{font-weight:500}
   var EG=[["غرفة النوم", 120], ["غرفة السفرة", 120], ["المطبخ: فوق أسطح العمل", 500], ["الحمام", 300], ["المكتب: عام", 300], ["المكتب: فوق سطح المكتب أو أي عمل بكمبيوتر", 500], ["غرفة اجتماعات Meeting Room", 300], ["مكتب كول سنتر Call Center", 300], ["الممرات السكنية", 60], ["ممرات المستشفيات", 120]], EU=[["ممرات ومناطق الحركة Circulation areas and corridors", 100], ["السلالم Stairs, escalators", 100], ["أرصفة التحميل Loading ramps/bays", 150], ["الكافيتريا Canteens, pantries", 200], ["غرف الراحة Rest rooms", 100], ["غرف التمارين Rooms for physical exercise", 300], ["غرف الملابس والحمامات Cloakrooms, washrooms, bathrooms, toilets", 200], ["غرف المرضى Sick bays", 500], ["غرف الرعاية الطبية Rooms for medical attention", 500], ["غرف المحطات والمفاتيح Plant rooms, switch gear rooms", 200], ["غرف التليكس والسويتش بورد Telex, post room, switchboard", 500], ["المخازن Store rooms, cold stores", 100], ["التعبئة والتجهيز Dispatch packing handling areas", 300], ["مداخل Entrance halls", 100], ["غرف المعاطف Cloakrooms", 200], ["صالات الانتظار Lounges", 200], ["شبابيك التذاكر Ticket offices", 300], ["الاستقبال Reception/cashier desks", 300], ["المطابخ Kitchens", 500], ["المطاعم الخدمة الذاتية Self-service restaurants", 200], ["البوفيهات Buffets", 300], ["قاعات المؤتمرات Conference rooms", 500], ["الممرات Corridors", 100]], FX=[["60×60 سم (إدارية وتجارية وممرات كبيرة)", 3500, 4200, 25, 40], ["120 سم (جراجات وغرف كهرباء وميكانيكا)", 3500, 4200, 25, 40], ["Spot دائري للإضاءة العامة والممرات", 2000, 3000, 15, 25], ["Spot دائري للحمامات والديكور", 1000, 1600, 10, 15]];
 function bd(x){return /[\u0600-\u06FF]/.test(x)?'auto':'ltr'}
 function iso(x){return String(x).split(/([\u0600-\u06FF][\u0600-\u06FF\s،؛؟]*)/).map(function(seg,i){if(i%2===1)return seg;if(!/\d/.test(seg))return seg;var m=seg.match(/^(\s*)([\s\S]*?)(\s*)$/);return m[1]+'<bdi dir="ltr">'+m[2]+'</bdi>'+m[3]}).join('')}
+function addStep2(name,ar,f,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="auto">'+iso(ar)+(f?'<span class="f2" dir="ltr">'+iso(f)+'</span>':'')+'</td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
 function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+iso(calc)+'</td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
   function onRoom(){var v=$('room').value;if(v==='custom')return;var k=+v.slice(1);$('lux').value=(v[0]==='e'?EG:EU)[k][1]}
   function onFx(){var v=$('fx').value;if(v==='custom')return;var f=FX[+v];$('lm').value=f[1];$('w').value=f[3]}
@@ -282,7 +284,7 @@ function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML
     addStep('المساحة','A = '+f1(L)+' × '+f1(W),R(A)+' م²');
     addStep('الفيض المطلوب','E × A = '+f1(E)+' × '+R(A),R(need)+' لومن');
     addStep('الفيض الفعال للكشاف','Φ × UF × MF = '+f1(lm)+' × '+uf+' × '+mf,R(eff)+' لومن');
-    addStep('عدد الكشافات','المطلوب ÷ الفعال = '+R(Nraw)+' لأعلى رقم صحيح',N);
+    addStep2('عدد الكشافات','الفيض المطلوب ÷ الفيض الفعال للكشاف، ونقرّب لأعلى رقم صحيح',R(Nraw)+' → '+N,N);
     addStep('اللوكس الفعلي','N × الفعال ÷ A',R(Eact)+' لوكس');
     if(w>0)addStep('حمل الإنارة','N × '+f1(w)+' وات',f1(P)+' وات');
     $('rA').textContent=R(A)+' م²';$('rN').textContent=N;$('rE').textContent=Math.round(Eact)+' لوكس';$('rP').textContent=w>0?f1(P)+' وات':'—';

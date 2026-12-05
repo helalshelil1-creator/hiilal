@@ -160,6 +160,7 @@
   footer .credit{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);}
   footer .credit strong{color:var(--amber-strong);}
   footer .credit a{color:var(--amber);text-decoration:none;font-weight:700;font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;}
+.f2{display:block;direction:ltr;unicode-bidi:isolate;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.93em;margin-top:5px;color:var(--muted,#6b7280)}
 </style>
 <link rel="stylesheet" href="../css/motion.css">
 <script src="../js/calc-actions.js" defer></script>
@@ -278,13 +279,14 @@ html body{font-weight:500}
   var TBL={};
 function bd(x){return /[\u0600-\u06FF]/.test(x)?'auto':'ltr'}
 function iso(x){return String(x).split(/([\u0600-\u06FF][\u0600-\u06FF\s،؛؟]*)/).map(function(seg,i){if(i%2===1)return seg;if(!/\d/.test(seg))return seg;var m=seg.match(/^(\s*)([\s\S]*?)(\s*)$/);return m[1]+'<bdi dir="ltr">'+m[2]+'</bdi>'+m[3]}).join('')}
+function addStep2(name,ar,f,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="auto">'+iso(ar)+(f?'<span class="f2" dir="ltr">'+iso(f)+'</span>':'')+'</td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
 function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+iso(calc)+'</td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
   function calc(){
     $('steps').innerHTML='';var c=+$('c').value,un=+$('un').value,s=+$('s').value,uk=+$('uk').value,m=$('mat').value,a=+$('a').value,l=+$('l').value||0,x=+$('x').value||0;
     if(!(un>0&&s>0&&uk>0&&(l===0||a>0))){['scI','scZ','scR','scX'].forEach(function(k){$(k).textContent='—'});$('status').className='status-bar bad';$('statusTxt').textContent='دخّل الجهد وقدرة المحول وuk أكبر من صفر.';return}
     var zt=uk/100*un*un/(s*1000),rc=l>0?(m==='cu'?0.017241:0.028264)*(1+(m==='cu'?0.00393:0.00403)*(20-20))/a*l:0,xc=x*l/1000,R=rc,X=zt+xc,Z=Math.sqrt(R*R+X*X),ik=c*un/(Math.sqrt(3)*Z)/1000;
     addStep('معاوقة المحول','uk × Un² ÷ Sr = '+uk/100+' × '+un+'² ÷ '+(s*1000),(Math.round(zt*1e5)/1e5)+' أوم');
-    addStep('مقاومة الكابل (عند 20°م)',l+' م × ρ ÷ '+a+' مم²',(Math.round(rc*1e5)/1e5)+' أوم');
+    addStep2('مقاومة الكابل (عند 20°م)','مقاومة الكابل = الطول × المقاومية ÷ المقطع',l+' × ρ ÷ '+a,(Math.round(rc*1e5)/1e5)+' أوم');
     addStep('المعاوقة الكلية Zk','√(R² + X²) = √('+(Math.round(R*1e5)/1e5)+'² + '+(Math.round(X*1e5)/1e5)+'²)',(Math.round(Z*1e5)/1e5)+' أوم');
     addStep('تيار القصر الابتدائي ثلاثي الأوجه','c·Un ÷ (√3·Zk) = '+c+' × '+un+' ÷ (√3 × '+(Math.round(Z*1e5)/1e5)+')',f1(Math.round(ik*100)/100)+' kA');
     $('scI').textContent=f1(Math.round(ik*100)/100);$('scZ').textContent=f1(Math.round(Z*1e5)/100)+' ملي أوم';$('scR').textContent=f1(Math.round(R*1e5)/100)+' ملي أوم';$('scX').textContent=f1(Math.round(X*1e5)/100)+' ملي أوم';

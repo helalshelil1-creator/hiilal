@@ -160,6 +160,7 @@
   footer .credit{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);}
   footer .credit strong{color:var(--amber-strong);}
   footer .credit a{color:var(--amber);text-decoration:none;font-weight:700;font-family:'Lora','Amiri','Noto Naskh Arabic','Noto Color Emoji',serif;}
+.f2{display:block;direction:ltr;unicode-bidi:isolate;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.93em;margin-top:5px;color:var(--muted,#6b7280)}
 </style>
 <link rel="stylesheet" href="../css/motion.css">
 <script src="../js/calc-actions.js" defer></script>
@@ -254,11 +255,12 @@ html body{font-weight:500}
   var TBL={};
 function bd(x){return /[\u0600-\u06FF]/.test(x)?'auto':'ltr'}
 function iso(x){return String(x).split(/([\u0600-\u06FF][\u0600-\u06FF\s،؛؟]*)/).map(function(seg,i){if(i%2===1)return seg;if(!/\d/.test(seg))return seg;var m=seg.match(/^(\s*)([\s\S]*?)(\s*)$/);return m[1]+'<bdi dir="ltr">'+m[2]+'</bdi>'+m[3]}).join('')}
+function addStep2(name,ar,f,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="auto">'+iso(ar)+(f?'<span class="f2" dir="ltr">'+iso(f)+'</span>':'')+'</td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
 function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+iso(calc)+'</td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
   function calc(){
     $('steps').innerHTML='';var md=$('md').value,x=+$('x').value,r,t;
     if(!(x>0)){['nD','nT','nR','nS'].forEach(function(k){$(k).textContent='—'});$('status').className='status-bar bad';$('statusTxt').textContent='دخّل قيمة أكبر من صفر.';return}
-    if(md==='c'){r=x*1.25;addStep('الموصل','حمل مستمر × 125% = '+f1(x)+' × 1.25',f1(Math.round(r*10)/10)+' A/VA');t='210.19(A)(1)'}
+    if(md==='c'){r=x*1.25;addStep2('الموصل','الموصل = الحمل المستمر × 125%',f1(x)+' × 1.25 = '+f1(Math.round(r*10)/10),f1(Math.round(r*10)/10)+' A/VA');t='210.19(A)(1)'}
     else if(md==='d'){var a=Math.min(x,3000),b=Math.max(0,Math.min(x,120000)-3000),c=Math.max(0,x-120000);r=a+b*0.35+c*0.25;addStep('أول 3000 VA','100%',f1(a)+' VA');addStep('من 3001 لـ 120000','35%',f1(Math.round(b*0.35))+' VA');addStep('أكتر من 120000','25%',f1(Math.round(c*0.25))+' VA');t='جدول 220.42'}
     else if(md==='r'){var a=Math.min(x,10000),b=Math.max(0,x-10000);r=a+b*0.5;addStep('أول 10 kVA','100%',f1(a)+' VA');addStep('الباقي','50%',f1(Math.round(b*0.5))+' VA');t='220.44'}
     else{var n=Math.round(x),f=n<=2?1:n===3?0.9:n===4?0.8:n===5?0.7:0.65;r=f;addStep('معامل الطلب','عدد المعدات '+n+' (1 إلى 2 = 100%، 3 = 90%، 4 = 80%، 5 = 70%، 6 فأكثر = 65%)',String(f));t='220.56'}
