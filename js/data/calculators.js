@@ -63,6 +63,15 @@ const CALCULATORS = [
         externalUrl: "calculators/manning-storm-drain.html"
     },
     {
+        id: "duct-sizing-detailed",
+        name: "تحجيم مجاري الهواء (الدكت) الكامل",
+        nameEn: "Duct Sizing (Metric, with Friction Loss)",
+        category: "mep",
+        icon: "wind",
+        desc: "مساحة المجرى من التصريف والسرعة اللي بتدخلها، القطر الدائري، أبعاد المستطيل، وفقد الاحتكاك.",
+        externalUrl: "calculators/duct-sizing.html"
+    },
+    {
         id: "voltage-drop",
         name: "هبوط الجهد",
         nameEn: "Voltage Drop Calculator",
@@ -2078,6 +2087,7 @@ const CALC_IMAGES = {
     "cable-tray": "assets/covers/v2/cable-tray.webp",
     "cooling-load": "assets/covers/v2/cooling-load.webp",
     "duct-sizing": "assets/covers/v2/duct-sizing.webp",
+    "duct-sizing-detailed": "assets/covers/v2/duct-sizing.webp",
     "water-demand": "assets/covers/v2/water-demand.webp",
     "short-circuit": "assets/covers/v2/panel-schedule.webp",
     "transformer-sizing": "assets/covers/v2/transformer-sizing.webp",
