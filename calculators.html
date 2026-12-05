@@ -272,6 +272,8 @@
   <script src="js/data/tools.js"></script>
   <script src="js/data/market-prices.js"></script>
   <script src="js/data/calculators.js"></script>
+<script src="js/data/calc-categories.js"></script>
+<script src="js/data/calc-catalog.js"></script>
   <script src="js/data/encyclopedia.js"></script>
   <script src="js/data/content.js"></script>
   <script src="js/data/codes.js"></script>
@@ -284,129 +286,81 @@
 <script>
 (function() {
     'use strict';
+    var CATS = (typeof CALC_CATEGORIES !== 'undefined') ? CALC_CATEGORIES : [];
+    var ALL = (typeof CALC_CATALOG !== 'undefined') ? CALC_CATALOG : [];
+    var CATMAP = {};
+    CATS.forEach(function(c){ CATMAP[c.id] = c; });
+    var activeCategory = 'all', searchQuery = '';
 
-    const CAT_NAMES = {
-        all: { name: "الكل", icon: "globe" },
-        design: { name: "التصميم", icon: "target" },
-        takeoff: { name: "الحصر", icon: "bar-chart" },
-        construction: { name: "الإنشاءات", icon: "building" },
-        mep: { name: "MEP", icon: "wrench" },
-        protection: { name: "الحماية", icon: "shield-check" },
-        lighting: { name: "الإضاءة", icon: "lightbulb" },
-        power: { name: "القدرة", icon: "plug" }
-    };
-
-    let activeCategory = "all";
-    let searchQuery = "";
-
-    function renderCats() {
-        const el = document.getElementById("calcCats");
-        if (!el) return;
-        const list = (typeof CALCULATORS !== "undefined" && Array.isArray(CALCULATORS)) ? CALCULATORS : [];
-        const counts = {};
-        list.forEach(c => { counts[c.category] = (counts[c.category] || 0) + 1; });
-        const cats = ["all", ...Object.keys(counts).sort()];
-        el.innerHTML = cats.map(cat => {
-            const catData = CAT_NAMES[cat] || { name: cat, icon: "folder" };
-            const count = cat === "all" ? list.length : counts[cat];
-            return `<button class="calc-cat ${cat === activeCategory ? 'active' : ''}" data-cat="${cat}">
-                <span>${Icons.build(catData.icon,"",14)}</span>
-                <span>${catData.name}</span>
-                <span class="count">${count}</span>
-            </button>`;
-        }).join("");
-        el.querySelectorAll(".calc-cat").forEach(btn => {
-            btn.addEventListener("click", () => {
+    function counts(){
+        var m = {};
+        ALL.forEach(function(o){ m[o.c] = (m[o.c]||0)+1; });
+        return m;
+    }
+    function renderCats(){
+        var el = document.getElementById('calcCats');
+        if(!el) return;
+        var m = counts();
+        var html = '<button class="calc-cat '+(activeCategory==='all'?'active':'')+'" data-cat="all"><span>'+
+            ((window.Icons&&Icons.build)?Icons.build('globe','',14):'')+'</span><span>الكل</span><span class="count">'+ALL.length+'</span></button>';
+        CATS.forEach(function(c){
+            if(!m[c.id]) return;
+            html += '<button class="calc-cat '+(activeCategory===c.id?'active':'')+'" data-cat="'+c.id+'">'+
+                '<span>'+((window.Icons&&Icons.build)?Icons.build(c.icon||'folder','',14):'')+'</span>'+
+                '<span>'+c.name+'</span><span class="count">'+m[c.id]+'</span></button>';
+        });
+        el.innerHTML = html;
+        el.querySelectorAll('.calc-cat').forEach(function(btn){
+            btn.addEventListener('click', function(){
                 activeCategory = btn.dataset.cat;
-                el.querySelectorAll(".calc-cat").forEach(b => b.classList.remove("active"));
-                btn.classList.add("active");
+                el.querySelectorAll('.calc-cat').forEach(function(b){ b.classList.remove('active'); });
+                btn.classList.add('active');
                 renderGrid();
             });
         });
     }
-
-    var COVER_FAM={droplet:"water",flame:"fire",plug:"power",battery:"power",wind:"hvac",lightbulb:"light",building:"build",package:"build",layers:"build",anchor:"civil",activity:"general"};
-    var coverCount={},coverSeen={};
-    function famOf(icon){return COVER_FAM[icon]||"general"}
-    function mediaFor(c){
-        if(!c.img)return "";
-        var cnt=coverCount[c.img]||1,used=coverSeen[c.img]||0;
-        coverSeen[c.img]=used+1;
-        if(cnt>1&&used>0){
-            var ico=(window.Icons&&Icons.build)?Icons.build(c.icon,"",34):"";
-            return '<div class="tool-card-media cover-tile" data-fam="'+famOf(c.icon)+'">'+ico+'</div>';
-        }
-        return '<div class="tool-card-media"><img src="'+c.img+'" alt="" loading="lazy"></div>';
+    function card(o){
+        var cat = CATMAP[o.c] || { name: '', icon: 'folder' };
+        var ico = (window.Icons&&Icons.build) ? Icons.build(cat.icon||'folder','',26) : '';
+        var quick = o.q ? '<a href="'+o.q+'" class="quick-chip" onclick="event.stopPropagation()">سريع</a>' : '';
+        var steps = o.s>0 ? '<span class="steps-chip">'+o.s+' خطوات</span>' : '';
+        return '<div class="tool-card calc-card">'+
+            '<a href="'+o.u+'" class="calc-card-link">'+
+                '<div class="tool-card-head"><div class="cat-icon">'+ico+'</div>'+
+                '<div style="flex:1;"><h3>'+o.n+'</h3>'+steps+'</div></div>'+
+                '<p>'+o.d+'</p>'+
+                '<div class="tool-card-footer"><span class="tool-tag">'+(cat.name||'')+'</span>'+
+                '<span style="color:var(--cyan);font-weight:800;font-size:13px">فتح ←</span></div>'+
+            '</a>'+quick+'</div>';
     }
-    function renderCalcCard(c) {
-        const url = c.externalUrl ? c.externalUrl : `calculator.html?id=${c.id}`;
-        const iconHTML = (window.Icons && Icons.build) ? Icons.build(c.icon, "", 26) : "";
-        const catData = CAT_NAMES[c.category] || { name: c.category, icon: "folder" };
-        const isFav = (window.Store && Store.isFavorite("calc:" + c.id));
-        const favIconHTML = (window.Icons && Icons.build) ? Icons.build("heart", "", 16) : "";
-        const mediaHTML = mediaFor(c);
-        return `
-            <a href="${url}" class="tool-card">
-                <div class="fav-badge ${isFav ? 'active' : ''}" data-fav-id="calc:${c.id}" onclick="event.preventDefault(); event.stopPropagation(); toggleFav(this, 'calc:${c.id}');">
-                    ${favIconHTML}
-                </div>
-                ${mediaHTML}
-                <div class="tool-card-head">
-                    <div class="cat-icon">${iconHTML}</div>
-                    <div style="flex:1;">
-                        <h3>${c.name}${c.badge ? ' <span style="display:inline-block;padding:1px 8px;border-radius:999px;background:var(--cyan);color:#06202b;font-size:9px;font-weight:900;vertical-align:middle;margin-inline-start:6px">' + c.badge + '</span>' : ''}</h3>
-                        <span class="tool-name-en">${c.nameEn}</span>
-                    </div>
-                </div>
-                <p>${c.desc}</p>
-                <div class="tool-card-footer">
-                    <span class="tool-tag">${Icons.build(catData.icon,"",12)} ${catData.name}</span>
-                    <span style="color: var(--cyan); font-weight: 800; font-size: 13px;">فتح ←</span>
-                </div>
-            </a>
-        `;
-    }
-
-    function renderGrid() {
-        const grid = document.getElementById("calcGrid");
-        if (!grid) return;
-        const all = (typeof CALCULATORS !== "undefined" && Array.isArray(CALCULATORS)) ? CALCULATORS : [];
-        coverCount={};coverSeen={};
-        all.forEach(function(c){if(c.img)coverCount[c.img]=(coverCount[c.img]||0)+1});
-        let list = all.slice();
-        if (activeCategory !== "all") list = list.filter(c => c.category === activeCategory);
-        if (searchQuery) {
-            const q = searchQuery.toLowerCase();
-            list = list.filter(c =>
-                (c.name || "").toLowerCase().includes(q) ||
-                (c.nameEn || "").toLowerCase().includes(q) ||
-                (c.desc || "").toLowerCase().includes(q)
-            );
+    function renderGrid(){
+        var grid = document.getElementById('calcGrid');
+        if(!grid) return;
+        var list = ALL.slice();
+        if(activeCategory !== 'all') list = list.filter(function(o){ return o.c === activeCategory; });
+        if(searchQuery){
+            var q = searchQuery.toLowerCase();
+            list = list.filter(function(o){
+                return (o.n||'').toLowerCase().indexOf(q) > -1 || (o.d||'').toLowerCase().indexOf(q) > -1;
+            });
         }
-        if (list.length === 0) {
-            grid.innerHTML = `<div class="empty" style="grid-column:1/-1;"><div class="empty-icon">🧮</div><h2>لا توجد حاسبات</h2></div>`;
+        if(!list.length){
+            grid.innerHTML = '<div class="empty" style="grid-column:1/-1;"><h2>مفيش حاسبة بالاسم ده</h2></div>';
             return;
         }
-        grid.innerHTML = list.map(renderCalcCard).join("");
+        grid.innerHTML = list.map(card).join('');
     }
-
-    function initSearch() {
-        const input = document.getElementById("calcSearch");
-        if (!input) return;
-        let timer;
-        input.addEventListener("input", e => {
-            clearTimeout(timer);
-            timer = setTimeout(() => {
-                searchQuery = e.target.value.trim();
-                renderGrid();
-            }, 250);
+    function initSearch(){
+        var input = document.getElementById('calcSearch');
+        if(!input) return;
+        var t;
+        input.addEventListener('input', function(e){
+            clearTimeout(t);
+            t = setTimeout(function(){ searchQuery = e.target.value.trim(); renderGrid(); }, 200);
         });
     }
-
-    document.addEventListener("DOMContentLoaded", () => {
-        renderCats();
-        renderGrid();
-        initSearch();
+    document.addEventListener('DOMContentLoaded', function(){
+        renderCats(); renderGrid(); initSearch();
     });
 })();
 </script>

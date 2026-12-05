@@ -2263,3 +2263,10 @@ html body,html body *,html body *::before,html body *::after,html body input,htm
 
 /* bio: product names must never break across lines */
 .pname{white-space:nowrap;unicode-bidi:isolate}
+
+/* ===== كتالوج الحاسبات: كارت واحد لكل موضوع + شيب سريع ===== */
+.calc-card{padding:0;display:flex;flex-direction:column}
+.calc-card-link{display:flex;flex-direction:column;gap:12px;padding:20px 20px 10px;flex:1;color:inherit;text-decoration:none;border-radius:inherit}
+.steps-chip{display:inline-block;margin-top:6px;font-size:11px;font-weight:800;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:1px 8px}
+.quick-chip{display:block;margin:0 20px 18px;padding:7px 0;text-align:center;border-radius:10px;background:rgba(6,182,212,.12);border:1px solid rgba(6,182,212,.4);color:var(--cyan);font-size:12px;font-weight:900;text-decoration:none}
+.quick-chip:hover{background:rgba(6,182,212,.22)}
