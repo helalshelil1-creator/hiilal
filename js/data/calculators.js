@@ -1436,6 +1436,105 @@ const CALCULATORS = [
         }
     }
     ,{
+        id: "pipe-thermal-expansion",
+        name: "التمدد الحراري للمواسير",
+        nameEn: "Pipe Thermal Expansion",
+        category: "mep",
+        icon: "activity",
+        desc: "الاستطالة الحرة لماسورة من طولها وفرق الحرارة ومعامل التمدد الحراري للمادة.",
+        inputs: [
+            { id: "l", label: "طول الماسورة", unit: "m", type: "number", required: true, min: 0.01 },
+            { id: "dt", label: "فرق الحرارة ΔT", unit: "K", type: "number", required: true, min: 0.1 },
+            { id: "alpha", label: "معامل التمدد الحراري للمادة", unit: "10⁻⁶/K", type: "number", required: true, min: 0.1, step: 0.1 }
+        ],
+        calculate(v) {
+            const L = Number(v.l), dT = Number(v.dt), a = Number(v.alpha);
+            if (!(L > 0 && dT > 0 && a > 0)) return { error: "تحقق من القيم" };
+            const dL = a * 1e-6 * L * dT;
+            return {
+                results: [
+                    { label: "الاستطالة ΔL", value: (dL * 1000).toFixed(2), unit: "mm" },
+                    { label: "الاستطالة ΔL", value: dL.toFixed(4), unit: "m" }
+                ],
+                formula: "ΔL = α · L · ΔT",
+                steps: [`ΔL = ${(a * 1e-6).toFixed(6)} × ${L} × ${dT} = ${dL.toFixed(4)} m`],
+                notes: [
+                    "معامل التمدد بيتغير شوية مع درجة الحرارة، والقيمة اللي بتستخدمها لازم تكون عند مدى التشغيل. خده من جدول المادة اللي شغال بيها.",
+                    "الاستطالة دي حرة؛ لو الماسورة مقيدة بترد في صورة إجهاد، ولها حسابات تانية."
+                ],
+                references: ["ΔL = α·L·ΔT"]
+            };
+        }
+    }
+    ,{
+        id: "water-hammer-joukowsky",
+        name: "ضغط الطرق المائي",
+        nameEn: "Water Hammer Surge (Joukowsky)",
+        category: "mep",
+        icon: "droplet",
+        desc: "أقصى ارتفاع ضغط من الغلق المفاجئ للتصرف من سرعة المياه وسرعة الموجة وكثافة السائل.",
+        inputs: [
+            { id: "rho", label: "كثافة السائل", unit: "kg/m³", type: "number", required: true, min: 1 },
+            { id: "a", label: "سرعة الموجة في الماسورة", unit: "m/s", type: "number", required: true, min: 1 },
+            { id: "dv", label: "التغير في السرعة Δv", unit: "m/s", type: "number", required: true, min: 0.001 }
+        ],
+        calculate(v) {
+            const rho = Number(v.rho), a = Number(v.a), dv = Number(v.dv);
+            if (!(rho > 0 && a > 0 && dv > 0)) return { error: "تحقق من القيم" };
+            const dp = rho * a * dv;
+            return {
+                results: [
+                    { label: "ارتفاع الضغط Δp", value: (dp / 1000).toFixed(1), unit: "kPa" },
+                    { label: "ارتفاع الضغط Δp", value: (dp / 1e5).toFixed(2), unit: "bar" }
+                ],
+                formula: "Δp = ρ · a · Δv",
+                steps: [`Δp = ${rho} × ${a} × ${dv} = ${(dp / 1000).toFixed(1)} kPa`],
+                notes: [
+                    "دي أقصى قيمة، وبتحصل مع الغلق الفوري. لو زمن الغلق أطول من الزمن اللي الموجة بترجع فيه (2L/a) الضغط الفعلي بيبقى أقل.",
+                    "سرعة الموجة a بتعتمد على مادة الماسورة ونسبة القطر للسمك، وخدها من جداول المواصفة أو حساب المادة."
+                ],
+                references: ["Δp = ρ·a·Δv"]
+            };
+        }
+    }
+    ,{
+        id: "chiller-cop",
+        name: "كفاءة التشيلر",
+        nameEn: "Chiller Efficiency (COP, EER, kW/TR)",
+        category: "mep",
+        icon: "thermometer",
+        desc: "تحويل بين COP وEER وkW لكل طن تبريد.",
+        inputs: [
+            { id: "mode", label: "المدخل عندك", type: "select", options: [{ value: "kwtr", label: "kW/TR" }, { value: "cop", label: "COP" }] },
+            { id: "val", label: "القيمة", unit: "", type: "number", required: true, min: 0.01, step: 0.01 }
+        ],
+        calculate(v) {
+            const x = Number(v.val);
+            if (!(x > 0)) return { error: "تحقق من القيمة" };
+            const cop = v.mode === "cop" ? x : 3.517 / x;
+            const kwtr = 3.517 / cop;
+            const eer = cop * 3.412;
+            return {
+                results: [
+                    { label: "COP", value: cop.toFixed(2), unit: "" },
+                    { label: "kW لكل طن تبريد", value: kwtr.toFixed(3), unit: "kW/TR" },
+                    { label: "EER", value: eer.toFixed(2), unit: "Btu/Wh" }
+                ],
+                formula: "COP = 3.517 / (kW/TR)",
+                steps: [
+                    `طن تبريد واحد = 3.517 kW`,
+                    v.mode === "cop" ? `kW/TR = 3.517 / ${x} = ${kwtr.toFixed(3)}` : `COP = 3.517 / ${x} = ${cop.toFixed(2)}`,
+                    `EER = ${cop.toFixed(2)} × 3.412 = ${eer.toFixed(2)}`
+                ],
+                notes: [
+                    "القيم دي عند ظروف التصميم الكاملة. الكفاءة بتقل مع الأحمال الجزئية ودرجة حرارة المكثف الأعلى.",
+                    "EER بوحدة Btu/Wh، والتحويل بين COP وEER بمعامل 3.412."
+                ],
+                references: ["1 طن تبريد = 3.517 kW", "EER = COP × 3.412"]
+            };
+        }
+    }
+    ,{
         id: "chilled-water-flow",
         name: "تصرف المياه المثلجة من حمل التبريد",
         nameEn: "Chilled Water Flow from Cooling Load",
