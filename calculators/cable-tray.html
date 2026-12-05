@@ -163,6 +163,7 @@
   .chk{display:flex;gap:8px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line,#ddd);font-size:13.5px;line-height:1.65}
   .chk:last-child{border-bottom:0}.chk .m{flex:none;font-weight:700;width:20px;text-align:center}.chk.ok .m{color:#1c7c3a}.chk.bad .m{color:#b3261e}.chk.na .m{color:#8a7a3a}
   .chk .src{display:block;font-size:11.5px;color:var(--ink-dim)}
+.f2{display:block;direction:ltr;unicode-bidi:isolate;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.93em;margin-top:5px;color:var(--muted,#6b7280)}
 </style>
 <link rel="stylesheet" href="../css/motion.css">
 <script src="../js/calc-actions.js" defer></script>
@@ -322,7 +323,7 @@ html body{font-weight:500}
     for(var i=0;i<C.length;i++){
       add('كابل '+(i+1)+' ('+TNAME[C[i].t]+' '+C[i].k+' مم²)','القطر '+f1(C[i].d),C[i].d);
       if(i<C.length-1){var a=C[i],b=C[i+1],f=((a.t==='3'||a.t==='4'||a.t==='4r'||b.t==='3'||b.t==='4'||b.t==='4r')?2:1),g=f*Math.max(a.d,b.d);
-        add('مسافة بين '+(i+1)+' و'+(i+2),f+' × أكبر من '+f1(a.d)+' و'+f1(b.d),g)}
+        add('مسافة بين '+(i+1)+' و'+(i+2),'المسافة = معامل × أكبر قطر من الكابلين'+'<span class="f2" dir="ltr">'+f+' × '+f1(Math.max(a.d,b.d))+' = '+f1(g)+'</span>',g)}
     }
     add('حافة أخيرة','½ × '+f1(last.d),last.d/2);
     var base=tot,pr=parseFloat($('rsv').value);if(!(pr>=0))pr=0;if(pr>50)pr=50;
@@ -353,7 +354,7 @@ html body{font-weight:500}
     if(hMin!==null)hRec=(dmax>30&&hMin<100)?100:hMin;
     var fill=null;
     if(std&&hRec){for(j=0;j<HSTD.length;j++){if(HSTD[j]<hRec)continue;fill=sumA/(std*HSTD[j]);if(fill<=0.5){hRec=HSTD[j];break}}}
-    var tr3=document.createElement('tr');var c3txt='أكبر قطر '+f1(dmax)+' + خلوص '+CLR+' = '+f1(need)+' ← أقل ارتفاع قياسي '+(hMin||'—')+(hRec&&hRec!==hMin?' ، المختار '+hRec:'');tr3.innerHTML='<td>ارتفاع التري (طبقة واحدة)</td><td dir="'+bd(c3txt)+'">'+iso(c3txt)+'</td><td dir="ltr">'+iso(hRec||'—')+'</td>';tb.appendChild(tr3);
+    var tr3=document.createElement('tr');var c3txt='ارتفاع التري = أكبر قطر + خلوص، وأقل ارتفاع قياسي'+(hRec&&hRec!==hMin?' (المختار '+hRec+')':'')+'<span class="f2" dir="ltr">'+f1(dmax)+' + '+CLR+' = '+f1(need)+' → min '+(hMin||'—')+'</span>';tr3.innerHTML='<td>ارتفاع التري (طبقة واحدة)</td><td dir="'+bd(c3txt)+'">'+iso(c3txt)+'</td><td dir="ltr">'+iso(hRec||'—')+'</td>';tb.appendChild(tr3);
     $('wMm').innerHTML=cm(W);
     $('sumLine').innerHTML='<span dir="ltr" style="display:block;text-align:center"><b>W</b> = '+lines.join(' + ')+' = '+f1(base)+(pr>0?' + reserve '+pr+'% = <b>'+f1(W)+'</b>':' = <b>'+f1(W)+'</b>')+' mm = '+f1(W/10)+' cm</span>';
     if(!std||!hRec){
