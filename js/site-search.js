@@ -2,7 +2,7 @@
    Reads only data already on the site (calculators, tools, encyclopedia, codes, specs, products, content, pages). */
 (function () {
   'use strict';
-  var input = document.getElementById('globalSearch');
+  var input = document.getElementById('globalSearch') || document.getElementById('toolsSearch') || document.getElementById('calcSearch');
   if (!input) return;
   var index = null, box = null, items = [], active = -1;
 
