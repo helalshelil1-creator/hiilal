@@ -225,6 +225,15 @@ const CALCULATORS = [
         externalUrl: "calculators/water-heater-capacity.html"
     },
     {
+        id: "septic-tank-sizing",
+        name: "حجم خزان التحليل",
+        nameEn: "Septic Tank Sizing",
+        category: "mep",
+        icon: "droplet",
+        desc: "حجم الخزان من عدد السكان ومعدل الاستهلاك وزمن الاحتجاز، مع حجم الطمي بين مرات التفريغ.",
+        externalUrl: "calculators/septic-tank-sizing.html"
+    },
+    {
         id: "voltage-drop",
         name: "هبوط الجهد",
         nameEn: "Voltage Drop Calculator",
@@ -2258,6 +2267,7 @@ const CALC_IMAGES = {
     "condensate-drain": "assets/covers/v2/cooling-load.webp",
     "gas-pipe-sizing": "assets/covers/v2/water-demand.webp",
     "water-heater-capacity": "assets/covers/v2/water-demand.webp",
+    "septic-tank-sizing": "assets/covers/v2/water-demand.webp",
     "water-demand": "assets/covers/v2/water-demand.webp",
     "short-circuit": "assets/covers/v2/panel-schedule.webp",
     "transformer-sizing": "assets/covers/v2/transformer-sizing.webp",
