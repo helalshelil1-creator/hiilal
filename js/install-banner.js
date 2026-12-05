@@ -100,7 +100,14 @@
     document.body.appendChild(root);
     requestAnimationFrame(function () { requestAnimationFrame(function () { if (root) root.classList.add("in"); }); });
     /* يختفي لوحده بعد 8 ثواني من غير ما يتسجل "تم الإغلاق" (يرجع في الزيارة الجاية) */
-    setTimeout(function () { if (root) close(false); }, 8000);
+    setTimeout(function () { if (root) close(false); }, 4500);
+    /* يختفي مع أول سكرول للمستخدم بدل ما يفضل فوق الكروت */
+    (function(){
+      var fired=false;
+      function onScroll(){ if(fired)return; if((window.scrollY||0)<40)return; fired=true;
+        window.removeEventListener('scroll',onScroll,{passive:true}); if(root) close(false); }
+      window.addEventListener('scroll',onScroll,{passive:true});
+    })();
     root.querySelector(".ib-x").onclick = function () { close(true); };
     root.querySelector("[data-ib=go]").onclick = function () {
       if (deferred) {

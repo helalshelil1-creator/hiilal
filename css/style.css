@@ -2226,3 +2226,23 @@ html body,html body *,html body *::before,html body *::after,html body input,htm
 .hl-links-title{flex:0 0 100%;font-size:12px;font-weight:800;opacity:.75}
 .hl-links a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid rgba(103,232,249,.4);color:inherit;font-size:13px;font-weight:700;text-decoration:none;background:rgba(103,232,249,.08)}
 .hl-links a:hover{background:rgba(103,232,249,.2)}
+
+/* ========================================
+   TYPO SCALE (mobile) — 8/16/24/32/48
+======================================== */
+@media (max-width:700px){
+  h1{font-size:24px;line-height:1.28}
+  h2{font-size:18px;line-height:1.35}
+  h3{font-size:15px;line-height:1.45}
+  p{line-height:1.7}
+  .tool-card{padding:16px}
+  .tool-card-media{margin:-16px -16px 0;height:150px}
+  .tool-card h3{font-size:15px;line-height:1.4}
+  .tool-card p{font-size:13px;line-height:1.7;margin:8px 0 16px}
+  .tool-card-head{gap:12px}
+  .grid{gap:16px}
+  section{padding-top:24px;padding-bottom:24px}
+  .section{padding-top:24px;padding-bottom:24px}
+  table{font-size:12.5px;line-height:1.6}
+  th,td{padding:8px}
+}

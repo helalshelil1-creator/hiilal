@@ -1032,14 +1032,13 @@ document.addEventListener("DOMContentLoaded", () => {
 <script>
 /* hide floating buttons while scrolling down on mobile so they stop covering cards */
 (function(){
-  var last=window.scrollY||0,t=null;
+  var last=window.scrollY||0;
   function setHidden(h){document.body.classList.toggle('fab-hidden',h)}
   window.addEventListener('scroll',function(){
     if(window.innerWidth>700){setHidden(false);return}
     var y=window.scrollY||0;
     if(y>last+6){setHidden(true)} else if(y<last-6){setHidden(false)}
     last=y;
-    clearTimeout(t);t=setTimeout(function(){setHidden(false)},900);
   },{passive:true});
 })();
 </script>
