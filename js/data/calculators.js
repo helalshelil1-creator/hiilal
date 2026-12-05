@@ -64,12 +64,21 @@ const CALCULATORS = [
     },
     {
         id: "duct-sizing-detailed",
-        name: "تحجيم مجاري الهواء (الدكت) الكامل",
+        name: "تحجيم مجاري الهواء (دكت) — كامل",
         nameEn: "Duct Sizing (Metric, with Friction Loss)",
         category: "mep",
         icon: "wind",
         desc: "مساحة المجرى من التصريف والسرعة اللي بتدخلها، القطر الدائري، أبعاد المستطيل، وفقد الاحتكاك.",
         externalUrl: "calculators/duct-sizing.html"
+    },
+    {
+        id: "water-pipe-friction",
+        name: "فقد الضغط في مواسير المياه",
+        nameEn: "Water Pipe Friction Loss (Hazen-Williams)",
+        category: "mep",
+        icon: "droplet",
+        desc: "السرعة وفقد الضغط بمعادلة هيزن-وليامز من التصريف والقطر ومعامل C اللي بتدخلهم.",
+        externalUrl: "calculators/water-pipe-friction.html"
     },
     {
         id: "voltage-drop",
@@ -721,7 +730,7 @@ const CALCULATORS = [
     },
     {
         id: "duct-sizing",
-        name: "تصميم الدكتات",
+        name: "تحجيم دكت سريع (CFM/بوصة)",
         nameEn: "Duct Sizing",
         category: "mep",
         icon: "wind",
@@ -2088,6 +2097,7 @@ const CALC_IMAGES = {
     "cooling-load": "assets/covers/v2/cooling-load.webp",
     "duct-sizing": "assets/covers/v2/duct-sizing.webp",
     "duct-sizing-detailed": "assets/covers/v2/duct-sizing.webp",
+    "water-pipe-friction": "assets/covers/v2/water-demand.webp",
     "water-demand": "assets/covers/v2/water-demand.webp",
     "short-circuit": "assets/covers/v2/panel-schedule.webp",
     "transformer-sizing": "assets/covers/v2/transformer-sizing.webp",
