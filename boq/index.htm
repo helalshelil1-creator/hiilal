@@ -643,6 +643,9 @@ tbody tr:nth-child(even) td.spec {
 @media(max-width:768px){
   /* separate borders: collapsed borders leave a seam when two columns are sticky */
   .tbl-scroll table{border-collapse:separate;border-spacing:0}
+  /* narrower sticky columns on phones: 40px number + 150px item name */
+  .tbl-scroll table col:first-child{width:40px!important}
+  .tbl-scroll table col:nth-child(2){width:150px!important}
   .tbl-scroll table thead th:first-child,
   .tbl-scroll table tbody td:first-child{
     position:sticky; right:0; z-index:7;
@@ -652,7 +655,7 @@ tbody tr:nth-child(even) td.spec {
   .tbl-scroll table tbody tr:hover td:first-child{background:#f0f6ff}
   .tbl-scroll table thead th:nth-child(2),
   .tbl-scroll table tbody td:nth-child(2){
-    position:sticky; right:46px; z-index:6;
+    position:sticky; right:40px; z-index:6;
     box-shadow:-10px 0 12px -10px rgba(15,39,68,.5);
   }
   .tbl-scroll table thead th:first-child{z-index:12}
@@ -663,7 +666,17 @@ tbody tr:nth-child(even) td.spec {
   }
   .tbl-swipe-hint b{color:var(--copper-d);font-weight:900}
 }
-@media print{.tbl-swipe-hint{display:none!important}}
+@media print{
+  .tbl-swipe-hint{display:none!important}
+  /* keep printed output identical: no sticky, no separate borders */
+  .tbl-scroll table{border-collapse:collapse!important}
+  .tbl-scroll table thead th:first-child,
+  .tbl-scroll table tbody td:first-child,
+  .tbl-scroll table thead th:nth-child(2),
+  .tbl-scroll table tbody td:nth-child(2){
+    position:static!important; box-shadow:none!important;
+  }
+}
 
 /* ===== PRINT ===== */
 @media print{
@@ -1951,7 +1964,7 @@ document.addEventListener('blur',function(e){var c=e.target.classList&&e.target.
 // ===== مسودة تلقائية محلية (حفظ واسترجاع اختيارات المقاس/الماركة/الكمية/السعر) =====
 (function(){
   var DRAFT_KEY='boq_draft';
-  var BOQ_DRAFT_VERSION='v3.5.327'; // يتغير مع أي تحديث أسعار/بنود حتى لا تُطبق مسودة قديمة على أسعار متغيرة
+  var BOQ_DRAFT_VERSION='v3.5.328'; // يتغير مع أي تحديث أسعار/بنود حتى لا تُطبق مسودة قديمة على أسعار متغيرة
   var restoring=false;
   function rows(){ return [].slice.call(document.querySelectorAll('tr[data-price]')); }
   function save(){
