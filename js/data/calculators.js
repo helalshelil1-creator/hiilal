@@ -1535,6 +1535,112 @@ const CALCULATORS = [
         }
     }
     ,{
+        id: "generator-fuel-consumption",
+        name: "استهلاك وقود المولد",
+        nameEn: "Generator Fuel Consumption",
+        category: "mep",
+        icon: "zap",
+        desc: "استهلاك الوقود بالساعة من الحمل واستهلاك الوقود النوعي في كتالوج المولد، وزمن تشغيل خزان معروف.",
+        inputs: [
+            { id: "kw", label: "الحمل الكهربائي", unit: "kW", type: "number", required: true, min: 0.1 },
+            { id: "sfc", label: "الاستهلاك النوعي عند الحمل ده", unit: "L/kWh", type: "number", required: true, min: 0.01, step: 0.01 },
+            { id: "tank", label: "سعة خزان الوقود (اختياري)", unit: "L", type: "number", min: 0 }
+        ],
+        calculate(v) {
+            const kw = Number(v.kw), sfc = Number(v.sfc), tank = Number(v.tank || 0);
+            if (!(kw > 0 && sfc > 0)) return { error: "تحقق من القيم" };
+            const lph = kw * sfc;
+            const results = [
+                { label: "الاستهلاك في الساعة", value: lph.toFixed(1), unit: "L/h" },
+                { label: "الاستهلاك في اليوم (24 ساعة)", value: (lph * 24).toFixed(0), unit: "L" }
+            ];
+            if (tank > 0) results.push({ label: "زمن الخزان عند الحمل ده", value: (tank / lph).toFixed(1), unit: "h" });
+            return {
+                results,
+                formula: "الاستهلاك = القدرة × SFC",
+                steps: [`L/h = ${kw} × ${sfc} = ${lph.toFixed(1)}`],
+                notes: [
+                    "SFC بيتغير مع نسبة التحميل: عند الأحمال الجزئية الاستهلاك لكل kWh بيزيد. خد الرقم من منحنى الكتالوج عند نفس نسبة التحميل.",
+                    "الحساب للوقود بالساعة عند الحمل الثابت؛ التشغيل المتقطع أو تغيّر الحمل بيغيّر المتوسط."
+                ],
+                references: ["L/h = kW × L/kWh"]
+            };
+        }
+    }
+    ,{
+        id: "cooling-tower-approach",
+        name: "الأبروتش والمجال لبرج التبريد",
+        nameEn: "Cooling Tower Approach and Range",
+        category: "mep",
+        icon: "wind",
+        desc: "الأبروتش (Approach) والمجال (Range) من درجات حرارة المياه والبولب الرطب.",
+        inputs: [
+            { id: "tin", label: "مياه راجعة للبرج (دخول)", unit: "°C", type: "number", required: true },
+            { id: "tout", label: "مياه خارجة من البرج", unit: "°C", type: "number", required: true },
+            { id: "twb", label: "درجة حرارة البولب الرطب", unit: "°C", type: "number", required: true }
+        ],
+        calculate(v) {
+            const tin = Number(v.tin), tout = Number(v.tout), twb = Number(v.twb);
+            if (![tin, tout, twb].every(n => isFinite(n))) return { error: "تحقق من القيم" };
+            const range = tin - tout, app = tout - twb;
+            if (!(range > 0)) return { error: "مياه الدخول لازم تكون أسخن من الخارجة" };
+            if (!(app > 0)) return { error: "مياه الخروج لازم تكون أسخن من البولب الرطب" };
+            return {
+                results: [
+                    { label: "المجال (Range)", value: range.toFixed(1), unit: "K" },
+                    { label: "الأبروتش (Approach)", value: app.toFixed(1), unit: "K" }
+                ],
+                formula: "الأبروتش = مياه الخروج − البولب الرطب",
+                steps: [
+                    `المجال = ${tin} − ${tout} = ${range.toFixed(1)} K`,
+                    `الأبروتش = ${tout} − ${twb} = ${app.toFixed(1)} K`
+                ],
+                notes: [
+                    "الأبروتش هو الفرق بين مياه الخروج والبولب الرطب. كل ما يقل الأبروتش التصميمي يكبر حجم البرج وتزيد التكلفة، والقيمة التصميمية بتتحدد من ظروف الموقع والمالك.",
+                    "الحساب هندسي بحت، مش بيحسب عدد خلايا ولا تصرف الهواء."
+                ],
+                references: ["Approach = T_out − T_wb", "Range = T_in − T_out"]
+            };
+        }
+    }
+    ,{
+        id: "expansion-tank-sizing",
+        name: "حجم خزان التمدد",
+        nameEn: "Expansion Tank Sizing",
+        category: "mep",
+        icon: "droplet",
+        desc: "حجم خزان التمدد لدائرة مقفولة من حجم المياه ومعامل التمدد وضغطي التشغيل.",
+        inputs: [
+            { id: "vs", label: "حجم المياه في الدائرة", unit: "L", type: "number", required: true, min: 1 },
+            { id: "e", label: "معامل التمدد (من جدول المائع)", unit: "%", type: "number", required: true, min: 0.01, step: 0.01 },
+            { id: "p1", label: "ضغط الشحن (مطلق)", unit: "bar", type: "number", required: true, min: 0.1, step: 0.01 },
+            { id: "p2", label: "أقصى ضغط تشغيل (مطلق)", unit: "bar", type: "number", required: true, min: 0.2, step: 0.01 }
+        ],
+        calculate(v) {
+            const vs = Number(v.vs), e = Number(v.e), p1 = Number(v.p1), p2 = Number(v.p2);
+            if (!(vs > 0 && e > 0 && p1 > 0 && p2 > p1)) return { error: "تحقق من القيم: الضغط الأقصى لازم يكون أكبر من ضغط الشحن" };
+            const dv = vs * e / 100;
+            const vt = dv / (1 - p1 / p2);
+            return {
+                results: [
+                    { label: "التمدد ΔV", value: dv.toFixed(1), unit: "L" },
+                    { label: "حجم الخزان المطلوب", value: vt.toFixed(1), unit: "L" }
+                ],
+                formula: "V_t = (V_s · e) / (1 − P1/P2)",
+                steps: [
+                    `ΔV = ${vs} × ${e} / 100 = ${dv.toFixed(1)} L`,
+                    `V_t = ${dv.toFixed(1)} / (1 − ${p1}/${p2}) = ${vt.toFixed(1)} L`
+                ],
+                notes: [
+                    "الضغوط هنا مطلقة (bar abs)، مش جيج. لو عندك ضغط جيج زوّد 1 بار.",
+                    "الطريقة مبسطة ومش بتضيف احتياطي للماء المفقود، والحجم النهائي بيتقرب لأقرب مقاس من الكتالوج.",
+                    "معامل التمدد بيتوقف على نوع المائع ومدى الحرارة؛ خده من جدول المائع اللي شغال بيه."
+                ],
+                references: ["V_t = ΔV / (1 − P1/P2)"]
+            };
+        }
+    }
+    ,{
         id: "chilled-water-flow",
         name: "تصرف المياه المثلجة من حمل التبريد",
         nameEn: "Chilled Water Flow from Cooling Load",
