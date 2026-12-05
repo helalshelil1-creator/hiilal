@@ -189,6 +189,15 @@ const CALCULATORS = [
         externalUrl: "calculators/fuel-tank-sizing.html"
     },
     {
+        id: "mccb-acb-selection",
+        name: "اختيار قاطع MCCB / ACB",
+        nameEn: "MCCB / ACB Selection",
+        category: "power",
+        icon: "activity",
+        desc: "المقاس القياسي من تيار الحمل، وضبط Ir، وفحص حماية الكابل وقدرة القطع مقابل تيار القصر.",
+        externalUrl: "calculators/mccb-acb-selection.html"
+    },
+    {
         id: "voltage-drop",
         name: "هبوط الجهد",
         nameEn: "Voltage Drop Calculator",
@@ -2218,6 +2227,7 @@ const CALC_IMAGES = {
     "sump-pump-storage": "assets/covers/v2/water-demand.webp",
     "booster-pump-head": "assets/covers/v2/water-demand.webp",
     "fuel-tank-sizing": "assets/covers/v2/generator-sizing.webp",
+    "mccb-acb-selection": "assets/covers/v2/panel-schedule.webp",
     "water-demand": "assets/covers/v2/water-demand.webp",
     "short-circuit": "assets/covers/v2/panel-schedule.webp",
     "transformer-sizing": "assets/covers/v2/transformer-sizing.webp",
