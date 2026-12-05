@@ -180,6 +180,15 @@ const CALCULATORS = [
         externalUrl: "calculators/booster-pump-head.html"
     },
     {
+        id: "fuel-tank-sizing",
+        name: "سعة خزان الديزل للمولد",
+        nameEn: "Generator Fuel Tank Capacity",
+        category: "mep",
+        icon: "plug",
+        desc: "حجم خزان الديزل من استهلاك المولد وساعات التشغيل وأيام الاستقلالية، مع الأمان ومعامل التعبئة.",
+        externalUrl: "calculators/fuel-tank-sizing.html"
+    },
+    {
         id: "voltage-drop",
         name: "هبوط الجهد",
         nameEn: "Voltage Drop Calculator",
@@ -2208,6 +2217,7 @@ const CALC_IMAGES = {
     "rainwater-drainage": "assets/covers/v2/water-demand.webp",
     "sump-pump-storage": "assets/covers/v2/water-demand.webp",
     "booster-pump-head": "assets/covers/v2/water-demand.webp",
+    "fuel-tank-sizing": "assets/covers/v2/generator-sizing.webp",
     "water-demand": "assets/covers/v2/water-demand.webp",
     "short-circuit": "assets/covers/v2/panel-schedule.webp",
     "transformer-sizing": "assets/covers/v2/transformer-sizing.webp",
