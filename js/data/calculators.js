@@ -108,6 +108,15 @@ const CALCULATORS = [
         externalUrl: "calculators/fire-pump-nfpa20.html"
     },
     {
+        id: "pump-pipe-sizing",
+        name: "تحجيم ماسورة السحب والطرد",
+        nameEn: "Pump Suction and Discharge Pipe Sizing",
+        category: "mep",
+        icon: "droplet",
+        desc: "قطر ماسورة السحب والطرد من التصريف والسرعة القصوى، وأقرب مقاس قياسي والسرعة الفعلية عنده.",
+        externalUrl: "calculators/pump-pipe-sizing.html"
+    },
+    {
         id: "voltage-drop",
         name: "هبوط الجهد",
         nameEn: "Voltage Drop Calculator",
@@ -2128,6 +2137,7 @@ const CALC_IMAGES = {
     "pump-sizing": "assets/covers/v2/fire-pump.webp",
     "water-tank-sizing": "assets/covers/v2/water-demand.webp",
     "fire-pump-nfpa20": "assets/covers/v2/fire-pump.webp",
+    "pump-pipe-sizing": "assets/covers/v2/fire-pump.webp",
     "water-demand": "assets/covers/v2/water-demand.webp",
     "short-circuit": "assets/covers/v2/panel-schedule.webp",
     "transformer-sizing": "assets/covers/v2/transformer-sizing.webp",
