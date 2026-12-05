@@ -16,6 +16,9 @@
     var t = parseInt(ls.get(KEY) || "0", 10);
     return t && (Date.now() - t) < DAYS * 864e5;
   }
+  /* Not inside calculators: the banner would cover the result and the action buttons. */
+  var pth = location.pathname || "";
+  if (pth.indexOf("/calculators/") !== -1 || /\/calculator(\.html)?$/.test(pth)) return;
   if (installed() || dismissed()) return;
 
   var ua = navigator.userAgent || "";
