@@ -314,7 +314,9 @@ html body{font-weight:500}
     var tb=$('steps');tb.innerHTML='';var chk=$('checks');chk.innerHTML='';
     function check(cls,txt,src){var d=document.createElement('div');d.className='chk '+cls;d.innerHTML='<span class="m">'+(cls==='ok'?'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':cls==='bad'?'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>':'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>')+'</span><span>'+txt+(src?'<span class="src">'+src+'</span>':'')+'</span>';chk.appendChild(d)}
     var tot=0,lines=[];
-    function add(name,calc,v){tot+=v;lines.push(f1(v));var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td>'+calc+'</td><td>'+f1(v)+'</td>';tb.appendChild(tr)}
+    function bd(x){return /[\u0600-\u06FF]/.test(x)?'auto':'ltr'}
+    function iso(x){return String(x).split(/([\u0600-\u06FF][\u0600-\u06FF\s،؛؟]*)/).map(function(seg,i){if(i%2===1)return seg;if(!/\d/.test(seg))return seg;var m=seg.match(/^(\s*)([\s\S]*?)(\s*)$/);return m[1]+'<bdi dir="ltr">'+m[2]+'</bdi>'+m[3]}).join('')}
+    function add(name,calc,v){tot+=v;lines.push(f1(v));var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+iso(calc)+'</td><td dir="'+bd(f1(v))+'">'+iso(f1(v))+'</td>';tb.appendChild(tr)}
     var first=C[0],last=C[C.length-1];
     add('حافة أولى','½ × '+f1(first.d),first.d/2);
     for(var i=0;i<C.length;i++){
@@ -325,7 +327,7 @@ html body{font-weight:500}
     add('حافة أخيرة','½ × '+f1(last.d),last.d/2);
     var base=tot,pr=parseFloat($('rsv').value);if(!(pr>=0))pr=0;if(pr>50)pr=50;
     var extra=base*pr/100,W=base+extra;
-    if(pr>0){var tr2=document.createElement('tr');tr2.innerHTML='<td>احتياطي للتوسع</td><td>'+pr+'% × '+f1(base)+'</td><td>'+f1(extra)+'</td>';tb.appendChild(tr2)}
+    if(pr>0){var tr2=document.createElement('tr');tr2.innerHTML='<td>احتياطي للتوسع</td><td dir="ltr">'+iso(pr+'% × '+f1(base))+'</td><td dir="ltr">'+iso(f1(extra))+'</td>';tb.appendChild(tr2)}
     var dmax=0,sumA=0,sumKg=0;C.forEach(function(c){if(c.d>dmax)dmax=c.d;sumA+=c.a;sumKg+=c.kg});
     var solid=$('ttype').value==='S';
     // NEC 392.22 groups
@@ -351,7 +353,7 @@ html body{font-weight:500}
     if(hMin!==null)hRec=(dmax>30&&hMin<100)?100:hMin;
     var fill=null;
     if(std&&hRec){for(j=0;j<HSTD.length;j++){if(HSTD[j]<hRec)continue;fill=sumA/(std*HSTD[j]);if(fill<=0.5){hRec=HSTD[j];break}}}
-    var tr3=document.createElement('tr');tr3.innerHTML='<td>ارتفاع التري (طبقة واحدة)</td><td>أكبر قطر '+f1(dmax)+' + خلوص '+CLR+' = '+f1(need)+' ← أقل ارتفاع قياسي '+(hMin||'—')+(hRec&&hRec!==hMin?' ، المختار '+hRec:'')+'</td><td>'+(hRec||'—')+'</td>';tb.appendChild(tr3);
+    var tr3=document.createElement('tr');var c3txt='أكبر قطر '+f1(dmax)+' + خلوص '+CLR+' = '+f1(need)+' ← أقل ارتفاع قياسي '+(hMin||'—')+(hRec&&hRec!==hMin?' ، المختار '+hRec:'');tr3.innerHTML='<td>ارتفاع التري (طبقة واحدة)</td><td dir="'+bd(c3txt)+'">'+iso(c3txt)+'</td><td dir="ltr">'+iso(hRec||'—')+'</td>';tb.appendChild(tr3);
     $('wMm').innerHTML=cm(W);
     $('sumLine').innerHTML='<span dir="ltr" style="display:block;text-align:center"><b>W</b> = '+lines.join(' + ')+' = '+f1(base)+(pr>0?' + reserve '+pr+'% = <b>'+f1(W)+'</b>':' = <b>'+f1(W)+'</b>')+' mm = '+f1(W/10)+' cm</span>';
     if(!std||!hRec){

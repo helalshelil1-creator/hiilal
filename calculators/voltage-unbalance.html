@@ -261,7 +261,8 @@ html body{font-weight:500}
   // only verified values from the cited source go in tables here; never fill a gap with an estimate
   var TBL={};
 function bd(x){return /[\u0600-\u06FF]/.test(x)?'auto':'ltr'}
-  function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+calc+'</td><td dir="'+bd(val)+'">'+val+'</td>';$('steps').appendChild(tr)}
+function iso(x){return String(x).split(/([\u0600-\u06FF][\u0600-\u06FF\s،؛؟]*)/).map(function(seg,i){if(i%2===1)return seg;if(!/\d/.test(seg))return seg;var m=seg.match(/^(\s*)([\s\S]*?)(\s*)$/);return m[1]+'<bdi dir="ltr">'+m[2]+'</bdi>'+m[3]}).join('')}
+function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+iso(calc)+'</td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
   var SZ=[1.5, 2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120, 150, 185, 240, 300, 400];
   function nxt(x){for(var k=0;k<SZ.length;k++)if(SZ[k]>=x-1e-9)return SZ[k];return null}
   function calc(){

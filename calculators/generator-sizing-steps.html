@@ -356,8 +356,9 @@ html body{font-weight:500}
   function cm(mm){return f1(mm/10)+' سم <small>('+f1(mm)+' مم)</small>'}
   // only verified values from the cited source go in tables here; never fill a gap with an estimate
   var TBL={};
-  function bd(x){return /[\u0600-\u06FF]/.test(x)?'auto':'ltr'}
-function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+calc+'</td><td dir="'+bd(val)+'">'+val+'</td>';$('steps').appendChild(tr)}
+function bd(x){return /[\u0600-\u06FF]/.test(x)?'auto':'ltr'}
+function iso(x){return String(x).split(/([\u0600-\u06FF][\u0600-\u06FF\s،؛؟]*)/).map(function(seg,i){if(i%2===1)return seg;if(!/\d/.test(seg))return seg;var m=seg.match(/^(\s*)([\s\S]*?)(\s*)$/);return m[1]+'<bdi dir="ltr">'+m[2]+'</bdi>'+m[3]}).join('')}
+function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+iso(calc)+'</td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
   var PFT=[[0.8,1],[0.7,0.97],[0.6,0.91],[0.5,0.89],[0.4,0.87]];
   function calc(){
     $('steps').innerHTML='';var md=$('md').value;['new','meas','sum'].forEach(function(k){$('g_'+k).style.display=md===k?'':'none'});

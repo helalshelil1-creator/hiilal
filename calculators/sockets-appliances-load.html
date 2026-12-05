@@ -250,7 +250,8 @@ html body{font-weight:500}
   // only verified values from the cited source go in tables here; never fill a gap with an estimate
   var TBL={};
 function bd(x){return /[\u0600-\u06FF]/.test(x)?'auto':'ltr'}
-  function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+calc+'</td><td dir="'+bd(val)+'">'+val+'</td>';$('steps').appendChild(tr)}
+function iso(x){return String(x).split(/([\u0600-\u06FF][\u0600-\u06FF\s،؛؟]*)/).map(function(seg,i){if(i%2===1)return seg;if(!/\d/.test(seg))return seg;var m=seg.match(/^(\s*)([\s\S]*?)(\s*)$/);return m[1]+'<bdi dir="ltr">'+m[2]+'</bdi>'+m[3]}).join('')}
+function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+iso(calc)+'</td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
   var AP=[["برايز (180 VA للمخرج)", 180, 180], ["تكييف 0.5 طن", 800, 800], ["تكييف 0.75 طن", 1200, 1200], ["تكييف 1 طن", 1600, 1600], ["تكييف 2 طن", 3000, 3000], ["سخان مياه", 3000, 6000], ["فرن", 3000, 5000], ["تلفزيون", 300, 1000], ["ميكروويف", 500, 1000], ["غسالة", 800, 1200], ["مصعد (15 إلى 25 كيلووات)", 15000, 25000], ["طلمبة (حوالي 5 كيلووات)", 5000, 5000]],DEF=[0,1,5,8];
   function drawRows(){
     var n=Math.max(1,Math.min(15,parseInt($('n').value,10)||1)),box=$('rows'),old=[];

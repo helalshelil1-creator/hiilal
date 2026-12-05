@@ -284,7 +284,8 @@ html body{font-weight:500}
   // only verified values from the cited source go in tables here; never fill a gap with an estimate
   var TBL={};
 function bd(x){return /[\u0600-\u06FF]/.test(x)?'auto':'ltr'}
-  function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+calc+'</td><td dir="'+bd(val)+'">'+val+'</td>';$('steps').appendChild(tr)}
+function iso(x){return String(x).split(/([\u0600-\u06FF][\u0600-\u06FF\s،؛؟]*)/).map(function(seg,i){if(i%2===1)return seg;if(!/\d/.test(seg))return seg;var m=seg.match(/^(\s*)([\s\S]*?)(\s*)$/);return m[1]+'<bdi dir="ltr">'+m[2]+'</bdi>'+m[3]}).join('')}
+function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td dir="'+bd(calc)+'">'+iso(calc)+'</td><td dir="'+bd(val)+'">'+iso(val)+'</td>';$('steps').appendChild(tr)}
   function calc(){
     $('steps').innerHTML='';var s1=Math.max(0,Math.round(+$('s1').value||0)),s2=Math.max(0,Math.round(+$('s2').value||0)),va=+$('va').value||0,pr=+$('pr').value||0,pw=Math.max(0,Math.round(+$('pw').value||0)),rk=Math.max(0,Math.round(+$('rk').value||0)),sp=Math.max(0,Math.round(+$('sp').value||0)),fl=Math.round(+$('fl').value||0);
     if(va<0||pr<0){$('status').className='status-bar bad';$('statusTxt').textContent='القيم لازم تكون صفر أو أكبر.';return}
