@@ -256,7 +256,7 @@ html body{font-weight:500}
   <div class="card" id="resCard">
     <div class="card-head">النتيجة<span class="tag">RESULT</span></div>
     <div class="hero" style="flex-wrap:wrap"><div class="stat"><div class="k">عدد المسارات</div><div class="v mo-counted" id="rN">—</div></div><div class="stat accent"><div class="k">المقطع</div><div class="v mo-counted" id="rS">—</div></div><div class="stat"><div class="k">الترتيب</div><div class="v mo-counted" id="rL">—</div></div><div class="stat"><div class="k">القاطع</div><div class="v mo-counted" id="rB">—</div></div><div class="stat accent"><div class="k">معامل التصحيح K</div><div class="v mo-counted" id="rK">—</div></div></div>
-    <div class="status-bar ok" id="status"><span class="ico">✔</span><span id="statusTxt"></span></div>
+    <div class="status-bar ok" id="status"><span class="ico" style="display:inline-flex"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span id="statusTxt"></span></div>
     <div class="card-body">
       <div class="table-scroll"><table><thead><tr><th>البند</th><th>الحساب</th><th>القيمة</th></tr></thead><tbody id="steps"></tbody></table></div>
       <div class="note" id="stdNote"></div>
@@ -294,7 +294,7 @@ html body{font-weight:500}
   function calc(){
     $('steps').innerHTML='';var il=+$('il').value,src=$('src').value,env=$('env').value,lay=$('lay').value,sp=$('sp').value,ga=$('ga').value,af=$('af').value,kx=+$('kx').value||1,mx=+$('mx').value||300;
     ['rN','rS','rL','rK','rB'].forEach(function(k){$(k).textContent='—'});
-    function bad(t){$('status').className='status-bar bad';$('statusTxt').textContent=t;var ic=$('status').querySelector('.ico');if(ic)ic.textContent='✖'}
+    function bad(t){$('status').className='status-bar bad';$('statusTxt').textContent=t;var ic=$('status').querySelector('.ico');if(ic)ic.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'}
     if(!(il>0&&kx>0&&mx>0))return bad('دخّل التيار أكبر من صفر.');
     var CBL=[10,16,20,25,32,40,50,63,80,100,125,160,200,250,315,400,500,630,800,1000,1250,1600,2000,2500,3200,4000,5000,6300],bm=$('bm').value,cbs=null,ile=il;
     for(var q0=0;q0<CBL.length;q0++){if(CBL[q0]>=il*1.25-1e-9){cbs=CBL[q0];break}}
@@ -328,7 +328,7 @@ html body{font-weight:500}
     addStep('البديل: Busduct','قضبان Busduct للأحمال الكبيرة جدا: مصدر بياناتها خارجي (كتالوج المصنع)، ومش موجودة في مواد الدبلومة ولا في هذه الأداة. اطلب جداول المصنع','—');
     addStep('ملاحظة اللوحة','لو الدوائر هتتوزع على لوحات فرعية: أقصى 36 دائرة في اللوحة الواحدة (المقاس القياسي لحد 42 مع الاحتياطي)','—');
     $('rB').textContent=cbs+' A'+(best.cu?'':'');$('rN').textContent=best.n+' مسار'+(best.f==='S'?' (×3 كابل)':'');$('rS').textContent=best.s+' مم²';$('rL').textContent=best.f==='M'?'متعدد القلوب':(lay==='t'?'أحادي Trefoil':'أحادي Flat');$('rK').textContent=String(Math.round(best.k*kx*10000)/10000);
-    $('status').className='status-bar ok';var ic2=$('status').querySelector('.ico');if(ic2)ic2.textContent='✔';$('statusTxt').textContent='الأقل نحاسا: '+best.n+' '+(best.f==='S'?'دوائر × 3 كابلات أحادية':'كابلات متوازية')+' مقطع '+best.s+' مم² (سعة إجمالية '+f1(Math.round(best.tot))+' A). نيوترال '+nz+' وأرضي '+ez+' مم². القاطع '+cbs+' A ('+(cbs<=125?'MCB أو MCCB':cbs<=800?'MCCB':cbs<=1600?'MCCB أو ACB':'ACB')+')، Ib ≤ In ≤ Iz '+(okz?'محقق':'غير محقق')+(env==='ground'?'. افتراض: دوائر مدفونة بمسافة '+(sp==='t'?'Touching':sp+' سم')+' بين الدوائر':'')+'.';
+    $('status').className='status-bar ok';var ic2=$('status').querySelector('.ico');if(ic2)ic2.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';$('statusTxt').textContent='الأقل نحاسا: '+best.n+' '+(best.f==='S'?'دوائر × 3 كابلات أحادية':'كابلات متوازية')+' مقطع '+best.s+' مم² (سعة إجمالية '+f1(Math.round(best.tot))+' A). نيوترال '+nz+' وأرضي '+ez+' مم². القاطع '+cbs+' A ('+(cbs<=125?'MCB أو MCCB':cbs<=800?'MCCB':cbs<=1600?'MCCB أو ACB':'ACB')+')، Ib ≤ In ≤ Iz '+(okz?'محقق':'غير محقق')+(env==='ground'?'. افتراض: دوائر مدفونة بمسافة '+(sp==='t'?'Touching':sp+' سم')+' بين الدوائر':'')+'.';
   }
   ['il','src','env','lay','sp','ga','af','kx','mx','bm'].forEach(function(i){$(i).addEventListener('input',calc)});
   calc();

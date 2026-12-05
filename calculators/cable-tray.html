@@ -245,7 +245,7 @@ html body{font-weight:500}
     </div>
     <div class="hero"><div class="stat"><div class="k">ارتفاع التري</div><div class="v" id="hMm">—</div></div>
       <div class="stat accent"><div class="k">المقاس النهائي (عرض × ارتفاع)</div><div class="v" id="finalSz" dir="ltr">—</div></div></div>
-    <div class="status-bar ok" id="status"><span class="ico">✔</span><span id="statusTxt"></span></div>
+    <div class="status-bar ok" id="status"><span class="ico" style="display:inline-flex"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span id="statusTxt"></span></div>
     <div class="card-body">
       <div class="card-head" style="padding:0 0 6px;border:0">الفحوصات والمصادر</div>
       <div id="checks"></div>
@@ -312,7 +312,7 @@ html body{font-weight:500}
       C.push({t:t,k:k,d:e[0],kg:e[1]/1000,a:Math.PI*e[0]*e[0]/4,sz:sz,multi:t!=='1'});
       r.querySelector('.cdn').textContent='القطر الخارجي من كتالوج السويدي: '+e[0]+' مم، الوزن '+e[1]+' كجم/كم'});
     var tb=$('steps');tb.innerHTML='';var chk=$('checks');chk.innerHTML='';
-    function check(cls,txt,src){var d=document.createElement('div');d.className='chk '+cls;d.innerHTML='<span class="m">'+(cls==='ok'?'✔':cls==='bad'?'✖':'ℹ')+'</span><span>'+txt+(src?'<span class="src">'+src+'</span>':'')+'</span>';chk.appendChild(d)}
+    function check(cls,txt,src){var d=document.createElement('div');d.className='chk '+cls;d.innerHTML='<span class="m">'+(cls==='ok'?'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':cls==='bad'?'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>':'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>')+'</span><span>'+txt+(src?'<span class="src">'+src+'</span>':'')+'</span>';chk.appendChild(d)}
     var tot=0,lines=[];
     function add(name,calc,v){tot+=v;lines.push(f1(v));var tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td>'+calc+'</td><td>'+f1(v)+'</td>';tb.appendChild(tr)}
     var first=C[0],last=C[C.length-1];
