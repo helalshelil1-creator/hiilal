@@ -99,6 +99,15 @@ const CALCULATORS = [
         externalUrl: "calculators/water-tank-sizing.html"
     },
     {
+        id: "fire-pump-nfpa20",
+        name: "مضخة الحريق — نقطة التشغيل والفحص",
+        nameEn: "Fire Pump Operating Point (NFPA 20)",
+        category: "mep",
+        icon: "flame",
+        desc: "نقاط الفحص الثلاثة على منحنى مضخة الحريق من التصريف والعمود المقننين، وقدرة الموتور المطلوبة.",
+        externalUrl: "calculators/fire-pump-nfpa20.html"
+    },
+    {
         id: "voltage-drop",
         name: "هبوط الجهد",
         nameEn: "Voltage Drop Calculator",
@@ -2118,6 +2127,7 @@ const CALC_IMAGES = {
     "water-pipe-friction": "assets/covers/v2/water-demand.webp",
     "pump-sizing": "assets/covers/v2/fire-pump.webp",
     "water-tank-sizing": "assets/covers/v2/water-demand.webp",
+    "fire-pump-nfpa20": "assets/covers/v2/fire-pump.webp",
     "water-demand": "assets/covers/v2/water-demand.webp",
     "short-circuit": "assets/covers/v2/panel-schedule.webp",
     "transformer-sizing": "assets/covers/v2/transformer-sizing.webp",
