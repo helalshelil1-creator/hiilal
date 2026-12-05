@@ -286,7 +286,7 @@ function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML
     if(!(un>0&&s>0&&uk>0&&(l===0||a>0))){['scI','scZ','scR','scX'].forEach(function(k){$(k).textContent='—'});$('status').className='status-bar bad';$('statusTxt').textContent='دخّل الجهد وقدرة المحول وuk أكبر من صفر.';return}
     var zt=uk/100*un*un/(s*1000),rc=l>0?(m==='cu'?0.017241:0.028264)*(1+(m==='cu'?0.00393:0.00403)*(20-20))/a*l:0,xc=x*l/1000,R=rc,X=zt+xc,Z=Math.sqrt(R*R+X*X),ik=c*un/(Math.sqrt(3)*Z)/1000;
     addStep('معاوقة المحول','uk × Un² ÷ Sr = '+uk/100+' × '+un+'² ÷ '+(s*1000),(Math.round(zt*1e5)/1e5)+' أوم');
-    addStep2('مقاومة الكابل (عند 20°م)','مقاومة الكابل = الطول × المقاومية ÷ المقطع',l+' × ρ ÷ '+a,(Math.round(rc*1e5)/1e5)+' أوم');
+    addStep2('مقاومة الكابل (عند 20°م)','مقاومة الكابل = الطول × المقاومية ÷ المقطع',l+' × ρ ÷ '+a+' = '+(Math.round(rc*1e5)/1e5)+' أوم',(Math.round(rc*1e5)/1e5)+' أوم');
     addStep('المعاوقة الكلية Zk','√(R² + X²) = √('+(Math.round(R*1e5)/1e5)+'² + '+(Math.round(X*1e5)/1e5)+'²)',(Math.round(Z*1e5)/1e5)+' أوم');
     addStep('تيار القصر الابتدائي ثلاثي الأوجه','c·Un ÷ (√3·Zk) = '+c+' × '+un+' ÷ (√3 × '+(Math.round(Z*1e5)/1e5)+')',f1(Math.round(ik*100)/100)+' kA');
     $('scI').textContent=f1(Math.round(ik*100)/100);$('scZ').textContent=f1(Math.round(Z*1e5)/100)+' ملي أوم';$('scR').textContent=f1(Math.round(R*1e5)/100)+' ملي أوم';$('scX').textContent=f1(Math.round(X*1e5)/100)+' ملي أوم';

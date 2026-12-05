@@ -290,7 +290,7 @@ function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML
     addStep2('القاطع','أقرب قاطع قياسي ≥ تيار الأمان'+(cb?'. النوع حسب النطاق: MCB للمقاطع الصغيرة، MCCB للمتوسطة، ACB للكبيرة (نطاقات الكتالوجات، مش مكتوبة في المحاضرة)':''),(cb?'MCB ≤ 125 A ; MCCB ≤ 1600 A ; ACB > 1600 A':''),cb?cb+' A ('+(cb<=125?'MCB أو MCCB':cb<=800?'MCCB':cb<=1600?'MCCB أو ACB':'ACB')+')':'أكبر من 6300 A');
     if(cb)addStep('تيار الكابل المطلوب','I قاطع ÷ 0.8 = '+cb+' ÷ 0.8',f1(Math.round(ic*10)/10)+' A');
     var cs='—',conduit='—';
-    if(c){cs=c[0]+' مم²';addStep2('الكابل ('+lbl()+')','أقل مقطع سعته ≥ تيار الكابل المطلوب','Iz ≥ '+f1(Math.round(ic*10)/10)+' A',c[0]+' مم² ('+c[ph==='3'?2:1]+' A)');
+    if(c){cs=c[0]+' مم²';addStep2('الكابل ('+lbl()+')','أقل مقطع سعته ≥ تيار الكابل المطلوب','Iz ≥ '+f1(Math.round(ic*10)/10)+' A → '+c[0]+' مم²',c[0]+' مم² ('+c[ph==='3'?2:1]+' A)');
       var od=OD[String(c[0])];if(od){var ar=nc*Math.PI*od*od/4,ca=ar/0.4;conduit=f1(Math.ceil(ca))+' مم²';addStep('مساحة الماسورة الداخلية','مساحة الكابلات ÷ 0.4: '+nc+' × π × '+od+'² ÷ 4 ÷ 0.4 (القطر من كتالوج السويدي، موصل أحادي)',f1(Math.ceil(ca))+' مم²')}
       var STDN=[1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240];function nxs(x){for(var j=0;j<STDN.length;j++)if(STDN[j]>=x-1e-9)return STDN[j];return x}
       addStep('النيوترال والأرضي (المحاضرة 8)','النيوترال نصف الفاز من 16 مم² فأكبر، والأرضي نصف الفاز من 35 مم² فأكبر',(c[0]>=16?nxs(c[0]/2):c[0])+' مم² / '+(c[0]>=35?nxs(c[0]/2):c[0])+' مم²');

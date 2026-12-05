@@ -283,7 +283,7 @@ function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML
     var front=ns*100+nm*150+nd*wd,depth=nd>0?60:nm>0?40:ns>0?30:0,tray=rs*4*tf,ln=len*1.1;
     addStep('لوحات فرعية',ns+' × 100 سم',f1(ns*100)+' سم');addStep('لوحات SMDB',nm+' × 150 سم',f1(nm*150)+' سم');addStep('لوحات MDB',nd+' × '+f1(wd)+' سم',f1(nd*wd)+' سم');
     addStep2('عرض التري المبدئي في الشافت','عرض التري = عدد الكابلات × 4 سم (متوسط من المحاضرة)'+(tf!==1?' × معامل مُدخل':''),rs+' × 4'+(tf!==1?' × '+f1(tf):'')+' = '+f1(tray)+' سم',f1(tray)+' سم');
-    addStep2('طول الكابل بعد الزيادة','نضيف 10% على الطول للثني والتوصيل','+10%',f1(Math.round(ln*10)/10)+' م');
+    addStep2('طول الكابل بعد الزيادة','نضيف 10% على الطول للثني والتوصيل','الطول × 1.1 = '+f1(len)+' × 1.1 = '+f1(Math.round(ln*10)/10)+' م',f1(Math.round(ln*10)/10)+' م');
 $('rF').textContent=f1(front);$('rD').textContent=f1(depth);$('rT').textContent=f1(tray);$('rL').textContent=f1(Math.round(ln*10)/10);
     $('status').className='status-bar ok';$('statusTxt').textContent='مجموع عروض اللوحات '+f1(front)+' سم (بدون مسافات الخدمة)، أكبر عمق '+f1(depth)+' سم، تري الشافت '+f1(tray)+' سم.';
   }
