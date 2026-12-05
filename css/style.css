@@ -2260,3 +2260,6 @@ html body,html body *,html body *::before,html body *::after,html body input,htm
   }
   .chatbot-toggle, #back-to-top{transition:opacity .18s ease,transform .18s ease}
 }
+
+/* bio: product names must never break across lines */
+.pname{white-space:nowrap;unicode-bidi:isolate}
