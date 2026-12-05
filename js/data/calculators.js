@@ -171,6 +171,15 @@ const CALCULATORS = [
         externalUrl: "calculators/sump-pump-storage.html"
     },
     {
+        id: "booster-pump-head",
+        name: "عمود الطرد لمضخة رفع المياه",
+        nameEn: "Booster Pump Total Head",
+        category: "mep",
+        icon: "droplet",
+        desc: "العمود المطلوب من الارتفاع الساكن وفقد الشبكة والضغط المتبقي، مع فحص الضغط عند أدنى نقطة.",
+        externalUrl: "calculators/booster-pump-head.html"
+    },
+    {
         id: "voltage-drop",
         name: "هبوط الجهد",
         nameEn: "Voltage Drop Calculator",
@@ -2198,6 +2207,7 @@ const CALC_IMAGES = {
     "sprinkler-demand": "assets/covers/v2/fire-pump.webp",
     "rainwater-drainage": "assets/covers/v2/water-demand.webp",
     "sump-pump-storage": "assets/covers/v2/water-demand.webp",
+    "booster-pump-head": "assets/covers/v2/water-demand.webp",
     "water-demand": "assets/covers/v2/water-demand.webp",
     "short-circuit": "assets/covers/v2/panel-schedule.webp",
     "transformer-sizing": "assets/covers/v2/transformer-sizing.webp",
