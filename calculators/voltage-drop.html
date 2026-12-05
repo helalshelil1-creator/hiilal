@@ -281,6 +281,7 @@ html body{font-weight:500}
   'use strict';
   var $=function(id){return document.getElementById(id)};
   function f1(x){return (Math.round(x*10)/10).toString().replace(/\.0$/,'')}
+  function f3(x){return String(Math.round(x*1000)/1000)}
   // lengths: show cm first with mm small beside it, e.g. cm(176.2) -> "17.6 سم <small>(176.2 مم)</small>"
   function cm(mm){return f1(mm/10)+' سم <small>('+f1(mm)+' مم)</small>'}
   // only verified values from the cited source go in tables here; never fill a gap with an estimate
@@ -296,7 +297,7 @@ function addStepE(name,ar,calc,val){var tr=document.createElement('tr');tr.inner
     var r20=m==='cu'?0.017241:0.028264,al=m==='cu'?0.00393:0.00403,rt=r20*(1+al*(t-20)),rk=rt/a*1000,k=ph==='3'?Math.sqrt(3):2,sn=Math.sqrt(1-cf*cf);
     var dv=k*i*(l/1000)*(rk*cf+x*sn),p=dv/un*100,ok=p<=lim;
     addStepE('المقاومة عند '+f1(t)+'°م','مقاومة الموصل عند درجة حرارة التشغيل من المقاومية عند عشرين درجة ومعامل الحرارة، وبتزيد مع سخونة الكابل','ρ20 '+r20+' × (1 + '+al+' × ('+f1(t)+' − 20)) = '+(Math.round(rt*1e6)/1e6)+' أوم·مم²/م',(Math.round(rk*1000)/1000)+' أوم/كم');
-    addStep('هبوط الجهد',(ph==='3'?'√3':'2')+' × '+f1(i)+' × '+f1(l/1000)+' كم × ('+(Math.round(rk*1000)/1000)+' × '+cf+' + '+x+' × '+(Math.round(sn*1000)/1000)+')',(Math.round(dv*100)/100)+' فولت');
+    addStep('هبوط الجهد',(ph==='3'?'√3':'2')+' × '+f1(i)+' × '+f3(l/1000)+' كم × ('+(Math.round(rk*1000)/1000)+' × '+cf+' + '+x+' × '+(Math.round(sn*1000)/1000)+')',(Math.round(dv*100)/100)+' فولت');
     $('vdV').textContent=f1(Math.round(dv*100)/100);$('vdP').textContent=f1(Math.round(p*100)/100)+'%';$('vdR').textContent=f1(un-dv<0?0:Math.round((un-dv)*10)/10);$('vdL').textContent=lim+'%';
     $('status').className='status-bar '+(ok?'ok':'bad');$('statusTxt').textContent='الهبوط '+f1(Math.round(p*100)/100)+'% '+(ok?'داخل':'أكبر من')+' الحد '+lim+'%.';
   }
