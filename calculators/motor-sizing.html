@@ -220,7 +220,7 @@ html body{font-weight:500}
       </div>
       <div class="field" id="w_sm">
         <label for="sm">طريقة البدء</label>
-        <select id="sm"><option value="dol">مباشر DOL — 6×</option><option value="yd">نجمة/دلتا — 2.5×</option><option value="ss">سوفت ستارت — 3×</option></select>
+        <select id="sm"><option value="dol">مباشر DOL، 6 أضعاف</option><option value="yd">نجمة/دلتا، 2.5 أضعاف</option><option value="ss">سوفت ستارت، 3 أضعاف</option></select>
       </div>
       <div class="field" id="w_ph">
         <label>النظام</label>
@@ -323,7 +323,7 @@ function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML
       var ph3=md==='l'?true:ph==='3',il=ph3?P/(Math.sqrt(3)*v*pf*ef):P/(v*pf*ef);
       addStep('تيار الحمل الكامل',ph3?'I = P ÷ (√3 × V × PF × η) = '+f1(Math.round(P))+' ÷ (√3 × '+v+' × '+pf+' × '+ef+')':'I = P ÷ (V × PF × η) = '+f1(Math.round(P))+' ÷ ('+v+' × '+pf+' × '+ef+')',f1(Math.round(il*10)/10)+' A');
       var mult=sm==='yd'?2.5:(sm==='ss'?3:6),smn=sm==='yd'?'نجمة/دلتا':(sm==='ss'?'سوفت ستارت':'مباشر DOL');
-      var ist=mult*il;addStep2('تيار البدء','تيار البدء = '+mult+' × تيار الحمل الكامل ('+smn+')',mult+' × '+f1(il)+' = '+f1(Math.round(ist*10)/10)+' A',f1(Math.round(ist*10)/10)+' A');
+      var ist=mult*il;addStep2('تيار البدء','تيار البدء = '+mult+' أضعاف تيار الحمل الكامل ('+smn+')',mult+' × '+f1(il)+' = '+f1(Math.round(ist*10)/10)+' A',f1(Math.round(ist*10)/10)+' A');
       var ir=1.25*il;addStep2('الحمل الحراري Ir','الحمل الحراري = 1.25 × تيار الحمل الكامل، وده أساس اختيار الكابل وضبط الحماية الحرارية','1.25 × '+f1(il)+' = '+f1(Math.round(ir*10)/10)+' A',f1(Math.round(ir*10)/10)+' A');
       addStep2('الحماية المغناطيسية','الضبط المغناطيسي لازم يكون أعلى من تيار البدء، وإلا القاطع هيقطع لحظة التشغيل','≥ '+f1(Math.round(ist*10)/10)+' A','≥ '+f1(Math.round(ist*10)/10)+' A');
       var cb=nextCB(ir),c;

@@ -345,7 +345,7 @@ const CALCULATORS = [
             { id: "voltage", label: "الجهد", unit: "V", type: "number", required: true, min: 1, default: 380 },
             { id: "pf", label: "PF", type: "number", required: true, min: 0.1, max: 1, default: 0.85, step: 0.01 },
             { id: "eff", label: "الكفاءة", unit: "%", type: "number", required: true, min: 1, max: 100, default: 90 },
-            { id: "start", label: "طريقة البدء", type: "select", options: [{ value: "dol", label: "مباشر DOL — 6×" }, { value: "yd", label: "نجمة/دلتا — 2.5×" }, { value: "ss", label: "سوفت ستارت — 3×" }] }
+            { id: "start", label: "طريقة البدء", type: "select", options: [{ value: "dol", label: "مباشر DOL، 6 أضعاف" }, { value: "yd", label: "نجمة/دلتا، 2.5 أضعاف" }, { value: "ss", label: "سوفت ستارت، 3 أضعاف" }] }
         ],
         calculate(v) {
             const P = Number(v.kw) * 1000;
@@ -361,7 +361,7 @@ const CALCULATORS = [
             return {
                 results: [
                     { label: "FLC", value: I.toFixed(2), unit: "A" },
-                    { label: "تيار البدء (" + startName + " ×" + mult + ")", value: ist.toFixed(1), unit: "A" },
+                    { label: "تيار البدء (" + startName + "، " + mult + " أضعاف)", value: ist.toFixed(1), unit: "A" },
                     { label: "الحمل الحراري Ir (1.25 × FLC)", value: ir.toFixed(1), unit: "A" },
                     { label: "أقل ضبط مغناطيسي (≥ تيار البدء)", value: String(Math.ceil(ist)), unit: "A" }
                 ],
