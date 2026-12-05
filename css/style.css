@@ -2246,3 +2246,11 @@ html body,html body *,html body *::before,html body *::after,html body input,htm
   table{font-size:12.5px;line-height:1.6}
   th,td{padding:8px}
 }
+
+/* FAB SCROLL HIDE CSS */
+@media (max-width:700px){
+  body.fab-hidden .chatbot-toggle, body.fab-hidden #back-to-top{
+    opacity:0!important;pointer-events:none!important;transform:translateY(12px)!important;
+  }
+  .chatbot-toggle, #back-to-top{transition:opacity .18s ease,transform .18s ease}
+}

@@ -652,3 +652,19 @@ window.initHubAccordion = initHubAccordion;
     }
     if (document.readyState !== 'loading') setTimeout(setup, 300); else document.addEventListener('DOMContentLoaded', function () { setTimeout(setup, 300); });
 })();
+
+/* ========================================
+   FAB SCROLL HIDE — إخفاء الأزرار العائمة أثناء السكرول لتحت
+======================================== */
+(function(){
+  if(window.__fabHide)return; window.__fabHide=1;
+  var last=window.scrollY||0;
+  function setHidden(h){document.body.classList.toggle('fab-hidden',h)}
+  window.addEventListener('scroll',function(){
+    if(window.innerWidth>700){setHidden(false);return}
+    var y=window.scrollY||0;
+    if(y>last+6)setHidden(true);
+    else if(y<last-6)setHidden(false);
+    last=y;
+  },{passive:true});
+})();
