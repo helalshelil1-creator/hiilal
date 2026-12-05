@@ -198,6 +198,15 @@ const CALCULATORS = [
         externalUrl: "calculators/mccb-acb-selection.html"
     },
     {
+        id: "condensate-drain",
+        name: "تصريف التكثف (Condensate)",
+        nameEn: "Condensate Drain Rate",
+        category: "mep",
+        icon: "wind",
+        desc: "كمية المياه المتكثفة من ملف التبريد من تصريف الهواء وفرق الرطوبة، باللتر في الساعة واليوم.",
+        externalUrl: "calculators/condensate-drain.html"
+    },
+    {
         id: "voltage-drop",
         name: "هبوط الجهد",
         nameEn: "Voltage Drop Calculator",
@@ -2228,6 +2237,7 @@ const CALC_IMAGES = {
     "booster-pump-head": "assets/covers/v2/water-demand.webp",
     "fuel-tank-sizing": "assets/covers/v2/generator-sizing.webp",
     "mccb-acb-selection": "assets/covers/v2/panel-schedule.webp",
+    "condensate-drain": "assets/covers/v2/cooling-load.webp",
     "water-demand": "assets/covers/v2/water-demand.webp",
     "short-circuit": "assets/covers/v2/panel-schedule.webp",
     "transformer-sizing": "assets/covers/v2/transformer-sizing.webp",
