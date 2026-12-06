@@ -218,6 +218,10 @@ html body{font-weight:500}
         <label>نوع الحساب</label>
         <select id="md"><option value="s">موتور صغير (المحاضرة 8)</option><option value="l">موتور كبير (المحاضرة 8)</option><option value="k">تيار البدء من كود الـ kVA (NEC 430.7(B))</option><option value="g">مجموعة موتورات (جدول 6-4)</option><option value="n">حماية NEC للموتور (430)</option></select>
       </div>
+      <div class="field" id="w_sm">
+        <label for="sm">طريقة البدء</label>
+        <select id="sm"><option value="dol">مباشر DOL، 6 أضعاف</option><option value="yd">نجمة/دلتا، 2.5 أضعاف</option><option value="ss">سوفت ستارت، 3 أضعاف</option></select>
+      </div>
       <div class="field" id="w_ph">
         <label>النظام</label>
         <select id="ph"><option value="1">فاز واحد</option><option value="3">3 فاز</option></select>
@@ -308,9 +312,9 @@ function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML
     for(var k=0;k<ks.length;k++){var a=t[String(ks[k])][ci];if(a>=i-1e-9)return [ks[k],a,a]}return null}
   var CODE=[["A", 0, 3.14], ["B", 3.15, 3.54], ["C", 3.55, 3.99], ["D", 4.0, 4.49], ["E", 4.5, 4.99], ["F", 5.0, 5.59], ["G", 5.6, 6.29], ["H", 6.3, 7.09], ["J", 7.1, 7.99], ["K", 8.0, 8.99], ["L", 9.0, 9.99], ["M", 10.0, 11.19], ["N", 11.2, 12.49], ["P", 12.5, 13.99], ["R", 14.0, 15.99], ["S", 16.0, 17.99], ["T", 18.0, 19.99], ["U", 20.0, 22.39]];
   function calc(){
-    $('steps').innerHTML='';var md=$('md').value,ph=$('ph').value,hp=+$('hp').value||0,kw=+$('kw').value||0,v=+$('v').value,pf=+$('pf').value,ef=+$('ef').value,P=(kw>0?kw:hp*0.746)*1000;
-    var show={s:['ph','hp','kw','v','pf','ef'],l:['hp','kw','v','pf','ef'],k:['hp','v','cl'],g:['mi'],n:['ifl','ol']}[md];
-    ['ph','hp','kw','v','pf','ef','cl','mi','ifl','ol'].forEach(function(k){$('w_'+k).style.display=show.indexOf(k)>-1?'':'none'});
+    $('steps').innerHTML='';var md=$('md').value,sm=$('sm').value,ph=$('ph').value,hp=+$('hp').value||0,kw=+$('kw').value||0,v=+$('v').value,pf=+$('pf').value,ef=+$('ef').value,P=(kw>0?kw:hp*0.746)*1000;
+    var show={s:['ph','sm','hp','kw','v','pf','ef'],l:['sm','hp','kw','v','pf','ef'],k:['hp','v','cl'],g:['mi'],n:['ifl','ol']}[md];
+    ['ph','sm','hp','kw','v','pf','ef','cl','mi','ifl','ol'].forEach(function(k){$('w_'+k).style.display=show.indexOf(k)>-1?'':'none'});
     ['mA','mB','mC','mD'].forEach(function(k){$(k).textContent='—'});
     function bad(t){$('status').className='status-bar bad';$('statusTxt').textContent=t}
     function rl(i,cb,cab,tag){$('mA').textContent=f1(Math.round(i*10)/10)}
@@ -318,14 +322,17 @@ function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML
       if(!(P>0&&v>0&&pf>0&&pf<=1&&ef>0&&ef<=1)){return bad('دخّل قدرة وجهد أكبر من صفر وPF والكفاءة بين 0 و1.')}
       var ph3=md==='l'?true:ph==='3',il=ph3?P/(Math.sqrt(3)*v*pf*ef):P/(v*pf*ef);
       addStep('تيار الحمل الكامل',ph3?'I = P ÷ (√3 × V × PF × η) = '+f1(Math.round(P))+' ÷ (√3 × '+v+' × '+pf+' × '+ef+')':'I = P ÷ (V × PF × η) = '+f1(Math.round(P))+' ÷ ('+v+' × '+pf+' × '+ef+')',f1(Math.round(il*10)/10)+' A');
-      var ist=2.5*il;addStep2('تيار البدء','تيار البدء = 2.5 × تيار الحمل الكامل (قاعدة المحاضرة)','2.5 × '+f1(il)+' = '+f1(Math.round(ist*10)/10)+' A',f1(Math.round(ist*10)/10)+' A');
-      var cb=nextCB(ist),c;
+      var mult=sm==='yd'?2.5:(sm==='ss'?3:6),smn=sm==='yd'?'نجمة/دلتا':(sm==='ss'?'سوفت ستارت':'مباشر DOL');
+      var ist=mult*il;addStep2('تيار البدء','تيار البدء = '+mult+' أضعاف تيار الحمل الكامل ('+smn+')',mult+' × '+f1(il)+' = '+f1(Math.round(ist*10)/10)+' A',f1(Math.round(ist*10)/10)+' A');
+      var ir=1.25*il;addStep2('الحمل الحراري Ir','الحمل الحراري = 1.25 × تيار الحمل الكامل، وده أساس اختيار الكابل وضبط الحماية الحرارية','1.25 × '+f1(il)+' = '+f1(Math.round(ir*10)/10)+' A',f1(Math.round(ir*10)/10)+' A');
+      addStep2('الحماية المغناطيسية','الضبط المغناطيسي لازم يكون أعلى من تيار البدء، وإلا القاطع هيقطع لحظة التشغيل','≥ '+f1(Math.round(ist*10)/10)+' A','≥ '+f1(Math.round(ist*10)/10)+' A');
+      var cb=nextCB(ir),c;
       if(md==='s'){addStep('القاطع','أقرب قاطع قياسي > تيار البدء',cb?cb+' A':'أكبر من القائمة');c=cb?cab(cb,ph3?'3':'1'):null;
         addStepE('الكابل ('+lbl()+')','اختيار مقطع الكابل بحيث سعته تكفي تيار القاطع، مع مثال من جداول المحاضرة','سعة ≥ تيار القاطع (قاعدة المحاضرة). مثال المحاضرة بجداول السويدي: 2×16 مم² = 66 A',c?c[0]+' مم² ('+c[ph3?2:1]+' A)':'—');}
       else{addStep('القاطع','أقرب قاطع قياسي > تيار البدء',cb?cb+' A':'أكبر من القائمة');var ic=1.25*il;c=cab(ic,'3');addStepE('الكابل','اختيار مقطع الكابل بحيث سعته تكفي تيار الحماية (تيار الحمل مضروب في معامل الزيادة)، مع مثال من جداول المحاضرة','سعة ≥ 1.25 × I = '+f1(Math.round(ic*10)/10)+' A ('+lbl()+'). مثال المحاضرة بالسويدي: 4×50 = 131 A',c?c[0]+' مم² ('+c[2]+' A)':'—');
         addStep('الحمل الزائد','1.05 × I',f1(Math.round(1.05*il*10)/10)+' A')}
       $('mA').textContent=f1(Math.round(il*10)/10)+' A';$('mB').textContent=f1(Math.round(ist*10)/10)+' A';$('mC').textContent=cb?cb+' A':'—';$('mD').textContent=c?c[0]+' مم²':'—';
-      $('status').className='status-bar ok';$('statusTxt').textContent='I = '+f1(Math.round(il*10)/10)+' A، تيار البدء '+f1(Math.round(ist*10)/10)+' A، القاطع '+(cb||'—')+' A، الكابل '+(c?c[0]+' مم²':'—')+'.'}
+      $('status').className='status-bar ok';$('statusTxt').textContent='I = '+f1(Math.round(il*10)/10)+' A، الحمل الحراري Ir = '+f1(Math.round(ir*10)/10)+' A، تيار البدء '+f1(Math.round(ist*10)/10)+' A، القاطع الحراري '+(cb||'—')+' A، الكابل '+(c?c[0]+' مم²':'—')+'، والضبط المغناطيسي ≥ '+f1(Math.round(ist*10)/10)+' A.'}
     else if(md==='k'){
       var l=CODE.filter(function(c){return c[0]===$('cl').value})[0];
       if(!(hp>0&&v>0))return bad('دخّل HP وجهد أكبر من صفر.');
@@ -352,7 +359,7 @@ function addStep(name,calc,val){var tr=document.createElement('tr');tr.innerHTML
       $('mA').textContent=f1(Math.round(f*2.5*10)/10)+' A';$('mB').textContent=f1(Math.round(f*8*10)/10)+' A';$('mC').textContent=f1(Math.round(f*1.25*10)/10)+' A';$('mD').textContent=f1(Math.round(f*ol*10)/10)+' A';
       $('status').className='status-bar ok';$('statusTxt').textContent='حدود NEC القصوى للحماية (والمقاس القياسي التالي): زمن عكسي 250%، MCP 800%، MPCB 125%، حمل زائد '+(ol*100)+'%.'}
   }
-  ['src','md','ph','hp','kw','v','pf','ef','cl','mi','ifl','ol'].forEach(function(i){$(i).addEventListener('input',calc)});
+  ['src','md','sm','ph','hp','kw','v','pf','ef','cl','mi','ifl','ol'].forEach(function(i){$(i).addEventListener('input',calc)});
   calc();
 })();
 </script>
