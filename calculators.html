@@ -136,6 +136,12 @@
 .cover-tile[data-fam="civil"]{background:linear-gradient(135deg,#2d2a24,#6b5b3e)}
 .cover-tile[data-fam="general"]{background:linear-gradient(135deg,#16222f,#33475b)}
 </style>
+<style>
+.calc-thumb{width:72px;height:72px;object-fit:cover;border-radius:14px;flex-shrink:0;background:#0e2135;display:block}
+.calc-card{min-height:150px}
+#calcGrid{min-height:70vh}
+@media (max-width:700px){.calc-thumb{width:64px;height:64px;border-radius:12px}}
+</style>
 </head>
 <body data-page="calculators">
 
@@ -319,14 +325,19 @@
             });
         });
     }
-    function card(o){
+    function card(o, idx){
         var cat = CATMAP[o.c] || { name: '', icon: 'folder' };
         var ico = (window.Icons&&Icons.build) ? Icons.build(cat.icon||'folder','',26) : '';
         var quick = o.q ? '<a href="'+o.q+'" class="quick-chip" onclick="event.stopPropagation()">سريع</a>' : '';
         var steps = o.s>0 ? '<span class="steps-chip">'+o.s+' خطوات</span>' : '';
+        var priority = (idx < 4) ? ' fetchpriority="high"' : '';
+        var load = (idx < 4) ? 'eager' : 'lazy';
+        var media = o.k
+            ? '<img class="calc-thumb" src="assets/covers/v3/thumbs/'+o.k+'.webp" alt="'+o.n.replace(/"/g,'')+'" width="72" height="72" loading="'+load+'" decoding="async"'+priority+'>'
+            : '<div class="cat-icon">'+ico+'</div>';
         return '<div class="tool-card calc-card">'+
             '<a href="'+o.u+'" class="calc-card-link">'+
-                '<div class="tool-card-head"><div class="cat-icon">'+ico+'</div>'+
+                '<div class="tool-card-head">'+media+
                 '<div style="flex:1;"><h3>'+o.n+'</h3>'+steps+'</div></div>'+
                 '<p>'+o.d+'</p>'+
                 '<div class="tool-card-footer"><span class="tool-tag">'+(cat.name||'')+'</span>'+
@@ -348,7 +359,7 @@
             grid.innerHTML = '<div class="empty" style="grid-column:1/-1;"><h2>مفيش حاسبة بالاسم ده</h2></div>';
             return;
         }
-        grid.innerHTML = list.map(card).join('');
+        grid.innerHTML = list.map(function(o,i){ return card(o,i); }).join('');
     }
     function initSearch(){
         var input = document.getElementById('calcSearch');
