@@ -283,9 +283,9 @@
             return;
         }
 
-        el.innerHTML = list.map(cat => {
+        el.innerHTML = list.map((cat, idx) => {
             const iconHTML = (window.Icons && Icons.build) ? Icons.build(cat.icon, "", 26) : "";
-            const mediaHTML = cat.img ? `<div class="tool-card-media"><img src="${cat.img}" alt="" loading="lazy"></div>` : "";
+            const mediaHTML = cat.img ? `<div class="tool-card-media"><img src="${cat.img}" alt="" width="640" height="300" decoding="async" ${idx < 2 ? 'fetchpriority="high"' : 'loading="lazy"'}></div>` : "";
             return `
                 <a href="topic.html?cat=${cat.id}" class="tool-card">
                     ${mediaHTML}
