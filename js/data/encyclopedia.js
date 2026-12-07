@@ -357,13 +357,13 @@ const ENCYCLOPEDIA = [
 window.ENCYCLOPEDIA = ENCYCLOPEDIA;
 /* صور أقسام الموسوعة الظاهرة في الرئيسية */
 const ENC_IMAGES = {
-    "fundamentals": "assets/covers/v2/enc-fundamentals.webp",
+    "fundamentals": "assets/covers/v3/enc-fundamentals.webp",
     "design": "assets/covers/v2/enc-design.webp",
-    "protection": "assets/covers/v2/safety-checklist.webp",
-    "cables": "assets/covers/v2/cable-schedule.webp",
+    "protection": "assets/covers/v3/enc-protection.webp",
+    "cables": "assets/covers/v3/enc-cables.webp",
     "earthing": "assets/covers/v2/earthing-resistance.webp",
-    "lighting": "assets/covers/v2/lighting-design.webp",
+    "lighting": "assets/covers/v3/enc-lighting.webp",
     "motors": "assets/covers/v2/motor-current.webp",
-    "fire": "assets/covers/v2/fire-alarm.webp"
+    "fire": "assets/covers/v3/enc-fire.webp"
 };
 ENCYCLOPEDIA.forEach(c => { if (ENC_IMAGES[c.id]) c.img = ENC_IMAGES[c.id]; });
