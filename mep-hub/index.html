@@ -464,6 +464,7 @@ button{font-family:inherit;cursor:pointer}
 }
 .card.hoverable:hover::after{opacity:.6}
 .card .ico-lg{font-size:22px;margin-bottom:12px;display:block;line-height:1}
+.card .card-img{width:100%;height:130px;object-fit:cover;border-radius:10px;margin-bottom:12px;display:block}
 .card h4{font-size:14.5px;font-weight:600;margin-bottom:6px;letter-spacing:-0.01em}
 .card p{font-size:12.5px;color:var(--muted);line-height:1.65}
 
@@ -2419,18 +2420,18 @@ function crumb(path){
 /* ============ DASHBOARD ============ */
 function viewDashboard(){
   const cards = [
-    {id:'electrical', ico:'⚡', t:'التصميم الكهربائي', d:'أحمال، كابلات، قواطع، حمايات'},
-    {id:'mep', ico:'◧', t:'تصميم MEP', d:'تكييف، صحي، حريق، ELV'},
-    {id:'site-execution', ico:'◰', t:'التنفيذ بالموقع', d:'تركيب، فحص، تقارير'},
-    {id:'technical-office', ico:'▤', t:'المكتب الفني', d:'مخططات تنفيذ، اعتمادات، RFIs'},
-    {id:'bim', ico:'◫', t:'نمذجة BIM', d:'Revit، Navisworks، تنسيق'},
-    {id:'boq', ico:'$', t:'BOQ والحصر', d:'حصر كميات، أسعار، تصدير'},
-    {id:'calculators', ico:'∑', t:'الحاسبات الهندسية', d:'12 حاسبة مباشرة', badge:'LIVE'},
-    {id:'codes', ico:'§', t:'الأكواد', d:'IEC، NFPA، NEC، ASHRAE'},
-    {id:'qa-qc', ico:'◬', t:'الجودة QA/QC', d:'قوائم فحص، تفتيش'},
-    {id:'testing', ico:'⌾', t:'الاختبارات', d:'عزل، استمرارية، وظيفية'},
-    {id:'library', ico:'▥', t:'المكتبة', d:'رموز، تفاصيل، قوالب'},
-    {id:'projects', ico:'▤', t:'مساحة المشاريع', d:'مخططات، BOQ، RFIs، تقدم'},
+    {id:'electrical', ico:'⚡', img:'../assets/covers/v2/enc-design.webp', t:'التصميم الكهربائي', d:'أحمال، كابلات، قواطع، حمايات'},
+    {id:'mep', ico:'◧', img:'../assets/hub/v3/mep.webp', t:'تصميم MEP', d:'تكييف، صحي، حريق، ELV'},
+    {id:'site-execution', ico:'◰', img:'../assets/hub/v3/site-execution.webp', t:'التنفيذ بالموقع', d:'تركيب، فحص، تقارير'},
+    {id:'technical-office', ico:'▤', img:'../assets/hub/v3/technical-office.webp', t:'المكتب الفني', d:'مخططات تنفيذ، اعتمادات، RFIs'},
+    {id:'bim', ico:'◫', img:'../assets/hub/bim.webp', t:'نمذجة BIM', d:'Revit، Navisworks، تنسيق'},
+    {id:'boq', ico:'$', img:'../assets/hub/v3/boq.webp', t:'BOQ والحصر', d:'حصر كميات، أسعار، تصدير'},
+    {id:'calculators', ico:'∑', img:'../assets/hub/v2/calculators.webp', t:'الحاسبات الهندسية', d:'12 حاسبة مباشرة', badge:'LIVE'},
+    {id:'codes', ico:'§', img:'../assets/hub/v3/codes.webp', t:'الأكواد', d:'IEC، NFPA، NEC، ASHRAE'},
+    {id:'qa-qc', ico:'◬', img:'../assets/hub/v3/qa-qc.webp', t:'الجودة QA/QC', d:'قوائم فحص، تفتيش'},
+    {id:'testing', ico:'⌾', img:'../assets/hub/testing.webp', t:'الاختبارات', d:'عزل، استمرارية، وظيفية'},
+    {id:'library', ico:'▥', img:'../assets/hub/library.webp', t:'المكتبة', d:'رموز، تفاصيل، قوالب'},
+    {id:'projects', ico:'▤', img:'../assets/hub/v2/projects.webp', t:'مساحة المشاريع', d:'مخططات، BOQ، RFIs، تقدم'},
   ];
   const stats = [
     {v:'40+', l:'تخصص هندسي'},
@@ -2469,7 +2470,8 @@ function viewDashboard(){
     <div class="grid c4" style="margin-bottom:36px">
       ${cards.map((c,i)=>`
         <div class="card hoverable reveal reveal-up" data-nav="${c.id}" style="transition-delay:${i*0.03}s">
-          <span class="ico-lg">${c.ico}</span>
+          ${c.img?`<img class="card-img" src="${c.img}" alt="${c.t}" loading="lazy" width="400" height="130">`:""}
+          ${c.img?"":`<span class="ico-lg">${c.ico}</span>`}
           <h4>${c.t} ${c.badge?`<span class="pill cyan" style="margin-right:6px">${c.badge}</span>`:''}</h4>
           <p>${c.d}</p>
         </div>`).join('')}
@@ -2485,10 +2487,10 @@ function viewDashboard(){
     <div class="h3" style="margin-top:36px">▸ Quick Access</div>
     <h2 class="h2">وصول سريع</h2>
     <div class="grid c4">
-      <div class="card hoverable reveal reveal-up" data-nav="interview"><span class="ico-lg">◔</span><h4>أكاديمية المقابلات</h4><p>${INTERVIEW.length}+ سؤال بإجابات نموذجية</p></div>
-      <div class="card hoverable reveal reveal-up" data-nav="flashcards" style="transition-delay:.05s"><span class="ico-lg">◫</span><h4>البطاقات التعليمية</h4><p>مراجعة سريعة للمفاهيم</p></div>
-      <div class="card hoverable reveal reveal-up" data-nav="mistakes" style="transition-delay:.1s"><span class="ico-lg">⚠</span><h4>الأخطاء الشائعة</h4><p>${MISTAKES.length} خطأ تصميمي وميداني</p></div>
-      <div class="card hoverable reveal reveal-up" data-nav="checklists" style="transition-delay:.15s"><span class="ico-lg">☑</span><h4>قوائم الفحص</h4><p>جاهزة للاستخدام بالموقع</p></div>
+      <div class="card hoverable reveal reveal-up" data-nav="interview"><img class="card-img" src="../assets/hub/v2/interview.webp" alt="أكاديمية المقابلات" loading="lazy" width="400" height="130"><h4>أكاديمية المقابلات</h4><p>${INTERVIEW.length}+ سؤال بإجابات نموذجية</p></div>
+      <div class="card hoverable reveal reveal-up" data-nav="flashcards" style="transition-delay:.05s"><img class="card-img" src="../assets/hub/v3/flashcards.webp" alt="البطاقات التعليمية" loading="lazy" width="400" height="130"><h4>البطاقات التعليمية</h4><p>مراجعة سريعة للمفاهيم</p></div>
+      <div class="card hoverable reveal reveal-up" data-nav="mistakes" style="transition-delay:.1s"><img class="card-img" src="../assets/hub/v3/mistakes.webp" alt="الأخطاء الشائعة" loading="lazy" width="400" height="130"><h4>الأخطاء الشائعة</h4><p>${MISTAKES.length} خطأ تصميمي وميداني</p></div>
+      <div class="card hoverable reveal reveal-up" data-nav="checklists" style="transition-delay:.15s"><img class="card-img" src="../assets/hub/v3/checklists.webp" alt="قوائم الفحص" loading="lazy" width="400" height="130"><h4>قوائم الفحص</h4><p>جاهزة للاستخدام بالموقع</p></div>
     </div>
   `;
 }
@@ -2524,9 +2526,9 @@ function viewElectrical(){
 
     <div class="h3" style="margin-top:32px">▸ Related Tools</div>
     <div class="grid c3">
-      <div class="card hoverable" data-nav="calculators"><span class="ico-lg">∑</span><h4>الحاسبات</h4><p>هبوط الجهد، الكابل، القاطع، المحول</p></div>
-      <div class="card hoverable" data-nav="codes"><span class="ico-lg">§</span><h4>الأكواد</h4><p>مراجع IEC، NEC، BS</p></div>
-      <div class="card hoverable" data-nav="checklists"><span class="ico-lg">☑</span><h4>قوائم الفحص</h4><p>تركيب واختبار</p></div>
+      <div class="card hoverable" data-nav="calculators"><img class="card-img" src="../assets/hub/v2/calculators.webp" alt="الحاسبات" loading="lazy" width="400" height="130"><h4>الحاسبات</h4><p>هبوط الجهد، الكابل، القاطع، المحول</p></div>
+      <div class="card hoverable" data-nav="codes"><img class="card-img" src="../assets/hub/v2/card-codes.webp" alt="الأكواد" loading="lazy" width="400" height="130"><h4>الأكواد</h4><p>مراجع IEC، NEC، BS</p></div>
+      <div class="card hoverable" data-nav="checklists"><img class="card-img" src="../assets/hub/v3/checklists.webp" alt="قوائم الفحص" loading="lazy" width="400" height="130"><h4>قوائم الفحص</h4><p>تركيب واختبار</p></div>
     </div>
   `;
 }
@@ -2636,7 +2638,7 @@ function viewBIM(){
     <div class="grid c3">
       <div class="card hoverable" data-nav="revit"><span class="ico-lg">▦</span><h4>Revit</h4><p>شروحات متقدمة</p></div>
       <div class="card hoverable" data-nav="software-academy"><span class="ico-lg">◇</span><h4>أكاديمية البرامج</h4><p>تعلّم الأدوات</p></div>
-      <div class="card hoverable" data-nav="calculators"><span class="ico-lg">∑</span><h4>الحاسبات</h4><p>التحقق من التصميم</p></div>
+      <div class="card hoverable" data-nav="calculators"><img class="card-img" src="../assets/hub/v2/calculators.webp" alt="الحاسبات" loading="lazy" width="400" height="130"><h4>الحاسبات</h4><p>التحقق من التصميم</p></div>
     </div>
   `;
 }
@@ -3633,8 +3635,8 @@ function viewPlaceholder(){
     <p class="sub">هذه الوحدة جزء من معمارية منصة MEP ENGINEERING HUB.</p>
     <div class="note tip"><strong>النسخة الإنتاجية:</strong> محتوى كامل وأدوات متكاملة لهذه الوحدة.</div>
     <div class="grid c3" style="margin-top:24px">
-      <div class="card hoverable" data-nav="calculators"><span class="ico-lg">∑</span><h4>الحاسبات</h4></div>
-      <div class="card hoverable" data-nav="codes"><span class="ico-lg">§</span><h4>الأكواد</h4></div>
+      <div class="card hoverable" data-nav="calculators"><img class="card-img" src="../assets/hub/v2/calculators.webp" alt="الحاسبات" loading="lazy" width="400" height="130"><h4>الحاسبات</h4></div>
+      <div class="card hoverable" data-nav="codes"><img class="card-img" src="../assets/hub/v2/card-codes.webp" alt="الأكواد" loading="lazy" width="400" height="130"><h4>الأكواد</h4></div>
       <div class="card hoverable" data-nav="library"><span class="ico-lg">▥</span><h4>المكتبة</h4></div>
     </div>
   `;
@@ -6836,7 +6838,7 @@ function viewProjectAcademyDetail(k){
 
     <div class="h3" style="margin-top:24px">▸ Related</div>
     <div class="grid c3">
-      <div class="card hoverable" onclick="navigate('calculators')"><span class="ico-lg">∑</span><h4>الحاسبات</h4></div>
+      <div class="card hoverable" onclick="navigate('calculators')"><img class="card-img" src="../assets/hub/v2/calculators.webp" alt="الحاسبات" loading="lazy" width="400" height="130"><h4>الحاسبات</h4></div>
       <div class="card hoverable" onclick="navigate('checklists')"><span class="ico-lg">☑</span><h4>Checklists</h4></div>
       <div class="card hoverable" onclick="navigate('boq')"><span class="ico-lg">$</span><h4>BOQ</h4></div>
     </div>
