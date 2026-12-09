@@ -12,7 +12,7 @@
    
 ======================================== */
 
-const CACHE_VERSION = 'v3.5.352';
+const CACHE_VERSION = 'v3.5.354';
 const STATIC_CACHE = `eng-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `eng-runtime-${CACHE_VERSION}`;
 
