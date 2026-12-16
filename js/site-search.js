@@ -84,7 +84,7 @@
       var have = {};
       a.forEach(function (x) { have[x.u.split('/').pop()] = 1; });
       DIST.forEach(function (d) { if (!have[d[1].split('/').pop()]) a.push({ t: d[0], e: '', d: d[2], u: d[1], k: 'حاسبة' }); });
-      a.push({ t: 'النقيب جروب', e: 'Al Naqeeb Group', d: 'شركة مقاولات هندسية، رئيس مجلس إدارتها المهندس هلال شليل', u: 'https://shelil-group.vercel.app/', k: 'موقع' });
+      a.push({ t: 'شليل جروب', e: 'Shelil Group', d: 'شركة مقاولات هندسية، رئيس مجلس إدارتها المهندس هلال شليل', u: 'https://shelil-group.vercel.app/', k: 'موقع' });
     })();
     (g('TOOLS') || []).forEach(function (c) {
       if (c.url) a.push({ t: c.name, e: c.nameEn, d: c.desc, u: c.url, k: 'أداة' });

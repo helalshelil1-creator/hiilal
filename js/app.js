@@ -602,7 +602,7 @@ window.initHubAccordion = initHubAccordion;
         d.setAttribute('aria-label', 'روابط هلال شليل');
         d.innerHTML = '<span class="hl-links-title">روابط هلال شليل</span>' +
             '<a href="https://hiilal.vercel.app/">منصة مكتب المهندس هلال شليل</a>' +
-            '<a href="https://shelil-group.vercel.app/" target="_blank" rel="noopener">النقيب جروب</a>' +
+            '<a href="https://shelil-group.vercel.app/" target="_blank" rel="noopener">شليل جروب</a>' +
             '<a href="https://application-helal.vercel.app/" target="_blank" rel="noopener">تطبيق هلال</a>' +
             '<a href="https://control-circuit-sim.vercel.app/" target="_blank" rel="noopener">محاكي دوائر الكنترول</a>' +
             '<a href="https://azba.vercel.app/" target="_blank" rel="noopener">عِزبة</a>' +
